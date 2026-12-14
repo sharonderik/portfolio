@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — EdTech UX Case Study | Sharon Derik</title>
+  <meta name="description" content="Smart Student Dashboard UX Case Study by Sharon Derik: Unifying attendance, assignments, grades, and schedules with an 84 SUS score.">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <style>:root { --cs-accent: #1E90FF; --cs-accent-soft: rgba(30, 144, 255, 0.18); }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="../index.html" class="brand-link"><span class="brand-mark"><img src="../assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span><span class="brand-name">Sharon Derik<span>Case Study · 07</span></span></a>
+      <nav class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link">All Projects</a><a href="#overview" class="nav-link">Overview</a><a href="#research" class="nav-link">Research</a><a href="#screens" class="nav-link">UI Screens</a></nav>
+      <div class="nav-actions">
+        <a href="https://www.figma.com/proto/eZc6AFZVXeFxbXgOqdFffZ/Dashboard?page-id=0%3A1&node-id=1-604&viewport=395%2C90%2C0.08&t=PAJar4ZJ2sX4oVix-1&scaling=contain&content-scaling=fixed" target="_blank" rel="noopener noreferrer" class="nav-cta nav-cta-desktop">Prototype ↗</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer"><span class="nav-toggle-lines"><span></span><span></span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links"><a href="../index.html"><span>01</span>Home</a><a href="../projects.html"><span>02</span>All Projects</a><a href="#overview"><span>03</span>Overview</a><a href="#screens"><span>04</span>UI Screens</a></nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
+        <div class="cs-kicker gsap-hero">Dashboard UI · Education Tech · 2025 · Inter Light Mode</div>
+        <h1 class="cs-title gsap-hero">Smart Student Dashboard.</h1>
+        <p class="cs-lead gsap-hero">A centralized academic management platform unifying attendance, assignments, performance analytics, and schedules in one calm, scannable interface.</p>
+        <div class="cs-hero-actions gsap-hero">
+          <a href="https://www.figma.com/proto/eZc6AFZVXeFxbXgOqdFffZ/Dashboard?page-id=0%3A1&node-id=1-604&viewport=395%2C90%2C0.08&t=PAJar4ZJ2sX4oVix-1&scaling=contain&content-scaling=fixed" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent btn-magnetic">View Live Prototype ↗</a>
+          <a href="#screens" class="btn btn-secondary">Explore 6 Screens ↓</a>
+        </div>
+        <div class="cs-metrics-bar gsap-stagger-group">
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">84</div><div class="cs-metric-label">SUS Usability Score (Excellent)</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">45%</div><div class="cs-metric-label">Faster Time-to-Task (38s → 21s)</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">100%</div><div class="cs-metric-label">Morning Check Completion</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">6 / 6</div><div class="cs-metric-label">Would Use Daily</div></div>
+        </div>
+        <div class="cs-hero-cover gsap-reveal">
+          <img src="../assets/thumbnails/student-dashboard.jpg" alt="Smart Student Dashboard Showcase">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cs-layout">
+        <aside class="cs-toc">
+          <div class="cs-toc-title">Sections</div>
+          <div class="cs-toc-list">
+            <a href="#overview" class="is-active">01 · Overview</a>
+            <a href="#research">02 · Research (8 + 24)</a>
+            <a href="#wireframes">03 · F-Pattern Iteration</a>
+            <a href="#screens">04 · 6 Final Screens</a>
+            <a href="#system">05 · Design System</a>
+            <a href="#learnings">06 · Learnings</a>
+          </div>
+        </aside>
+
+        <div class="cs-content">
+          <section class="cs-section gsap-reveal" id="overview">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">01 — Project Overview</div>
+              <h2>Eliminating academic platform-switching.</h2>
+              <p class="cs-prose">Students juggle 4–6 separate platforms (attendance portals, LMS, assignment apps, PDF schedules, WhatsApp chats). 63% of surveyed students (n=24) missed at least one deadline last semester. The dashboard answers three questions in under 5 seconds: where do I stand, what's due today, and am I on track?</p>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="research">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">04–06 — Research &amp; Personas</div>
+              <h2>8 interviews, 24 survey responses, and 4 LMS audits.</h2>
+              <p class="cs-prose">Audited Blackboard, Google Classroom, Moodle, and Canvas. Built personas for Arjun (Achiever), Priya (At-Risk Juggler — primary v1 target), and Ms. Rekha (Faculty Advisor — Phase 3 scope).</p>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">78% Checked &lt;1x/wk</span><h3>Friction Avoidance</h3><p>Checking grades felt like a chore until unified behind a single calm entry point.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Countdown Framing</span><h3>"Due in 2 Days"</h3><p>Replaced raw submission dates ("17 March") after 6/8 students relied on countdown phrasing.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Light Mode Calm</span><h3>Anxiety Calibration</h3><p>Light surfaces with subtle amber/red badges read as helpful guidance rather than punishment.</p></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="wireframes">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">09 — F-Pattern Wireframe Iteration</div>
+              <h2>38 seconds → 21 seconds (45% faster).</h2>
+              <p class="cs-prose">V1 placed a category grid first, forcing students to scan for 38 seconds. Moving the Priority Banner to the top-left F-pattern anchor cut urgent-item discovery to 21 seconds.</p>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="screens">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">11 — Final UI Designs</div>
+              <h2>Six core screens.</h2>
+            </div>
+            <div class="cs-screens-grid cs-screens-grid--2">
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/student-dashboard/screen-1.png" data-caption="Screen 01 — Home Overview"><img src="../assets/projects/student-dashboard/screen-1.png" alt="Student Dashboard Home Overview" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Home Overview</h4><p>Priority banner leads above the fold so urgent items appear before any navigation.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/student-dashboard/screen-2.png" data-caption="Screen 02 — Attendance Tracker"><img src="../assets/projects/student-dashboard/screen-2.png" alt="Student Dashboard Attendance Tracker" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Attendance Tracker</h4><p>Colour-coded progress bars marking the 75% threshold clearly at a glance.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/student-dashboard/screen-3.png" data-caption="Screen 03 — Assignment Tracker"><img src="../assets/projects/student-dashboard/screen-3.png" alt="Student Dashboard Assignment Tracker" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Assignment Tracker</h4><p>Countdown chips ("Due in 2 days") and subject tags replacing WhatsApp reminders.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/student-dashboard/screen-4.png" data-caption="Screen 04 — Performance Analytics"><img src="../assets/projects/student-dashboard/screen-4.png" alt="Student Dashboard Performance Analytics" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Performance Analytics</h4><p>Trend lines with trajectory badges ("↑ 12% vs last semester") instead of static bars.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/student-dashboard/screen-5.png" data-caption="Screen 05 — Schedule View"><img src="../assets/projects/student-dashboard/screen-5.png" alt="Student Dashboard Schedule View" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 05</span><h4>Schedule View</h4><p>Unifies class timings and assignment deadlines in one Today-anchored timeline.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/student-dashboard/screen-6.png" data-caption="Screen 06 — Priority Notifications"><img src="../assets/projects/student-dashboard/screen-6.png" alt="Student Dashboard Notifications" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 06</span><h4>Notifications &amp; Updates</h4><p>Sorted by Urgent, Academic, and General tiers so critical deadlines never get buried.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="system">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">10 — Visual System</div>
+              <h2>Inter · Light Mode · Semantic Clarity.</h2>
+            </div>
+            <div class="cs-swatches">
+              <button type="button" class="cs-swatch" data-copy="#1E90FF"><div class="cs-swatch-color" style="background:#1E90FF;"></div><div class="cs-swatch-info"><strong>Primary Blue</strong><span>#1E90FF</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#4CAF50"><div class="cs-swatch-color" style="background:#4CAF50;"></div><div class="cs-swatch-info"><strong>Success</strong><span>#4CAF50</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#FFC107"><div class="cs-swatch-color" style="background:#FFC107;"></div><div class="cs-swatch-info"><strong>Warning</strong><span>#FFC107</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#F44336"><div class="cs-swatch-color" style="background:#F44336;"></div><div class="cs-swatch-info"><strong>Danger</strong><span>#F44336</span></div></button>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="learnings">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">15 — Key Learnings</div>
+              <h2>What I took away.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Consolidation Is the Feature</h3><p>Students needed fewer platforms, not more isolated features.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Structure Before Style</h3><p>Greyscale wireframes resolved hierarchy in half the iterations.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Colour Is Data</h3><p>Semantic amber/red status indicators cut scan time from 14s to under 2s.</p></div>
+            </div>
+            <div class="cs-next-bar">
+              <a href="viewly.html" class="cs-next-card"><span>Previous Case Study</span><strong>← Viewly</strong></a>
+              <a href="lifetrack.html" class="cs-next-card"><span>Next Case Study</span><strong>LifeTrack →</strong></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-inner"><div class="footer-brand"><img src="../assets/brand/logo-alt.svg" alt="Sharon Derik" width="34" height="34"><div><strong>Sharon Derik</strong><div class="footer-copy">Smart Student Dashboard Case Study</div></div></div><div class="footer-actions"><a href="../home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Get in Touch →</a></div></div></div></footer>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/gsap-animations.js" defer></script>
+</body>
+</html>

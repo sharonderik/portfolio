@@ -1,0 +1,9 @@
+# Local backups and deployment zip (exceeds GitHub 100MB limit)
+_backup_sharonderik_in/
+_backup_v1_editorial/
+*.zip
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini

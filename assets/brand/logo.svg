@@ -1,0 +1,19 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1058_2744)">
+<rect width="1024" height="1024" rx="123" fill="white"/>
+<path d="M0 0H1024V1024H0V0Z" fill="#EDEEED"/>
+<path d="M683 327V694H768V327H683Z" fill="#FC3910"/>
+<path d="M685 694H256V778H685V694Z" fill="black" stroke="black"/>
+<path d="M602 470H311V555H602V470Z" fill="black" stroke="black"/>
+<path d="M517 470V778H602V470H517Z" fill="black" stroke="black"/>
+<path d="M256 330V555H341V330H256Z" fill="black" stroke="black"/>
+<path d="M342 330L685 330V245L342 245V330Z" fill="black" stroke="black"/>
+<path d="M431.246 587L516.685 587.03L516.665 693.63L602.04 693.62C601.92 721.515 601.47 751.185 601.91 778.995L431.287 778.99L431.229 693.505C430.715 658.5 431.224 622.13 431.246 587Z" fill="#FC3910"/>
+<path d="M602.23 245.036L431.603 245L431.515 330.502L431.492 437.083L516.98 437.072L516.945 330.422L602.375 330.454C601.855 322.825 602.255 309.738 602.26 301.545L602.23 245.036Z" fill="#FC3910"/>
+</g>
+<defs>
+<clipPath id="clip0_1058_2744">
+<rect width="1024" height="1024" rx="123" fill="white"/>
+</clipPath>
+</defs>
+</svg>

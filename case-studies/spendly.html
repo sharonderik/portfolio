@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spendly — AI FinTech UX Case Study | Sharon Derik</title>
+  <meta name="description" content="Spendly UX Case Study by Sharon Derik: Eliminating manual expense entry with automatic UPI & bank sync and plain-language AI investment guidance.">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <style>:root { --cs-accent: #2C55DB; --cs-accent-soft: rgba(44, 85, 219, 0.2); }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="../index.html" class="brand-link"><span class="brand-mark"><img src="../assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span><span class="brand-name">Sharon Derik<span>Case Study · 04</span></span></a>
+      <nav class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link">All Projects</a><a href="#overview" class="nav-link">Overview</a><a href="#research" class="nav-link">Research</a><a href="#screens" class="nav-link">UI Screens</a></nav>
+      <div class="nav-actions">
+        <a href="https://www.figma.com/proto/E1GykIlQq2DyaHQMX1FRJk/Spendly?page-id=0%3A1&node-id=70-1987&scaling=scale-down&content-scaling=fixed&starting-point-node-id=4%3A26&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" class="nav-cta nav-cta-desktop">Prototype ↗</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer"><span class="nav-toggle-lines"><span></span><span></span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links"><a href="../index.html"><span>01</span>Home</a><a href="../projects.html"><span>02</span>All Projects</a><a href="#overview"><span>03</span>Overview</a><a href="#screens"><span>04</span>UI Screens</a></nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
+        <div class="cs-kicker gsap-hero">UI/UX Design · FinTech · AI · Mobile App · 2025</div>
+        <h1 class="cs-title gsap-hero">Spendly.</h1>
+        <p class="cs-lead gsap-hero">Six months of financial guilt, solved in one automatic sync — removing manual-entry friction from personal finance.</p>
+        <div class="cs-hero-actions gsap-hero">
+          <a href="https://www.figma.com/proto/E1GykIlQq2DyaHQMX1FRJk/Spendly?page-id=0%3A1&node-id=70-1987&scaling=scale-down&content-scaling=fixed&starting-point-node-id=4%3A26&show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent btn-magnetic">View Prototype →</a>
+          <a href="#screens" class="btn btn-secondary">Explore 6 Screens ↓</a>
+        </div>
+        <div class="cs-metrics-bar gsap-stagger-group">
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">0</div><div class="cs-metric-label">Manual Entries Needed</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">6</div><div class="cs-metric-label">Screens Designed</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">5 Apps</div><div class="cs-metric-label">Competitive Audit</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">&lt;3 Taps</div><div class="cs-metric-label">To Spending Insights</div></div>
+        </div>
+        <div class="cs-hero-cover gsap-reveal">
+          <img src="../assets/thumbnails/spendly.jpg" alt="Spendly AI Finance App Mockup">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cs-layout">
+        <aside class="cs-toc">
+          <div class="cs-toc-title">Acts</div>
+          <div class="cs-toc-list">
+            <a href="#overview" class="is-active">01 · Overview</a>
+            <a href="#problem">02 · The Problem</a>
+            <a href="#research">03 · Research &amp; Persona</a>
+            <a href="#screens">04 · 6 Annotated Screens</a>
+            <a href="#system">05 · Design System</a>
+            <a href="#learnings">06 · Learnings</a>
+          </div>
+        </aside>
+
+        <div class="cs-content">
+          <section class="cs-section gsap-reveal" id="overview">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act I · Scene 01 of 07</div>
+              <h2>What is Spendly?</h2>
+              <p class="cs-prose">On the 28th of the month, Arjun's ₹60,000 salary is down to ₹3,400 across 200 uncategorised UPI transactions. Research showed manual expense entry causes 87% of week-1 abandonment — so Spendly eliminated manual entry entirely via automatic UPI and bank sync.</p>
+            </div>
+            <div class="cs-quote">
+              <blockquote>“The #1 reason people abandon finance apps isn't bad UI. It's manual expense entry. So instead of designing a better way to type — we eliminated the step entirely.”</blockquote>
+              <cite>— Spendly Core Design Insight</cite>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="problem">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Scene 02 — What Was Broken</div>
+              <h2>Four barriers to financial clarity.</h2>
+            </div>
+            <div class="cs-cards-2">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>No Visibility Into Spending</h3><p>200+ raw UPI entries with zero automatic categorisation leave earners guessing at month-end.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Fragmented Apps (5+ Tools)</h3><p>Users juggle separate apps for expenses, investments, and budgeting with no unified view.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Financial Anxiety</h3><p>Uncertainty breeds avoidance — average retention before quitting a finance app is just 3 days.</p></div>
+              <div class="cs-card"><span class="cs-card-num">04</span><h3>Jargon Walls in Investing</h3><p>Acronyms like XIRR, NAV, and CAGR repel first-time investors immediately.</p></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="research">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act II · Scene 03–06 — Research &amp; Persona</div>
+              <h2>Meet Arjun — 26, Software Developer, Bengaluru.</h2>
+              <p class="cs-prose">Audited Walnut, Money View, CRED, Mint, and Fi Money plus 5 user interviews (aged 22–32). Security consent moved from step 3 to step 1 after participants hesitated during bank sync.</p>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">Security First</span><h3>Step 1 Consent</h3><p>Bank-grade encryption and read-only permission explanations placed upfront before feature marketing.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Plain English</span><h3>Zero Acronyms</h3><p>"Save ₹500/month for 3 years → ₹21,000+" replaced XIRR/CAGR jargon completely.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Goal Framing</span><h3>3× Better Motivation</h3><p>"Save for my Goa trip" beat restrictive category caps 3:1 in user interviews.</p></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="screens">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act V · Scene 10 — UI Highlights</div>
+              <h2>Screens that flow.</h2>
+            </div>
+            <div class="cs-screens-grid">
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/spendly/screen-1.png" data-caption="Screen 01 — Login & Onboarding"><img src="../assets/projects/spendly/screen-1.png" alt="Spendly Login and Onboarding" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Login &amp; Onboarding</h4><p>Addresses security anxiety upfront before asking for any bank credentials.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/spendly/screen-2.png" data-caption="Screen 02 — Bank & UPI Sync"><img src="../assets/projects/spendly/screen-2.png" alt="Spendly Bank and UPI Sync" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Bank &amp; UPI Sync</h4><p>Three visible trust signals: encryption, exact permissions, and read-only clarity.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/spendly/screen-3.png" data-caption="Screen 03 — Home Dashboard"><img src="../assets/projects/spendly/screen-3.png" alt="Spendly Home Dashboard" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Home Dashboard</h4><p>Leads with visual spending breakdown donut chart rather than anxiety-inducing balance.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/spendly/screen-4.png" data-caption="Screen 04 — Expenses Tracker"><img src="../assets/projects/spendly/screen-4.png" alt="Spendly Expenses Tracker" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Expenses Tracker</h4><p>AI auto-categorises UPI entries with 1-tap optional correction and threshold alerts (50/80/100%).</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/spendly/screen-5.png" data-caption="Screen 05 — AI Investment Guide"><img src="../assets/projects/spendly/screen-5.png" alt="Spendly AI Investment Guide" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 05</span><h4>AI Investment Guide</h4><p>Outcome-first plain English suggestions with zero intimidating financial jargon.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/spendly/screen-6.png" data-caption="Screen 06 — Profile & Privacy"><img src="../assets/projects/spendly/screen-6.png" alt="Spendly Profile and Settings" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 06</span><h4>Profile &amp; Settings</h4><p>Leads with Data &amp; Privacy transparency and one-tap permission management.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="system">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Scene 11b — Visual Identity System</div>
+              <h2>Dark-first financial clarity.</h2>
+              <p class="cs-prose">Designed dark-first because most financial check-ins happen at night, built with Brand Blue (#2C55DB) and Inter across 300–900 weights.</p>
+            </div>
+            <div class="cs-swatches">
+              <button type="button" class="cs-swatch" data-copy="#2C55DB"><div class="cs-swatch-color" style="background:#2C55DB;"></div><div class="cs-swatch-info"><strong>Brand Blue</strong><span>#2C55DB</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#4A72F5"><div class="cs-swatch-color" style="background:#4A72F5;"></div><div class="cs-swatch-info"><strong>Active Blue</strong><span>#4A72F5</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#05070D"><div class="cs-swatch-color" style="background:#05070D;"></div><div class="cs-swatch-info"><strong>Void BG</strong><span>#05070D</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#50DC82"><div class="cs-swatch-color" style="background:#50DC82;"></div><div class="cs-swatch-info"><strong>Success</strong><span>#50DC82</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#FF6E6E"><div class="cs-swatch-color" style="background:#FF6E6E;"></div><div class="cs-swatch-info"><strong>Alert</strong><span>#FF6E6E</span></div></button>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="learnings">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act VII · Scene 14 — Learnings</div>
+              <h2>What Spendly taught me.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Product Decision &gt; UI Polish</h3><p>Eliminating manual entry upstream solved what no form redesign could fix.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Security Cannot Be Passive</h3><p>Trust in fintech is earned in the first 10 seconds with explicit, plain-language consent.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Jargon Repels Users</h3><p>Users don't read tooltips for unfamiliar terms like XIRR — they close the app.</p></div>
+            </div>
+            <div class="cs-next-bar">
+              <a href="fruitice.html" class="cs-next-card"><span>Previous Case Study</span><strong>← FruitIce</strong></a>
+              <a href="califit.html" class="cs-next-card"><span>Next Case Study</span><strong>CaliFit →</strong></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-inner"><div class="footer-brand"><img src="../assets/brand/logo-alt.svg" alt="Sharon Derik" width="34" height="34"><div><strong>Sharon Derik</strong><div class="footer-copy">Spendly UX Case Study</div></div></div><div class="footer-actions"><a href="../home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Get in Touch →</a></div></div></div></footer>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/gsap-animations.js" defer></script>
+</body>
+</html>

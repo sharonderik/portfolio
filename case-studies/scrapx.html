@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScrapX — Circular Economy UX Case Study | Sharon Derik</title>
+  <meta name="description" content="ScrapX UX Case Study by Sharon Derik: Fair pricing, verified scrap dealers, and scheduled doorstep recycling pickups across India.">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <style>
+    :root { --cs-accent: #0C9488; --cs-accent-soft: rgba(12, 148, 136, 0.18); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark"><img src="../assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span>
+        <span class="brand-name">Sharon Derik<span>Case Study · 02</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Case Study Navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">All Projects</a>
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#research" class="nav-link">Research</a>
+        <a href="#screens" class="nav-link">UI Screens</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://www.figma.com/proto/IDu4TfCkfBnP4r2vCJrDoc/ScrapX-UI?page-id=0%3A1&node-id=1-2&starting-point-node-id=1%3A2&t=nE4MEeRfIrvVRljF-1" target="_blank" rel="noopener noreferrer" class="nav-cta nav-cta-desktop">Prototype ↗</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="nav-toggle-lines"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links">
+      <a href="../index.html"><span>01</span>Home</a>
+      <a href="../projects.html"><span>02</span>All Projects</a>
+      <a href="#overview"><span>03</span>Overview</a>
+      <a href="#screens"><span>04</span>UI Screens</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
+        <div class="cs-kicker gsap-hero">UI/UX Design · Mobile App · Sustainability · 2025</div>
+        <h1 class="cs-title gsap-hero">ScrapX.</h1>
+        <p class="cs-lead gsap-hero">Turning waste into worth — one fair transaction at a time.</p>
+
+        <div class="tag-row gsap-hero">
+          <span class="tag">Circular Economy</span>
+          <span class="tag">UX Research</span>
+          <span class="tag">Android · iOS</span>
+          <span class="tag">10 Weeks</span>
+          <span class="tag">Figma</span>
+        </div>
+
+        <div class="cs-hero-actions gsap-hero">
+          <a href="https://www.figma.com/proto/IDu4TfCkfBnP4r2vCJrDoc/ScrapX-UI?page-id=0%3A1&node-id=1-2&starting-point-node-id=1%3A2&t=nE4MEeRfIrvVRljF-1" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent btn-magnetic">View UI Prototype →</a>
+          <a href="#screens" class="btn btn-secondary">Explore 6 UI Screens ↓</a>
+        </div>
+
+        <div class="cs-metrics-bar gsap-stagger-group">
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">+47%</div><div class="cs-metric-label">Task Completion (V1 → Final)</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">91%</div><div class="cs-metric-label">Pickup Booking Completion</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">-68%</div><div class="cs-metric-label">Transaction Anxiety Reduction</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">4.6 ★</div><div class="cs-metric-label">Usability Satisfaction (n=8)</div></div>
+        </div>
+
+        <div class="cs-hero-cover gsap-reveal">
+          <img src="../assets/thumbnails/scrapx.jpg" alt="ScrapX Circular Economy App Mockup">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cs-layout">
+        <aside class="cs-toc" aria-label="Case Study Chapters">
+          <div class="cs-toc-title">Chapters</div>
+          <div class="cs-toc-list">
+            <a href="#overview" class="is-active">01 · Overview</a>
+            <a href="#problem">02 · The Challenge</a>
+            <a href="#research">03 · Research &amp; Matrix</a>
+            <a href="#personas">04 · Personas &amp; Empathy</a>
+            <a href="#ia">05 · IA &amp; Wireframes</a>
+            <a href="#brand">06 · Brand &amp; System</a>
+            <a href="#screens">07 · Final UI Screens</a>
+            <a href="#testing">08 · Usability Testing</a>
+            <a href="#learnings">09 · Learnings</a>
+          </div>
+        </aside>
+
+        <div class="cs-content">
+          <section class="cs-section gsap-reveal" id="overview">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Chapter 01 — Project Overview</div>
+              <h2>What is ScrapX?</h2>
+              <p class="cs-prose">India's informal scrap economy is valued at over ₹1.5 lakh crore annually — yet 78% of households report feeling underpaid on every transaction. ScrapX connects scrap sellers, dealers, and recyclers in one trusted mobile ecosystem with fair price discovery, verified dealer profiles, scheduled pickups, live tracking, and digital payments.</p>
+            </div>
+            <div class="cs-glance-grid">
+              <div class="cs-glance-item"><span>Duration</span><strong>10 Weeks (Solo Project)</strong></div>
+              <div class="cs-glance-item"><span>My Role</span><strong>UX Researcher + UI Designer</strong></div>
+              <div class="cs-glance-item"><span>Platform</span><strong>Mobile App (iOS + Android)</strong></div>
+              <div class="cs-glance-item"><span>Accent</span><strong>#0C9488 — Scrap Teal</strong></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="problem">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act I · Chapter 02 — The Challenge</div>
+              <h2>A system designed to confuse the very people it serves.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">Problem 01</span><h3>No Price Transparency</h3><p>Scrap prices fluctuate daily with no standardized rate card, leaving households unsure if they're being underpaid.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Problem 02</span><h3>Unreliable Pickups</h3><p>Informal kabadiwala networks operate without scheduling or tracking — no-show rates reached 40% across interviews.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Problem 03</span><h3>Zero Trust Infrastructure</h3><p>No verified profiles or dispute mechanisms, leaving women and elderly sellers unsafe during cash handovers.</p></div>
+            </div>
+            <div class="cs-quote">
+              <blockquote>“The kabadiwala came three times this week — but every time the price was different and I never knew who was cheating whom.”</blockquote>
+              <cite>— Research Participant · Bengaluru · Homemaker, 44</cite>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="research">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act II · Chapter 03 — User Research &amp; Insights</div>
+              <h2>Listening before designing.</h2>
+              <p class="cs-prose">12 in-depth user sessions (35–50 min, 5 observed in-home) across Bengaluru, Hyderabad, and Chennai, a 68-response survey, and a 6-platform competitive audit.</p>
+            </div>
+
+            <div class="cs-table-wrap">
+              <table class="cs-table">
+                <thead>
+                  <tr><th>Platform</th><th>Live Pricing</th><th>Pickup Scheduling</th><th>Verification</th><th>Digital Pay</th><th>Live Tracking</th><th>Ratings</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>OLX</td><td>Partial</td><td>✕</td><td>✕</td><td>Partial</td><td>✕</td><td>Partial</td></tr>
+                  <tr><td>Scrapuncle</td><td>✕</td><td>✓</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td></tr>
+                  <tr><td>I-Scrap</td><td>Partial</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td></tr>
+                  <tr><td>KabadiwalaExpress</td><td>✕</td><td>✓</td><td>Partial</td><td>Partial</td><td>✕</td><td>✕</td></tr>
+                  <tr><td><strong>ScrapX</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="personas">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Personas &amp; Empathy Mapping</div>
+              <h2>The people we designed for.</h2>
+            </div>
+            <div class="cs-cards-2">
+              <div class="cs-card">
+                <span class="cs-card-num">Seller Persona</span>
+                <h3>Meena Sharma — Household Seller, 38 (Bengaluru)</h3>
+                <p>Uses WhatsApp, Swiggy, and Zomato daily. Wants fair scrap rates and safe, scheduled doorstep pickups without negotiating alone with unknown collectors.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Dealer Persona (v2 Roadmap)</span>
+                <h3>Ravi Kumar — Scrap Dealer, 34 (Hyderabad)</h3>
+                <p>Loses fuel and income on no-show pickups and lacks a verified reputation system to expand beyond his immediate neighbourhood.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="ia">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act III · Chapter 04 &amp; 05 — IA &amp; Lo-Fi Iterations</div>
+              <h2>Thinking in structure, not pixels.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">Home Ticker</span><h3>14s → 4s to Locate Rates</h3><p>Moving live iron/paper/plastic prices above the fold cut rate discovery time from 14 seconds to 4 seconds.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Trust Signals</span><h3>Reliability Score</h3><p>Renaming "Star Rating" to "Reliability Score" raised comprehension from 3/8 to 8/8 participants.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Tracking Clarity</span><h3>3-Element Focus</h3><p>Stripping tracking down to ETA, dealer card, and live map ensured 8/8 understood arrival immediately.</p></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="brand">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act IV · Chapter 06 — Brand Identity &amp; Design System</div>
+              <h2>The mark that says trust me.</h2>
+              <p class="cs-prose">Scrap Teal (#0C9488) bridges environmental recycling green and financial reliability blue, paired with Playfair Display, Plus Jakarta Sans, DM Mono, and Instrument Serif Italic.</p>
+            </div>
+            <div class="cs-swatches">
+              <button type="button" class="cs-swatch" data-copy="#0C9488"><div class="cs-swatch-color" style="background:#0C9488;"></div><div class="cs-swatch-info"><strong>Scrap Teal</strong><span>#0C9488</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#1AB5A8"><div class="cs-swatch-color" style="background:#1AB5A8;"></div><div class="cs-swatch-info"><strong>Light Teal</strong><span>#1AB5A8</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#030807"><div class="cs-swatch-color" style="background:#030807;"></div><div class="cs-swatch-info"><strong>Deep Dark</strong><span>#030807</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#E7E6E2"><div class="cs-swatch-color" style="background:#E7E6E2;"></div><div class="cs-swatch-info"><strong>Warm White</strong><span>#E7E6E2</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#6F7572"><div class="cs-swatch-color" style="background:#6F7572;"></div><div class="cs-swatch-info"><strong>Muted Sage</strong><span>#6F7572</span></div></button>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="screens">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">High-Fidelity Screens</div>
+              <h2>The final visual language.</h2>
+            </div>
+            <div class="cs-screens-grid">
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/scrapx/screen-1.png" data-caption="Screen 01 — Home Dashboard"><img src="../assets/projects/scrapx/screen-1.png" alt="ScrapX Home Dashboard" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Home Dashboard</h4><p>Quick price ticker, scrap categories, and pickup booking immediately accessible.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/scrapx/screen-2.png" data-caption="Screen 02 — Live Price Discovery"><img src="../assets/projects/scrapx/screen-2.png" alt="ScrapX Live Price Discovery" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Live Price Discovery</h4><p>Transparent market rates across metals, plastics, electronics, and paper.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/scrapx/screen-3.png" data-caption="Screen 03 — Pickup Scheduling"><img src="../assets/projects/scrapx/screen-3.png" alt="ScrapX Pickup Scheduling" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Pickup Scheduling</h4><p>Calendar and time-slot picker inspired by familiar appointment booking flows.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/scrapx/screen-4.png" data-caption="Screen 04 — Real-Time Pickup Tracking"><img src="../assets/projects/scrapx/screen-4.png" alt="ScrapX Real-Time Tracking" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Real-Time Tracking</h4><p>Live collector route, ETA countdown, and status pills eliminate waiting anxiety.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/scrapx/screen-5.png" data-caption="Screen 05 — Dealer Profile & Trust"><img src="../assets/projects/scrapx/screen-5.png" alt="ScrapX Dealer Profile" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 05</span><h4>Dealer Profile &amp; Trust</h4><p>Verified ID badge, Reliability Score, completed pickups, and service areas.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/scrapx/screen-6.png" data-caption="Screen 06 — Orders & Transaction History"><img src="../assets/projects/scrapx/screen-6.png" alt="ScrapX Transaction History" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 06</span><h4>Transaction History</h4><p>Itemised digital receipts replacing lost paper notebooks for sellers and dealers.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="testing">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act V · Chapter 07 — Usability Testing (n=8)</div>
+              <h2>Does it actually work?</h2>
+              <p class="cs-prose">8 moderated sessions (5 sellers, 3 dealers) across 3 iterative rounds on the Figma prototype.</p>
+            </div>
+            <div class="cs-table-wrap">
+              <table class="cs-table">
+                <thead><tr><th>Task</th><th>V1 Result</th><th>After Iteration</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Find live iron price</td><td>Avg 14s</td><td>Avg 4s (above fold)</td><td>✓ Resolved</td></tr>
+                  <tr><td>Book a pickup</td><td>62% (6 steps)</td><td>91% (4 steps)</td><td>✓ Resolved</td></tr>
+                  <tr><td>Understand dealer rating</td><td>5/8 misread as popularity</td><td>8/8 understood "Reliability Score"</td><td>✓ Resolved</td></tr>
+                  <tr><td>Complete digital payment</td><td>50%</td><td>75% (with UPI guide)</td><td>~ Improved</td></tr>
+                  <tr><td>Find transaction history</td><td>37%</td><td>88% (moved to bottom nav)</td><td>✓ Resolved</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="learnings">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act VII · Chapter 09 — Reflections</div>
+              <h2>What the process taught me.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Trust is the Real Product</h3><p>Emotional safety is a design requirement, not an afterthought.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Field Research Matters</h3><p>Observing real household scrap handovers uncovered pain points no survey could catch.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Naming Is Design</h3><p>Renaming "Star Rating" to "Reliability Score" fixed a comprehension failure instantly.</p></div>
+            </div>
+
+            <div class="cs-next-bar">
+              <a href="crowdfix.html" class="cs-next-card"><span>Previous Case Study</span><strong>← CrowdFix</strong></a>
+              <a href="fruitice.html" class="cs-next-card"><span>Next Case Study</span><strong>FruitIce →</strong></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand"><img src="../assets/brand/logo-alt.svg" alt="Sharon Derik" width="34" height="34"><div><strong>Sharon Derik</strong><div class="footer-copy">ScrapX UX Case Study</div></div></div>
+        <div class="footer-actions"><a href="../home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Get in Touch →</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image preview">×</button>
+    <img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/gsap-animations.js" defer></script>
+</body>
+</html>

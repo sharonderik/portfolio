@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FruitIce — Food &amp; Beverage UX Case Study | Sharon Derik</title>
+  <meta name="description" content="FruitIce UX Case Study by Sharon Derik: Live stock visibility, GPS store locator, and integrated loyalty rewards for a natural fruit ice cream brand.">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <style>
+    :root { --cs-accent: #5BCAE9; --cs-accent-soft: rgba(91, 202, 233, 0.16); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark"><img src="../assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span>
+        <span class="brand-name">Sharon Derik<span>Case Study · 03</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Case Study Navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">All Projects</a>
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#screens" class="nav-link">UI Screens</a>
+        <a href="#system" class="nav-link">System</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://www.figma.com/proto/raEBQhFgD07Ye3qb94PAUz/FruitIce?page-id=0%3A1&node-id=536-738&viewport=-2036%2C1631%2C0.24&t=BNjauUuvSCam7JhZ-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=62%3A93" target="_blank" rel="noopener noreferrer" class="nav-cta nav-cta-desktop">Prototype ↗</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer"><span class="nav-toggle-lines"><span></span><span></span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links">
+      <a href="../index.html"><span>01</span>Home</a>
+      <a href="../projects.html"><span>02</span>All Projects</a>
+      <a href="#overview"><span>03</span>Overview</a>
+      <a href="#screens"><span>04</span>UI Screens</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
+        <div class="cs-kicker gsap-hero">UI/UX Design · Food &amp; Beverage · Mobile App · 2025</div>
+        <h1 class="cs-title gsap-hero">FruitIce.</h1>
+        <p class="cs-lead gsap-hero">When the ice cream is perfect but the digital experience isn't — closing the gap between a great product and a broken customer journey.</p>
+        <div class="cs-hero-actions gsap-hero">
+          <a href="https://www.figma.com/proto/raEBQhFgD07Ye3qb94PAUz/FruitIce?page-id=0%3A1&node-id=536-738&viewport=-2036%2C1631%2C0.24&t=BNjauUuvSCam7JhZ-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=62%3A93" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent cs-btn-accent--dark-ink btn-magnetic">View App Prototype →</a>
+          <a href="#screens" class="btn btn-secondary">Explore 6 Screens ↓</a>
+        </div>
+        <div class="cs-metrics-bar gsap-stagger-group">
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">6</div><div class="cs-metric-label">Screens Designed</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">5</div><div class="cs-metric-label">Pain Points Solved</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">4 Apps</div><div class="cs-metric-label">Competitive Audit</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">4 Weeks</div><div class="cs-metric-label">Timeline (Solo)</div></div>
+        </div>
+        <div class="cs-hero-cover gsap-reveal">
+          <img src="../assets/thumbnails/fruitice.jpg" alt="FruitIce Mobile App Showcase">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cs-layout">
+        <aside class="cs-toc">
+          <div class="cs-toc-title">Scenes</div>
+          <div class="cs-toc-list">
+            <a href="#overview" class="is-active">01 · Overview</a>
+            <a href="#problem">02 · Five Friction Points</a>
+            <a href="#solution">03 · Constraint-First Answers</a>
+            <a href="#screens">04 · 6 Annotated Screens</a>
+            <a href="#system">05 · Colour &amp; Motion</a>
+            <a href="#learnings">06 · Learnings</a>
+          </div>
+        </aside>
+
+        <div class="cs-content">
+          <section class="cs-section gsap-reveal" id="overview">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act I · Scene 01 of 06</div>
+              <h2>What is FruitIce?</h2>
+              <p class="cs-prose">FruitIce had loyal customers and real fruit ice creams — yet zero digital infrastructure. Customers arrived at closed outlets, missed seasonal flavors, and couldn't check stock before leaving home. Every screen in this concept directly solves one of five drop-off moments.</p>
+            </div>
+            <div class="cs-glance-grid">
+              <div class="cs-glance-item"><span>Category</span><strong>Food &amp; Beverage</strong></div>
+              <div class="cs-glance-item"><span>Platform</span><strong>iOS &amp; Android</strong></div>
+              <div class="cs-glance-item"><span>Research</span><strong>Audit (Swiggy, Zomato, Amul, BR) + 4 Interviews</strong></div>
+              <div class="cs-glance-item"><span>Scope</span><strong>6 Screens · Prototype · Design System</strong></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="problem">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act II · Scene 02 — The Problem</div>
+              <h2>Five things blocking joy.</h2>
+            </div>
+            <div class="cs-cards-2">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>No Real-Time Stock Visibility</h3><p>Customers arrived only to discover their favorite mango or passionfruit flavor was sold out.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Store Location Guessing</h3><p>Outdated Google Maps listings forced users to call unanswered numbers or drive blindly.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Unknown Open / Closed Hours</h3><p>Holiday hours and early closures weren't surfaced before the customer left home.</p></div>
+              <div class="cs-card"><span class="cs-card-num">04 &amp; 05</span><h3>Silent Launches &amp; Invisible Loyalty</h3><p>Seasonal drops went unnoticed and redeeming loyalty points required staff assistance (5+ taps).</p></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="solution">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act III · Scene 03 — Five Answers</div>
+              <h2>Making physical delight accessible before the first scoop.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">Surface Stock</span><h3>Card-Level Availability</h3><p>Live "In Stock / Low Stock / Sold Out" badges directly on discovery cards — zero extra taps.</p></div>
+              <div class="cs-card"><span class="cs-card-num">GPS First</span><h3>Outlet Locator Tab</h3><p>Elevated GPS store finder to primary navigation with live open status and closing-time alerts.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Rupee Framing</span><h3>₹40 Off vs 400 Points</h3><p>Surfacing redeemable value in rupees directly at checkout removes mental math and nudges redemption.</p></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="screens">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act V · Scene 06 — Annotated Screens</div>
+              <h2>Screens that make you hungry.</h2>
+            </div>
+            <div class="cs-screens-grid">
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/fruitice/screen-1.png" data-caption="Screen 01 — Onboarding & Home"><img src="../assets/projects/fruitice/screen-1.png" alt="FruitIce Onboarding and Home" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Onboarding &amp; Home</h4><p>Leads directly with full-bleed flavor photography instead of a 3-slide tutorial.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/fruitice/screen-2.png" data-caption="Screen 02 — Flavor Discovery"><img src="../assets/projects/fruitice/screen-2.png" alt="FruitIce Flavor Discovery" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Flavor Discovery</h4><p>Vivid flavor cards showing live stock status and nearest outlet distance at browse level.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/fruitice/screen-3.png" data-caption="Screen 03 — Store Locator"><img src="../assets/projects/fruitice/screen-3.png" alt="FruitIce Store Locator" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Store Locator</h4><p>GPS-centered map with branded pins, live open/closed hours, and one-tap directions.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/fruitice/screen-4.png" data-caption="Screen 04 — Order & Customize"><img src="../assets/projects/fruitice/screen-4.png" alt="FruitIce Order and Customize" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Order &amp; Customize</h4><p>Sticky thumb-zone add-to-cart bar with real-time price updates and max two options visible.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/fruitice/screen-5.png" data-caption="Screen 05 — Loyalty & Rewards"><img src="../assets/projects/fruitice/screen-5.png" alt="FruitIce Loyalty and Rewards" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 05</span><h4>Loyalty &amp; Rewards</h4><p>Next-reward progress bar and instant rupee savings replacing buried history tables.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/fruitice/screen-6.png" data-caption="Screen 06 — User Profile"><img src="../assets/projects/fruitice/screen-6.png" alt="FruitIce User Profile" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 06</span><h4>Personalized Profile</h4><p>Consolidated saved flavors, home outlet, and targeted launch/closing-time alerts.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="system">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Scene 08b — Visual Identity System</div>
+              <h2>Colour, Type &amp; Motion</h2>
+              <p class="cs-prose">Near-black void (#080A0C) gives vibrant FruitIce Cyan (#5BCAE9) and FruitIce Yellow (#FAED22) room to breathe without feeling garish, paired with Poppins, Syne, and DM Mono.</p>
+            </div>
+            <div class="cs-swatches">
+              <button type="button" class="cs-swatch" data-copy="#5BCAE9"><div class="cs-swatch-color" style="background:#5BCAE9;"></div><div class="cs-swatch-info"><strong>FruitIce Cyan</strong><span>#5BCAE9</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#FAED22"><div class="cs-swatch-color" style="background:#FAED22;"></div><div class="cs-swatch-info"><strong>FruitIce Yellow</strong><span>#FAED22</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#080A0C"><div class="cs-swatch-color" style="background:#080A0C;"></div><div class="cs-swatch-info"><strong>Void BG</strong><span>#080A0C</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#F0FAFF"><div class="cs-swatch-color" style="background:#F0FAFF;"></div><div class="cs-swatch-info"><strong>Ice Ink</strong><span>#F0FAFF</span></div></button>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="learnings">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act VI · Scene 09 — Learnings</div>
+              <h2>What this project taught me.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Design Can Have Flavour</h3><p>Real fruit photography + expressive easing curves make the UI feel sensory and immediate.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Convenience Is the Product</h3><p>Surfacing GPS location and stock status upfront removes the biggest drop-off cause.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Rewards = Behaviour Design</h3><p>Showing ₹40 off instead of 400 points eliminates friction at checkout.</p></div>
+            </div>
+            <div class="cs-next-bar">
+              <a href="scrapx.html" class="cs-next-card"><span>Previous Case Study</span><strong>← ScrapX</strong></a>
+              <a href="spendly.html" class="cs-next-card"><span>Next Case Study</span><strong>Spendly →</strong></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand"><img src="../assets/brand/logo-alt.svg" alt="Sharon Derik" width="34" height="34"><div><strong>Sharon Derik</strong><div class="footer-copy">FruitIce UX Case Study</div></div></div>
+        <div class="footer-actions"><a href="../home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Get in Touch →</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/gsap-animations.js" defer></script>
+</body>
+</html>

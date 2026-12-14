@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CaliFit — Calisthenics UX Case Study | Sharon Derik</title>
+  <meta name="description" content="CaliFit UX Case Study by Sharon Derik: Visual skill trees, voice-guided form coaching, and a compassion-first rest model for bodyweight training.">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <style>:root { --cs-accent: #EDFE19; --cs-accent-soft: rgba(237, 254, 25, 0.16); }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="../index.html" class="brand-link"><span class="brand-mark"><img src="../assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span><span class="brand-name">Sharon Derik<span>Case Study · 05</span></span></a>
+      <nav class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link">All Projects</a><a href="#overview" class="nav-link">Overview</a><a href="#research" class="nav-link">Research</a><a href="#screens" class="nav-link">UI Screens</a></nav>
+      <div class="nav-actions">
+        <a href="https://www.figma.com/proto/d8a2x9OtEuNmn6804KBiNk/Untitled?page-id=0%3A1&node-id=33-506&viewport=-2560%2C-543%2C0.37&t=0AAMN8iNsZk5GkRh-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A2" target="_blank" rel="noopener noreferrer" class="nav-cta nav-cta-desktop">Prototype ↗</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer"><span class="nav-toggle-lines"><span></span><span></span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links"><a href="../index.html"><span>01</span>Home</a><a href="../projects.html"><span>02</span>All Projects</a><a href="#overview"><span>03</span>Overview</a><a href="#screens"><span>04</span>UI Screens</a></nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
+        <div class="cs-kicker gsap-hero">UX Case Study — 2024 · Fitness · Calisthenics · Mobile App</div>
+        <h1 class="cs-title gsap-hero">CaliFit.</h1>
+        <p class="cs-lead gsap-hero">Seven features. One mission: catch the person who's about to quit before they do — and give them a reason to come back tomorrow.</p>
+        <div class="cs-hero-actions gsap-hero">
+          <a href="https://www.figma.com/proto/d8a2x9OtEuNmn6804KBiNk/Untitled?page-id=0%3A1&node-id=33-506&viewport=-2560%2C-543%2C0.37&t=0AAMN8iNsZk5GkRh-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A2" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent cs-btn-accent--dark-ink btn-magnetic">View on Figma →</a>
+          <a href="#screens" class="btn btn-secondary">Explore 6 Screens ↓</a>
+        </div>
+        <div class="cs-metrics-bar gsap-stagger-group">
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">&lt;60s</div><div class="cs-metric-label">Onboarding to Session (47s avg)</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">92%</div><div class="cs-metric-label">Skill Tree Comprehension</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">6 Apps</div><div class="cs-metric-label">Audited + 200+ Reddit Threads</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">0</div><div class="cs-metric-label">Punishing Streak Penalties</div></div>
+        </div>
+        <div class="cs-hero-cover gsap-reveal">
+          <img src="../assets/thumbnails/califit.jpg" alt="CaliFit Calisthenics Mobile App Mockup">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cs-layout">
+        <aside class="cs-toc">
+          <div class="cs-toc-title">Acts</div>
+          <div class="cs-toc-list">
+            <a href="#overview" class="is-active">01 · Overview</a>
+            <a href="#research">02 · Research &amp; Priya</a>
+            <a href="#solution">03 · Skill Tree &amp; Rest</a>
+            <a href="#screens">04 · 6 Core Screens</a>
+            <a href="#system">05 · Visual System</a>
+            <a href="#learnings">06 · Learnings</a>
+          </div>
+        </aside>
+
+        <div class="cs-content">
+          <section class="cs-section gsap-reveal" id="overview">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act I · Scene 01 of 07</div>
+              <h2>What is CaliFit?</h2>
+              <p class="cs-prose">People don't quit fitness apps because they lack motivation — they quit because they lack direction. Audited 6 apps (Nike Training Club, Freeletics, Calisthenics Skill, Madbarz, Thenics, StreetWorkout), analysed 200+ Reddit threads on r/bodyweightfitness &amp; r/calisthenics, and ran 5 user interviews.</p>
+            </div>
+            <div class="cs-quote">
+              <blockquote>“People don't quit fitness because they lack motivation. They quit because they lack direction.”</blockquote>
+              <cite>— CaliFit Key Research Insight</cite>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="research">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act II · Scene 04 — Persona Priya, 27</div>
+              <h2>Understanding the dropout moment.</h2>
+            </div>
+            <div class="cs-cards-2">
+              <div class="cs-card"><span class="cs-card-num">62% Injured</span><h3>Form Coaching Is Safety</h3><p>Small GIFs cause shoulder/joint injuries. Timed audio cues keep eyes on movement rather than reading mid-rep.</p></div>
+              <div class="cs-card"><span class="cs-card-num">78% Demotivated</span><h3>Streaks Break Habits</h3><p>Consecutive-day streak counters punish real life. Replaced with a 7-day rolling ring and "welcome back" rest framing.</p></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="solution">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act IV · Scene 07 — The Coaching System</div>
+              <h2>Intelligent, adaptive, and compassion-first.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">47s Onboarding</span><h3>5 Targeted Questions</h3><p>Trimmed from 10 to 5 questions so everyone reaches their personalised programme immediately.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Hub &amp; Spoke</span><h3>Visual Skill Tree</h3><p>Three visibility levels (Mastered, Next Unlock %, Future) show concrete movement goals instead of abstract XP.</p></div>
+              <div class="cs-card"><span class="cs-card-num">15-Min Mode</span><h3>Adaptive Session Length</h3><p>One-tap energy &amp; time modifier adjusts today's session without breaking programme continuity.</p></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="screens">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act V · Scene 09 — 6 Core Screens</div>
+              <h2>6 screens. One cohesive vision.</h2>
+            </div>
+            <div class="cs-screens-grid">
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/califit/screen-1.png" data-caption="Screen 01 — 60s Onboarding"><img src="../assets/projects/califit/screen-1.png" alt="CaliFit Onboarding" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Onboarding</h4><p>5-question assessment generating an immediate personalised plan on completion.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/califit/screen-2.png" data-caption="Screen 02 — Home Dashboard"><img src="../assets/projects/califit/screen-2.png" alt="CaliFit Home Dashboard" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Home Dashboard</h4><p>One primary CTA — today's session — removing decision friction at app open.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/califit/screen-3.png" data-caption="Screen 03 — Active Workout Player"><img src="../assets/projects/califit/screen-3.png" alt="CaliFit Active Workout" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Active Workout</h4><p>Multi-angle form demos, breathing indicators, and timed voice cues.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/califit/screen-4.png" data-caption="Screen 04 — Visual Skill Tree"><img src="../assets/projects/califit/screen-4.png" alt="CaliFit Skill Tree" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Skill Tree</h4><p>Hub-and-spoke progression map from standard push-ups to advanced holds.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/califit/screen-5.png" data-caption="Screen 05 — Progress Dashboard"><img src="../assets/projects/califit/screen-5.png" alt="CaliFit Progress Dashboard" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 05</span><h4>Progress Dashboard</h4><p>7-day rolling consistency ring and strength volume trends without streak guilt.</p></div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/califit/screen-6.png" data-caption="Screen 06 — Profile & Identity"><img src="../assets/projects/califit/screen-6.png" alt="CaliFit Profile" loading="lazy"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 06</span><h4>Profile</h4><p>Doubles as a fitness identity card highlighting skills mastered and 90-day trajectory.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="system">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Scene 10 — Visual Identity</div>
+              <h2>Dark-first high-contrast energy.</h2>
+            </div>
+            <div class="cs-swatches">
+              <button type="button" class="cs-swatch" data-copy="#EDFE19"><div class="cs-swatch-color" style="background:#EDFE19;"></div><div class="cs-swatch-info"><strong>Electric Yellow</strong><span>#EDFE19</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#060805"><div class="cs-swatch-color" style="background:#060805;"></div><div class="cs-swatch-info"><strong>Void Dark</strong><span>#060805</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#111407"><div class="cs-swatch-color" style="background:#111407;"></div><div class="cs-swatch-info"><strong>Elevated Surface</strong><span>#111407</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#F0F2E8"><div class="cs-swatch-color" style="background:#F0F2E8;"></div><div class="cs-swatch-info"><strong>Off-White Ink</strong><span>#F0F2E8</span></div></button>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="learnings">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act VII · Scene 13 — Reflections</div>
+              <h2>What CaliFit taught me.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Design for Doubt</h3><p>The morning after a missed session determines whether a user ever opens the app again.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Safety Is UX</h3><p>Bad fitness UX causes physical injury; timed voice coaching protects users mid-rep.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Compassion Wins</h3><p>Respecting human fallibility beats demanding perfection every single time.</p></div>
+            </div>
+            <div class="cs-next-bar">
+              <a href="spendly.html" class="cs-next-card"><span>Previous Case Study</span><strong>← Spendly</strong></a>
+              <a href="viewly.html" class="cs-next-card"><span>Next Case Study</span><strong>Viewly →</strong></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-inner"><div class="footer-brand"><img src="../assets/brand/logo-alt.svg" alt="Sharon Derik" width="34" height="34"><div><strong>Sharon Derik</strong><div class="footer-copy">CaliFit UX Case Study</div></div></div><div class="footer-actions"><a href="../home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Get in Touch →</a></div></div></div></footer>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/gsap-animations.js" defer></script>
+</body>
+</html>

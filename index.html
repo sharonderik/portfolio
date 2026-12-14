@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sharon Derik — Interactive 3D UI/UX Designer Portfolio</title>
+  <meta name="description" content="Explore Sharon Derik's interactive 3D UI/UX & Product Designer portfolio — pilot a futuristic hovercraft across floating islands featuring CrowdFix, ScrapX, Spendly, CaliFit, Viewly, LifeTrack, and 20 digital projects.">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/world.css">
+</head>
+<body>
+  <!-- 3D WebGL Canvas -->
+  <canvas id="worldCanvas" aria-label="Interactive 3D Portfolio World"></canvas>
+
+  <!-- Minimal Auto-Dismissing Preloader -->
+  <div class="loader-overlay" id="loaderOverlay" aria-live="polite">
+    <div class="loader-pill-card">
+      <img src="assets/brand/logo.svg" alt="Sharon Derik" width="36" height="36">
+      <div style="flex:1;min-width:180px;">
+        <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;margin-bottom:6px;">
+          <span id="loaderStatusLabel">Loading 3D Portfolio...</span>
+          <span id="loaderProgressPct">20%</span>
+        </div>
+        <div class="loader-progress-bar" style="margin-bottom:0;">
+          <div class="loader-progress-fill" id="loaderProgressFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Landing Homepage Hero Card (shows immediately over live 3D world, hides when driving) -->
+  <section class="landing-hero-card" id="landingHeroCard" aria-label="Portfolio Introduction">
+    <div class="lh-badge"><span class="lh-dot"></span>Open to Freelance &amp; Full-Time Opportunities</div>
+    <h1 class="lh-title">Sharon <span class="serif">Derik.</span></h1>
+    <div class="lh-role">UI/UX &amp; Product Designer · Starstack Technologies</div>
+    <p class="lh-lead">
+      I design intuitive digital products that simplify complex user journeys, improve usability, and create meaningful experiences — for mobile apps, SaaS platforms &amp; modern web interfaces.
+    </p>
+    <div class="lh-stats">
+      <div><strong>10+</strong><span>Projects</span></div>
+      <div><strong>2+</strong><span>Years Exp</span></div>
+      <div><strong>10+</strong><span>Tools</span></div>
+      <div><strong>∞</strong><span>Ideas</span></div>
+    </div>
+    <div class="lh-actions">
+      <button type="button" class="btn btn-primary" id="flyExploreBtn">Explore 3D World (WASD) →</button>
+      <a href="projects.html" class="btn btn-secondary">All 18 Projects</a>
+      <a href="home.html" class="btn btn-ghost">Classic 2D View</a>
+    </div>
+  </section>
+
+  <!-- Heads-Up Display -->
+  <div class="hud">
+    <header class="hud-top">
+      <div class="hud-top-row">
+        <div class="hud-pill">
+          <div class="hud-brand">
+            <img src="assets/brand/logo.svg" alt="Sharon Derik" width="30" height="30">
+            <div>
+              <strong>Sharon Derik</strong>
+              <span id="hudLocation">00 · Home Plaza</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="hud-nav-pills hud-nav-desktop" aria-label="3D Island Navigation">
+          <button type="button" class="hud-nav-btn is-active" data-district="home">Home</button>
+          <button type="button" class="hud-nav-btn" data-district="about">About &amp; Skills</button>
+          <button type="button" class="hud-nav-btn" data-district="projects">Projects</button>
+          <button type="button" class="hud-nav-btn" data-district="services">Services</button>
+          <button type="button" class="hud-nav-btn" data-district="journey">Experience</button>
+          <button type="button" class="hud-nav-btn" data-district="contact">Contact</button>
+        </nav>
+
+        <div class="hud-utilities">
+          <button type="button" class="hud-icon-btn" id="hudSoundBtn" title="Toggle procedural audio">🔇 <span class="hud-btn-label">Sound Off</span></button>
+          <button type="button" class="hud-icon-btn" id="hudResetBtn" title="Reset hovercraft position (R)">↺ <span class="hud-btn-label">Reset</span></button>
+          <button type="button" class="hud-icon-btn" id="hudPauseBtn" title="Pause simulation (Esc)">⏸ <span class="hud-btn-label">Pause</span></button>
+          <a href="home.html" class="hud-icon-btn" title="Switch to Classic 2D Scrollable View">2D <span class="hud-btn-label">View </span>↗</a>
+        </div>
+      </div>
+
+      <nav class="hud-nav-pills hud-nav-mobile" aria-label="3D Island Mobile Navigation">
+        <button type="button" class="hud-nav-btn is-active" data-district="home">Home</button>
+        <button type="button" class="hud-nav-btn" data-district="about">About &amp; Skills</button>
+        <button type="button" class="hud-nav-btn" data-district="projects">Projects</button>
+        <button type="button" class="hud-nav-btn" data-district="services">Services</button>
+        <button type="button" class="hud-nav-btn" data-district="journey">Experience</button>
+        <button type="button" class="hud-nav-btn" data-district="contact">Contact</button>
+      </nav>
+    </header>
+
+    <!-- Desktop Controls Guide -->
+    <div class="hud-bottom-left">
+      <div class="controls-guide" aria-label="On-Screen Controls Guide">
+        <span class="controls-guide-item"><span class="kbd">WASD</span>/<span class="kbd">↑↓←→</span> Fly</span>
+        <span class="controls-guide-item"><span class="kbd">Drag</span> Camera</span>
+        <span class="controls-guide-item"><span class="kbd">Space</span> Jump</span>
+        <span class="controls-guide-item"><span class="kbd">Enter</span> Open</span>
+        <span class="controls-guide-item"><span class="kbd">R</span> Reset</span>
+        <span class="controls-guide-item"><span class="kbd">Esc</span> Pause/Close</span>
+      </div>
+    </div>
+
+    <!-- Live Mini Radar -->
+    <div class="hud-bottom-right">
+      <div class="radar-box" aria-label="Archipelago Mini Radar">
+        <canvas id="radarCanvas" width="134" height="134"></canvas>
+        <div class="radar-speed">
+          <span>RADAR</span>
+          <span id="radarSpeed">0 KM/H</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contextual Proximity Prompt -->
+    <div class="zone-prompt" id="zonePrompt">
+      <button type="button" class="zone-prompt-btn" id="zonePromptBtn">
+        <span id="zonePromptText">Press [ENTER] or Click to Open</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile / Tablet Touch Controls -->
+  <div class="touch-controls" id="touchControls">
+    <div class="touch-joystick" id="touchJoystick" aria-label="Virtual Flight Stick">
+      <div class="touch-knob" id="touchKnob"></div>
+    </div>
+    <div class="touch-action-btns">
+      <button type="button" class="touch-btn touch-btn--boost" id="touchBoostBtn">BOOST / JUMP</button>
+      <button type="button" class="touch-btn" id="touchOpenBtn">OPEN PANEL</button>
+    </div>
+  </div>
+
+  <!-- Slide-Over Portfolio Content Panel -->
+  <div class="panel-backdrop" id="panelBackdrop"></div>
+  <aside class="info-panel" id="infoPanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <div>
+        <div class="panel-eyebrow" id="panelEyebrow">Section</div>
+        <h2 class="panel-title" id="panelTitle">Title</h2>
+      </div>
+      <button type="button" class="panel-close" id="panelClose" aria-label="Close panel">×</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </aside>
+
+  <!-- Pause Overlay -->
+  <div class="pause-modal" id="pauseModal" role="dialog" aria-modal="true" aria-label="Paused">
+    <div class="pause-card">
+      <div class="panel-eyebrow">Simulation Paused</div>
+      <h2 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:10px;">Take a Breather.</h2>
+      <p class="panel-prose">Resume exploring the 3D islands or jump straight to the full 2D directory and resume.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;">
+        <button type="button" class="btn btn-primary" id="resumeBtn">Resume 3D World →</button>
+        <a href="home.html" class="btn btn-secondary">Open Full 2D Homepage ↗</a>
+        <a href="projects.html" class="btn btn-secondary">All 18 Projects Directory ↗</a>
+        <a href="assets/docs/Sharon_Derik_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Download Resume PDF ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graceful WebGL Fallback -->
+  <section class="webgl-fallback" id="webglFallback" aria-label="Accessible Portfolio Fallback">
+    <div style="max-width:780px;margin:0 auto;">
+      <h1 style="font-family:var(--font-display);font-size:2.4rem;margin-bottom:12px;">Sharon Derik — UI/UX &amp; Product Designer</h1>
+      <p class="panel-prose">WebGL 3D rendering is unavailable on this browser/device. You can explore the complete portfolio directly below:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 32px;">
+        <a href="home.html" class="btn btn-primary">Open 2D Homepage →</a>
+        <a href="projects.html" class="btn btn-secondary">Explore All 18 Projects →</a>
+        <a href="web-concepts.html" class="btn btn-secondary">Web Design Concepts ↗</a>
+        <a href="assets/docs/Sharon_Derik_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Download Resume PDF ↗</a>
+      </div>
+      <div class="panel-card">
+        <h4>Contact Sharon Derik</h4>
+        <p>Email: <a href="mailto:sharonderik4@gmail.com">sharonderik4@gmail.com</a> · WhatsApp: <a href="https://wa.me/919567738318">+91 95677 38318</a> · Kannur &amp; Kochi, Kerala, India</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/world/app.js"></script>
+</body>
+</html>

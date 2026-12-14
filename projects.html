@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Projects — Sharon Derik</title>
+  <meta name="description" content="Explore all UI/UX case studies, SaaS dashboards, and web design concepts by Sharon Derik (2024–2026).">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="index.html" class="brand-link" aria-label="Sharon Derik Home">
+        <span class="brand-mark">
+          <img src="assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38">
+        </span>
+        <span class="brand-name">
+          Sharon Derik
+          <span>All Projects</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="home.html#about" class="nav-link">About</a>
+        <a href="projects.html" class="nav-link is-active">All Projects</a>
+        <a href="web-concepts.html" class="nav-link">Web Concepts</a>
+        <a href="assets/docs/Sharon_Derik_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link">Resume ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/919567738318" target="_blank" rel="noopener noreferrer" class="nav-cta nav-cta-desktop btn-magnetic">Hire Me ↗</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="nav-toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+      <a href="index.html"><span>01</span>Home</a>
+      <a href="home.html#about"><span>02</span>About</a>
+      <a href="projects.html"><span>03</span>All Projects</a>
+      <a href="web-concepts.html"><span>04</span>Web Concepts</a>
+      <a href="home.html#contact"><span>05</span>Contact</a>
+    </nav>
+    <div class="mobile-drawer-meta">
+      <a href="assets/docs/Sharon_Derik_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Resume PDF ↗</a>
+      <a href="https://wa.me/919567738318" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Hire Me ↗</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="projects-hero">
+      <div class="container">
+        <div class="section-eyebrow gsap-hero">Selected Work · 2024 – 2026</div>
+        <h1 class="section-title gsap-hero" style="margin-bottom:18px;">
+          All <span class="serif-italic">Projects</span>.
+        </h1>
+        <p class="section-subtitle gsap-hero" style="max-width:680px;margin-bottom:32px;">
+          UI/UX designs, web experiences, and dashboards — built in Figma, shipped with intent. Every project solves a real problem with a clear visual language.
+        </p>
+
+        <div class="stats-strip gsap-hero" style="margin-top:0;margin-bottom:36px;">
+          <div class="stat-cell">
+            <div class="stat-num">11</div>
+            <div class="stat-label">UX Case Studies</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">03</div>
+            <div class="stat-label">Dashboards</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">07</div>
+            <div class="stat-label">Web Design Concepts</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">18</div>
+            <div class="stat-label">Published Works</div>
+          </div>
+        </div>
+
+        <div class="filter-bar gsap-hero" role="region" aria-label="Project Category Filters">
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab is-active" data-filter="all">All Projects</button>
+            <button type="button" class="filter-tab" data-filter="uiux">UI / UX</button>
+            <button type="button" class="filter-tab" data-filter="dashboard">Dashboard UI</button>
+            <button type="button" class="filter-tab" data-filter="web">Web Design</button>
+          </div>
+          <div class="filter-count" id="filterCount">Showing 18 projects</div>
+        </div>
+
+        <div class="directory-grid gsap-stagger-group">
+          <!-- 1. CrowdFix -->
+          <article class="project-card gsap-stagger-item" data-category="uiux">
+            <div class="project-media">
+              <img src="assets/thumbnails/crowdfix-thumb.png" alt="CrowdFix Civic Tech App" loading="lazy">
+              <span class="project-index">UI/UX · Featured</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">CrowdFix</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Digital public grievance platform where citizens report local problems with voice-first input and gather community support for automated escalation.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Civic Tech</span>
+                  <span class="tag">Figma</span>
+                  <span class="tag">Case Study</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/crowdfix.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. LifeTrack -->
+          <article class="project-card gsap-stagger-item" data-category="uiux dashboard">
+            <div class="project-media">
+              <img src="assets/thumbnails/lifetrack.png" alt="LifeTrack Dashboard UI" loading="lazy">
+              <span class="project-index">UI/UX · Dashboard</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">LifeTrack</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Comprehensive life-management dashboard — habits, goals, vehicles, documents, health, and analytics unified in one clear interface.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Dashboard UI</span>
+                  <span class="tag">Figma</span>
+                  <span class="tag">Case Study</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/lifetrack.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. ScrapX -->
+          <article class="project-card gsap-stagger-item" data-category="uiux">
+            <div class="project-media">
+              <img src="assets/thumbnails/scrapx-hand.jpg" alt="ScrapX Recycling Marketplace" loading="lazy">
+              <span class="project-index">UI/UX · Marketplace</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">ScrapX</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Marketplace app connecting households and recycling vendors with transparent live rates and smart doorstep pickup scheduling.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Marketplace</span>
+                  <span class="tag">Figma</span>
+                  <span class="tag">Case Study</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/scrapx.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Spendly -->
+          <article class="project-card gsap-stagger-item" data-category="uiux">
+            <div class="project-media">
+              <img src="assets/thumbnails/spendly.jpg" alt="Spendly Personal Finance App" loading="lazy">
+              <span class="project-index">UI/UX · FinTech</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">Spendly</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">AI-powered app for smart expense tracking, budgeting, and investment advice — turning messy spending data into clear habits.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Mobile App</span>
+                  <span class="tag">AI FinTech</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/spendly.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. CaliFit -->
+          <article class="project-card gsap-stagger-item" data-category="uiux">
+            <div class="project-media">
+              <img src="assets/thumbnails/califit.jpg" alt="CaliFit Calisthenics App" loading="lazy">
+              <span class="project-index">UI/UX · FitTech</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">CaliFit</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Calisthenics training app with personalized bodyweight workouts, visual skill-tree progressions, and AI form coaching.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Mobile App</span>
+                  <span class="tag">Figma</span>
+                  <span class="tag">Case Study</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/califit.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Viewly -->
+          <article class="project-card gsap-stagger-item" data-category="uiux">
+            <div class="project-media">
+              <img src="assets/thumbnails/viewly.jpg" alt="Viewly OTT Platform UI" loading="lazy">
+              <span class="project-index">UI/UX · Media</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">Viewly</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Personalized OTT platform offering seamless discovery, mood-aware AI recommendations, and Focus Mode viewing.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Mobile App</span>
+                  <span class="tag">OTT</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/viewly.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. FruitIce -->
+          <article class="project-card gsap-stagger-item" data-category="uiux">
+            <div class="project-media">
+              <img src="assets/thumbnails/fruitice.jpg" alt="FruitIce Brand App" loading="lazy">
+              <span class="project-index">UI/UX · Brand App</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">FruitIce</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Mobile-first brand experience for ordering natural fruit desserts, custom combos, and discovering seasonal flavors.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Brand App</span>
+                  <span class="tag">Figma</span>
+                  <span class="tag">Case Study</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/fruitice.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. LoadGo -->
+          <article class="project-card gsap-stagger-item" data-category="uiux">
+            <div class="project-media">
+              <img src="assets/thumbnails/loadgo.png" alt="LoadGo Logistics App" loading="lazy">
+              <span class="project-index">UI/UX · Logistics</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">LoadGo</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">B2B mobile logistics platform designed to simplify goods transportation with 3-tap booking and live tracking for shop owners.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Logistics</span>
+                  <span class="tag">B2B Mobile</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/loadgo.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. Zest Zero -->
+          <article class="project-card gsap-stagger-item" data-category="uiux">
+            <div class="project-media">
+              <img src="assets/thumbnails/zestzero.jpg" alt="Zest Zero Sustainable Brand App" loading="lazy">
+              <span class="project-index">UI/UX · Sustainability</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">Zest Zero</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Zero-waste cooking kit brand &amp; companion app promoting sustainable living with eco-friendly packaging and planet-friendly recipes.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Eco Brand</span>
+                  <span class="tag">Figma</span>
+                  <span class="tag">Case Study</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/zestzero.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. FlowSight -->
+          <article class="project-card gsap-stagger-item" data-category="uiux dashboard">
+            <div class="project-media">
+              <img src="assets/thumbnails/flowsight.jpg" alt="FlowSight Sustainability Dashboard" loading="lazy">
+              <span class="project-index">Dashboard · SaaS</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">FlowSight</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">B2B water and energy monitoring analytics dashboard helping facility managers track consumption, anomalies, and ESG goals.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">SaaS Dashboard</span>
+                  <span class="tag">Analytics</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/flowsight.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. Student Dashboard -->
+          <article class="project-card gsap-stagger-item" data-category="uiux dashboard">
+            <div class="project-media">
+              <img src="assets/thumbnails/student-dashboard.jpg" alt="Student Academic Dashboard" loading="lazy">
+              <span class="project-index">Dashboard · EdTech</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">Student Dashboard</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Light-mode academic management workspace unifying courses, assignment deadlines, attendance, and grades in one F-pattern view.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">EdTech</span>
+                  <span class="tag">Dashboard UI</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="case-studies/student-dashboard.html" class="project-link-text">View Case Study →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12. CineLux -->
+          <article class="project-card gsap-stagger-item" data-category="web">
+            <div class="project-media">
+              <img src="assets/thumbnails/web-cinelux.jpg" alt="CineLux Cinema Booking Website" loading="lazy">
+              <span class="project-index">Web Design · Featured</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">CineLux</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Luxury movie ticket booking platform offering smooth seat selection, IMAX/4DX formats, and real-time theatre schedules.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Web Design</span>
+                  <span class="tag">Booking UI</span>
+                  <span class="tag">WordPress</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="web-concepts.html#cinelux" class="project-link-text">Explore Concept →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 15. StoneCraft -->
+          <article class="project-card gsap-stagger-item" data-category="web">
+            <div class="project-media">
+              <img src="assets/thumbnails/web-stonecraft.jpg" alt="StoneCraft Construction Website" loading="lazy">
+              <span class="project-index">Web Design</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">StoneCraft</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Modern construction website UI highlighting architectural projects, structural engineering services, and client trust.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Web Design</span>
+                  <span class="tag">Corporate</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="web-concepts.html#stonecraft" class="project-link-text">Explore Concept →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 16. RenoRevive -->
+          <article class="project-card gsap-stagger-item" data-category="web">
+            <div class="project-media">
+              <img src="assets/thumbnails/web-renorevive.jpg" alt="RenoRevive Home Renovation Website" loading="lazy">
+              <span class="project-index">Web Design</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">RenoRevive</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Home renovation service website focused on before-and-after transformations, consultation booking, and local trust.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Web Design</span>
+                  <span class="tag">Service Brand</span>
+                  <span class="tag">WordPress</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="web-concepts.html#renorevive" class="project-link-text">Explore Concept →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 17. Velvet Bean -->
+          <article class="project-card gsap-stagger-item" data-category="web">
+            <div class="project-media">
+              <img src="assets/thumbnails/web-velvetbean.jpg" alt="Velvet Bean Artisan Cafe Website" loading="lazy">
+              <span class="project-index">Web Design</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">Velvet Bean</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Cozy artisan café website UI reflecting warmth, craft coffee, signature menu discovery, and curated shop items.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Café Brand</span>
+                  <span class="tag">Web Design</span>
+                  <span class="tag">WordPress</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="web-concepts.html#velvet-bean" class="project-link-text">Explore Concept →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 18. Eventora -->
+          <article class="project-card gsap-stagger-item" data-category="web">
+            <div class="project-media">
+              <img src="assets/thumbnails/web-eventora.jpg" alt="Eventora Event Management Website" loading="lazy">
+              <span class="project-index">Web Design</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">Eventora</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Event management platform simplifying planning, corporate &amp; wedding showcases, FAQs, and client inquiries.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Events</span>
+                  <span class="tag">Web Design</span>
+                  <span class="tag">WordPress</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="web-concepts.html#eventora" class="project-link-text">Explore Concept →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 19. InfiniTic -->
+          <article class="project-card gsap-stagger-item" data-category="web">
+            <div class="project-media">
+              <img src="assets/thumbnails/web-infintic.jpg" alt="InfiniTic Watch E-commerce Website" loading="lazy">
+              <span class="project-index">Web Design</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">InfiniTic</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Analogue &amp; smart watch landing page focused on precision craftsmanship, collection browsing, and brand storytelling.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">E-Commerce</span>
+                  <span class="tag">Web Design</span>
+                  <span class="tag">Luxury</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="web-concepts.html#infinitic" class="project-link-text">Explore Concept →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 20. ZestZero Web Prototype -->
+          <article class="project-card gsap-stagger-item" data-category="web">
+            <div class="project-media">
+              <img src="assets/thumbnails/web-zestzero.jpg" alt="ZestZero Web Landing Page Prototype" loading="lazy">
+              <span class="project-index">Web Design · Figma</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-title-row">
+                  <h2 class="project-title">ZestZero Web</h2>
+                  <span class="circle-arrow" aria-hidden="true">↗</span>
+                </div>
+                <p class="project-desc">Interactive web prototype for Zest Zero's zero-waste cooking kits, sustainability mission, and subscription onboarding.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;">
+                  <span class="tag">Eco Brand</span>
+                  <span class="tag">Web Prototype</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+              <div class="project-footer">
+                <a href="https://www.figma.com/proto/R5ktBBW3uHLVyVsi9TUW0G/Untitled?page-id=0%3A1&node-id=1-2" target="_blank" rel="noopener noreferrer" class="project-link-text">Open Figma Prototype ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/brand/logo-alt.svg" alt="Sharon Derik Logo" width="34" height="34">
+          <div>
+            <strong>Sharon Derik</strong>
+            <div class="footer-copy">Designed &amp; Built by Sharon Derik</div>
+          </div>
+        </div>
+        <div class="footer-actions">
+          <a href="index.html" class="btn btn-ghost">Home</a>
+          <a href="home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Start a Project →</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/gsap-animations.js" defer></script>
+</body>
+</html>

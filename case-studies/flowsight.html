@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowSight — Sustainability Analytics Case Study | Sharon Derik</title>
+  <meta name="description" content="FlowSight UX Case Study by Sharon Derik: B2B water and energy resource intelligence dashboard built for F-pattern clarity.">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <style>:root { --cs-accent: #2563EB; --cs-accent-soft: rgba(37, 99, 235, 0.2); }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="../index.html" class="brand-link"><span class="brand-mark"><img src="../assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span><span class="brand-name">Sharon Derik<span>Case Study · 11</span></span></a>
+      <nav class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link">All Projects</a><a href="#overview" class="nav-link">Overview</a><a href="#research" class="nav-link">Research</a><a href="#screens" class="nav-link">Designs</a></nav>
+      <div class="nav-actions">
+        <a href="https://www.figma.com/proto/TTpCO11P9ttNhqkdxNK9Ry/Untitled?page-id=0%3A1&node-id=1-2&viewport=-875%2C97%2C0.13&t=oW17MhffxUKmtp3z-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2" target="_blank" rel="noopener noreferrer" class="nav-cta nav-cta-desktop">Prototype ↗</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer"><span class="nav-toggle-lines"><span></span><span></span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links"><a href="../index.html"><span>01</span>Home</a><a href="../projects.html"><span>02</span>All Projects</a><a href="#overview"><span>03</span>Overview</a><a href="#screens"><span>04</span>Designs</a></nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
+        <div class="cs-kicker gsap-hero">Dashboard UI · 2025 · Sustainable Resource Intelligence</div>
+        <h1 class="cs-title gsap-hero">FlowSight.</h1>
+        <p class="cs-lead gsap-hero">Translating raw water and energy meter feeds into a 3-second actionable view for facility managers and sustainability teams.</p>
+        <div class="cs-hero-actions gsap-hero">
+          <a href="https://www.figma.com/proto/TTpCO11P9ttNhqkdxNK9Ry/Untitled?page-id=0%3A1&node-id=1-2&viewport=-875%2C97%2C0.13&t=oW17MhffxUKmtp3z-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent btn-magnetic">View Live Prototype ↗</a>
+          <a href="#screens" class="btn btn-secondary">Explore Designs ↓</a>
+        </div>
+        <div class="cs-metrics-bar gsap-stagger-group">
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">~40%</div><div class="cs-metric-label">Faster Task Completion (14s → 8s)</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">&lt;3s</div><div class="cs-metric-label">Highest Alert Detection</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">&lt;60s</div><div class="cs-metric-label">Self-Service PDF Export</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">2.3</div><div class="cs-metric-label">Avg Steps Per Core Task</div></div>
+        </div>
+        <div class="cs-hero-cover gsap-reveal">
+          <img src="../assets/thumbnails/flowsight.jpg" alt="FlowSight Sustainability Dashboard Mockup">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cs-layout">
+        <aside class="cs-toc">
+          <div class="cs-toc-title">Sections</div>
+          <div class="cs-toc-list">
+            <a href="#overview" class="is-active">01 · Overview</a>
+            <a href="#research">02 · Research &amp; F-Pattern</a>
+            <a href="#system">03 · Dual-Layer Palette</a>
+            <a href="#screens">04 · UI Highlights</a>
+            <a href="#learnings">05 · Learnings</a>
+          </div>
+        </aside>
+
+        <div class="cs-content">
+          <section class="cs-section gsap-reveal" id="overview">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">01–03 — The Brief</div>
+              <h2>Where is the waste, and what do I do about it?</h2>
+              <p class="cs-prose">Organizations overpay 20–35% annually on utilities because leaks and overnight HVAC waste only appear on monthly PDF bills weeks later. FlowSight answers three questions at a glance: how much am I using, is that normal, and what does it cost in money and CO₂?</p>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="research">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">04–08 — Facility Manager Interviews &amp; Wireframe Testing</div>
+              <h2>3 facility managers, 10 SMB surveys, and 14s → 8s F-pattern wins.</h2>
+              <p class="cs-prose">Audited EnergyHub, Sense App, WaterSmart, and Schneider SE. Moving baseline comparisons into the top-left KPI card cut consumption-verdict identification from 14 seconds to 8 seconds across 5 test participants.</p>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="system">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">09 — Design System</div>
+              <h2>UI Blue vs. Data Viz Colours (Zero Overlap).</h2>
+              <p class="cs-prose">UI chrome uses Primary Blue (#2563EB) with Inter legible down to 11px status pills, while water uses Teal and energy uses Orange (#F97316) so data signals never collide with interactive controls.</p>
+            </div>
+            <div class="cs-swatches">
+              <button type="button" class="cs-swatch" data-copy="#2563EB"><div class="cs-swatch-color" style="background:#2563EB;"></div><div class="cs-swatch-info"><strong>UI Primary Blue</strong><span>#2563EB</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#38BDF8"><div class="cs-swatch-color" style="background:#38BDF8;"></div><div class="cs-swatch-info"><strong>Water Teal/Sky</strong><span>#38BDF8</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#F97316"><div class="cs-swatch-color" style="background:#F97316;"></div><div class="cs-swatch-info"><strong>Energy Orange</strong><span>#F97316</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#10B981"><div class="cs-swatch-color" style="background:#10B981;"></div><div class="cs-swatch-info"><strong>Savings</strong><span>#10B981</span></div></button>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="screens">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">10 — Final Designs</div>
+              <h2>Analytics &amp; self-service reporting.</h2>
+            </div>
+            <div class="cs-screens-grid cs-screens-grid--2">
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/flowsight/screen-3.png" data-caption="Screen 03 — Energy Patterns"><img src="../assets/projects/flowsight/screen-3.png" alt="FlowSight Energy Patterns" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Energy Patterns</h4><p>Discrete hourly bar charts spotlighting peak-hour amber spikes for load shifting.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/flowsight/screen-4.png" data-caption="Screen 04 — Reports & Export"><img src="../assets/projects/flowsight/screen-4.png" alt="FlowSight Reports and Export" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Reports &amp; Export</h4><p>Self-service custom date-range PDF generator replacing 2–3 day IT helpdesk waits.</p></div></article>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="learnings">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">14 — Learnings</div>
+              <h2>What FlowSight taught me.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Data Density ≠ Clarity</h3><p>Trimmed the main dashboard from 18 data points to 8 high-signal KPIs.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Context Frames Numbers</h3><p>"18% below average — saving ₹4,200" beats raw "482 kL" every time.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Human CO₂ Lens</h3><p>Equivalents like "trees planted" made carbon metrics meaningful to non-specialists.</p></div>
+            </div>
+            <div class="cs-next-bar">
+              <a href="loadgo.html" class="cs-next-card"><span>Previous Case Study</span><strong>← LoadGo</strong></a>
+              <a href="../web-concepts.html" class="cs-next-card"><span>Explore Next</span><strong>Web Design Concepts →</strong></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-inner"><div class="footer-brand"><img src="../assets/brand/logo-alt.svg" alt="Sharon Derik" width="34" height="34"><div><strong>Sharon Derik</strong><div class="footer-copy">FlowSight Analytics Case Study</div></div></div><div class="footer-actions"><a href="../home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Get in Touch →</a></div></div></div></footer>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/gsap-animations.js" defer></script>
+</body>
+</html>

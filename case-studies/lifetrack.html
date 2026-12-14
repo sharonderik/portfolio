@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeTrack — Life Management Dashboard Case Study | Sharon Derik</title>
+  <meta name="description" content="LifeTrack UX Case Study by Sharon Derik: Unified 8-module life management dashboard replacing scattered trackers with an urgency-first status system.">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <style>:root { --cs-accent: #14B8A6; --cs-accent-soft: rgba(20, 184, 166, 0.18); }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="../index.html" class="brand-link"><span class="brand-mark"><img src="../assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span><span class="brand-name">Sharon Derik<span>Case Study · 08</span></span></a>
+      <nav class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link">All Projects</a><a href="#overview" class="nav-link">Overview</a><a href="#research" class="nav-link">Research</a><a href="#screens" class="nav-link">8 Modules</a></nav>
+      <div class="nav-actions">
+        <a href="#screens" class="nav-cta nav-cta-desktop">8 Modules ↓</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer"><span class="nav-toggle-lines"><span></span><span></span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links"><a href="../index.html"><span>01</span>Home</a><a href="../projects.html"><span>02</span>All Projects</a><a href="#overview"><span>03</span>Overview</a><a href="#screens"><span>04</span>8 Modules</a></nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
+        <div class="cs-kicker gsap-hero">Dashboard UI · UX Research · Figma · 2024</div>
+        <h1 class="cs-title gsap-hero">LifeTrack.</h1>
+        <p class="cs-lead gsap-hero">Comprehensive life-management dashboard — one calm place for everything that matters across 8 life modules.</p>
+        <div class="cs-hero-actions gsap-hero">
+          <a href="#screens" class="btn cs-btn-accent btn-magnetic">Explore 8 Life Modules ↓</a>
+          <a href="../projects.html" class="btn btn-secondary">All Projects</a>
+        </div>
+        <div class="cs-metrics-bar gsap-stagger-group">
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">8+</div><div class="cs-metric-label">Scattered Apps Replaced</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">12s → 3s</div><div class="cs-metric-label">Urgency Detection Time</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">60%</div><div class="cs-metric-label">Faster Renewal Flow</div></div>
+          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">6 Weeks</div><div class="cs-metric-label">Solo Research &amp; Design</div></div>
+        </div>
+        <div class="cs-hero-cover gsap-reveal">
+          <img src="../assets/thumbnails/lifetrack.png" alt="LifeTrack Dashboard Showcase">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cs-layout">
+        <aside class="cs-toc">
+          <div class="cs-toc-title">Chapters</div>
+          <div class="cs-toc-list">
+            <a href="#overview" class="is-active">01 · Overview</a>
+            <a href="#research">02 · Research &amp; Ananya</a>
+            <a href="#system">03 · Accessibility Badges</a>
+            <a href="#screens">04 · 8 Core Modules</a>
+            <a href="#learnings">05 · Learnings &amp; Roadmap</a>
+          </div>
+        </aside>
+
+        <div class="cs-content">
+          <section class="cs-section gsap-reveal" id="overview">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Chapter 01 — Project Overview</div>
+              <h2>Clarity instead of 47 unread reminders.</h2>
+              <p class="cs-prose">Urban professionals juggle 7–12 separate apps for vehicles, health, home maintenance, finance, subscriptions, documents, and devices. LifeTrack replaces noise with a ranked urgency view so users see what needs attention this week in under 3 seconds.</p>
+            </div>
+            <div class="cs-callout"><strong>Scope Note:</strong> LifeTrack is a concept project validated through 8 informal user interviews in Bengaluru &amp; Mumbai and prototype usability testing. Projected outcomes (such as 70% fewer missed deadlines) are design hypotheses for live beta validation.</div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="research">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act II · Chapter 03–05 — Research &amp; Persona Ananya, 29</div>
+              <h2>8 interviews &amp; 7-app competitive audit.</h2>
+              <p class="cs-prose">Audited Notion, Todoist, Google Calendar, Mint, HealthifyMe, and reminder apps. Mapped Ananya's insurance renewal journey, switching from tables ("like checking a spreadsheet") to notification-style cards with contextual countdowns ("Due in 4 days").</p>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">Priority Banner</span><h3>12s → 3s Detection</h3><p>Surfacing the top 3 urgent items fixed at the top cut urgency detection time by 75%.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Card Actions</span><h3>3 Steps → 1 Click</h3><p>Adding "Renew Now" and "Pay Bill" directly on cards reduced renewal task time by 60%.</p></div>
+              <div class="cs-card"><span class="cs-card-num">WCAG 1.4.1</span><h3>Colour + Icon + Label</h3><p>Mandatory text labels fixed colour-vision confusion between yellow and green badges.</p></div>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="system">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Chapter 08 — Visual System</div>
+              <h2>Calm Teal (#14B8A6) for sensitive life data.</h2>
+            </div>
+            <div class="cs-swatches">
+              <button type="button" class="cs-swatch" data-copy="#14B8A6"><div class="cs-swatch-color" style="background:#14B8A6;"></div><div class="cs-swatch-info"><strong>Primary Teal</strong><span>#14B8A6</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#040D0C"><div class="cs-swatch-color" style="background:#040D0C;"></div><div class="cs-swatch-info"><strong>Deep Dark</strong><span>#040D0C</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#10B981"><div class="cs-swatch-color" style="background:#10B981;"></div><div class="cs-swatch-info"><strong>Healthy</strong><span>#10B981</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#F59E0B"><div class="cs-swatch-color" style="background:#F59E0B;"></div><div class="cs-swatch-info"><strong>Due Soon</strong><span>#F59E0B</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#EF4444"><div class="cs-swatch-color" style="background:#EF4444;"></div><div class="cs-swatch-info"><strong>Urgent</strong><span>#EF4444</span></div></button>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="screens">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act IV · Chapter 07 — 8 Core Modules</div>
+              <h2>One consistent card pattern across 8 domains.</h2>
+            </div>
+            <div class="cs-screens-grid cs-screens-grid--2">
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-overview.png" data-caption="Module 01 — Overview Dashboard"><img src="../assets/projects/lifetrack/screen-overview.png" alt="LifeTrack Overview Dashboard" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 01</span><h4>Overview Dashboard</h4><p>Priority banner leads above the fold with critical items ranked by urgency.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-vehicles.png" data-caption="Module 02 — Vehicle Management"><img src="../assets/projects/lifetrack/screen-vehicles.png" alt="LifeTrack Vehicle Management" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 02</span><h4>Vehicle Management</h4><p>Insurance, service intervals, and PUC certificates with countdowns and 1-click renewal.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-home.png" data-caption="Module 03 — Home & Utilities"><img src="../assets/projects/lifetrack/screen-home.png" alt="LifeTrack Home and Utilities" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 03</span><h4>Home &amp; Utilities</h4><p>Appliance maintenance, utility bills, and home warranties in one structured space.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-financial.png" data-caption="Module 04 — Financial Dashboard"><img src="../assets/projects/lifetrack/screen-financial.png" alt="LifeTrack Financial Dashboard" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 04</span><h4>Financial Dashboard</h4><p>Policies, recurring obligations, and muted anxiety-free visual hierarchy.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-health.png" data-caption="Module 05 — Health Management"><img src="../assets/projects/lifetrack/screen-health.png" alt="LifeTrack Health Management" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 05</span><h4>Health Management</h4><p>Doctor visits, medications, and health insurance coverage with instant urgency badges.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-subscription.png" data-caption="Module 06 — Subscriptions"><img src="../assets/projects/lifetrack/screen-subscription.png" alt="LifeTrack Subscriptions" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 06</span><h4>Subscriptions</h4><p>Recurring services, billing cycles, and renewal alerts before unwanted charges hit.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-documents.png" data-caption="Module 07 — Documents"><img src="../assets/projects/lifetrack/screen-documents.png" alt="LifeTrack Documents" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 07</span><h4>Documents</h4><p>Passport, licence, and certificate expiry tracking for 3-second lookup.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-digital.png" data-caption="Module 08 — Digital Devices"><img src="../assets/projects/lifetrack/screen-digital.png" alt="LifeTrack Digital Devices" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 08</span><h4>Digital Devices</h4><p>Device warranties, storage limits, and software update health in one view.</p></div></article>
+            </div>
+          </section>
+
+          <section class="cs-section gsap-reveal" id="learnings">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Chapter 11 — Learnings &amp; 90-Day Roadmap</div>
+              <h2>What LifeTrack taught me.</h2>
+            </div>
+            <div class="cs-cards-3">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Clarity Beats Features</h3><p>Replacing an unused trend graph with a "3 days ahead this week" banner raised satisfaction.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Consistency Cuts Load</h3><p>Identical card anatomy across all 8 modules removed hesitation completely.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Calm Builds Trust</h3><p>Muted, professional tones earn trust when displaying sensitive health and financial records.</p></div>
+            </div>
+            <div class="cs-next-bar">
+              <a href="student-dashboard.html" class="cs-next-card"><span>Previous Case Study</span><strong>← Student Dashboard</strong></a>
+              <a href="zestzero.html" class="cs-next-card"><span>Next Case Study</span><strong>Zest Zero →</strong></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-inner"><div class="footer-brand"><img src="../assets/brand/logo-alt.svg" alt="Sharon Derik" width="34" height="34"><div><strong>Sharon Derik</strong><div class="footer-copy">LifeTrack UX Case Study</div></div></div><div class="footer-actions"><a href="../home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Get in Touch →</a></div></div></div></footer>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/gsap-animations.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Design Concepts — Sharon Derik</title>
+  <meta name="description" content="Curated web design concepts by Sharon Derik: CineLux, StoneCraft, RenoRevive, Velvet Bean, Eventora, InfiniTic, and ZestZero Web.">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/case-study.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="index.html" class="brand-link"><span class="brand-mark"><img src="assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span><span class="brand-name">Sharon Derik<span>Web Concepts</span></span></a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="projects.html" class="nav-link">All Projects</a>
+        <a href="web-concepts.html" class="nav-link is-active">Web Concepts</a>
+        <a href="assets/docs/Sharon_Derik_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link">Resume ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="home.html#contact" class="nav-cta nav-cta-desktop btn-magnetic">Let's Talk ↗</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer"><span class="nav-toggle-lines"><span></span><span></span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links"><a href="index.html"><span>01</span>Home</a><a href="projects.html"><span>02</span>All Projects</a><a href="web-concepts.html"><span>03</span>Web Concepts</a><a href="home.html#contact"><span>04</span>Contact</a></nav>
+  </div>
+
+  <main id="main">
+    <section class="projects-hero">
+      <div class="container">
+        <a href="projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
+        <div class="section-eyebrow gsap-hero">Web Design Showcase · 2024 – 2025</div>
+        <h1 class="section-title gsap-hero" style="margin-bottom:16px;">Modern <span class="serif-italic">Web Concepts</span>.</h1>
+        <p class="section-subtitle gsap-hero" style="max-width:660px;margin-bottom:44px;">Responsive brand websites, e-commerce landing pages, and interactive booking interfaces crafted across cinema, architecture, hospitality, events, and luxury watches.</p>
+
+        <div class="work-grid gsap-stagger-group">
+          <article class="project-card project-card--wide gsap-stagger-item" id="cinelux">
+            <div class="project-media" data-lightbox="assets/thumbnails/web-cinelux.jpg" data-caption="CineLux — Luxury Cinema Booking Platform" style="cursor:zoom-in;">
+              <img src="assets/thumbnails/web-cinelux.jpg" alt="CineLux Cinema Booking Website" loading="lazy">
+              <span class="project-index">01 · Featured Web</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h2 class="project-title" style="margin-bottom:10px;">CineLux</h2>
+                <p class="project-desc">Luxury cinema ticket booking experience built for Kochi, Edapally, and Aluva theatres — featuring Quick Booking, Now Showing, Coming Soon previews, IMAX/4DX/Luxe format showcases, membership tiers, and F&amp;B pre-ordering.</p>
+                <div class="tag-row" style="margin-top:16px;margin-bottom:0;"><span class="tag">Web Design</span><span class="tag">Booking UX</span><span class="tag">WordPress</span></div>
+              </div>
+              <div class="project-footer"><span class="project-link-text">Click image to enlarge ↗</span></div>
+            </div>
+          </article>
+
+          <article class="project-card gsap-stagger-item" id="stonecraft">
+            <div class="project-media" data-lightbox="assets/thumbnails/web-stonecraft.jpg" data-caption="StoneCraft — Construction & Engineering Website" style="cursor:zoom-in;">
+              <img src="assets/thumbnails/web-stonecraft.jpg" alt="StoneCraft Construction Website" loading="lazy">
+              <span class="project-index">02 · Construction</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h2 class="project-title" style="margin-bottom:10px;">StoneCraft</h2>
+                <p class="project-desc">Clean, authoritative construction company website highlighting commercial &amp; residential builds, engineering capabilities, project portfolio, client testimonials, and quote consultation.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;"><span class="tag">Web Design</span><span class="tag">Corporate</span><span class="tag">Figma</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card gsap-stagger-item" id="renorevive">
+            <div class="project-media" data-lightbox="assets/thumbnails/web-renorevive.jpg" data-caption="RenoRevive — Home Renovation & Remodeling Website" style="cursor:zoom-in;">
+              <img src="assets/thumbnails/web-renorevive.jpg" alt="RenoRevive Renovation Website" loading="lazy">
+              <span class="project-index">03 · Renovation</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h2 class="project-title" style="margin-bottom:10px;">RenoRevive</h2>
+                <p class="project-desc">Modern home renovation service website centered on visual Before &amp; After transformations, transparent consultation scheduling, and regional service credibility.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;"><span class="tag">Web Design</span><span class="tag">Before/After UI</span><span class="tag">WordPress</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card gsap-stagger-item" id="velvet-bean">
+            <div class="project-media" data-lightbox="assets/thumbnails/web-velvetbean.jpg" data-caption="Velvet Bean — Artisan Café Landing Page" style="cursor:zoom-in;">
+              <img src="assets/thumbnails/web-velvetbean.jpg" alt="Velvet Bean Artisan Cafe Website" loading="lazy">
+              <span class="project-index">04 · Hospitality</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h2 class="project-title" style="margin-bottom:10px;">Velvet Bean</h2>
+                <p class="project-desc">Warm, sensory artisan café landing page featuring signature coffee menu highlights, curated roast shop items, brand storytelling, and table reservation flow.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;"><span class="tag">Café Brand</span><span class="tag">E-Commerce</span><span class="tag">WordPress</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card gsap-stagger-item" id="eventora">
+            <div class="project-media" data-lightbox="assets/thumbnails/web-eventora.jpg" data-caption="Eventora — Event Management Platform" style="cursor:zoom-in;">
+              <img src="assets/thumbnails/web-eventora.jpg" alt="Eventora Event Management Website" loading="lazy">
+              <span class="project-index">05 · Events</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h2 class="project-title" style="margin-bottom:10px;">Eventora</h2>
+                <p class="project-desc">Modern event management website for weddings, corporate summits, and private celebrations — combining video hero storytelling, service packages, FAQs, and inquiry capture.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;"><span class="tag">Events</span><span class="tag">Web Design</span><span class="tag">WordPress</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card gsap-stagger-item" id="infinitic">
+            <div class="project-media" data-lightbox="assets/thumbnails/web-infintic.jpg" data-caption="InfiniTic — Watch E-Commerce Landing Page" style="cursor:zoom-in;">
+              <img src="assets/thumbnails/web-infintic.jpg" alt="InfiniTic Watch Website" loading="lazy">
+              <span class="project-index">06 · Luxury E-Commerce</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h2 class="project-title" style="margin-bottom:10px;">InfiniTic</h2>
+                <p class="project-desc">Analogue &amp; smartwatch e-commerce landing page focused on precision horology, top-8 bestseller curation, collection filtering, and timeless visual brand identity.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;"><span class="tag">E-Commerce</span><span class="tag">Luxury UI</span><span class="tag">Web Design</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card gsap-stagger-item" id="zestzero-web">
+            <div class="project-media">
+              <img src="assets/thumbnails/web-zestzero.jpg" alt="ZestZero Web Prototype" loading="lazy">
+              <span class="project-index">07 · Figma Web</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <h2 class="project-title" style="margin-bottom:10px;">ZestZero Web Landing</h2>
+                <p class="project-desc">Interactive desktop web prototype for ZestZero's zero-waste cooking kits, local sourcing story, and subscription flow.</p>
+                <div class="tag-row" style="margin-top:14px;margin-bottom:0;"><span class="tag">Sustainability</span><span class="tag">Figma Prototype</span></div>
+              </div>
+              <div class="project-footer">
+                <a href="https://www.figma.com/proto/R5ktBBW3uHLVyVsi9TUW0G/Untitled?page-id=0%3A1&node-id=1-2" target="_blank" rel="noopener noreferrer" class="project-link-text">Open Figma Prototype ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-inner"><div class="footer-brand"><img src="assets/brand/logo-alt.svg" alt="Sharon Derik" width="34" height="34"><div><strong>Sharon Derik</strong><div class="footer-copy">Web Design Concepts</div></div></div><div class="footer-actions"><a href="index.html" class="btn btn-ghost">Home</a><a href="projects.html" class="btn btn-ghost">All Projects</a><a href="home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Start a Project →</a></div></div></div></footer>
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/gsap-animations.js" defer></script>
+</body>
+</html>

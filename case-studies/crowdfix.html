@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrowdFix — Civic-Tech UX Case Study | Sharon Derik</title>
+  <meta name="description" content="CrowdFix UX Case Study by Sharon Derik: India's digital voice engine for collective civic action with voice-first reporting and automated threshold escalation.">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <style>
+    :root { --cs-accent: #1A73E8; --cs-accent-soft: rgba(26, 115, 232, 0.16); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark"><img src="../assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span>
+        <span class="brand-name">Sharon Derik<span>Case Study · 01</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Case Study Navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../projects.html" class="nav-link">All Projects</a>
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#research" class="nav-link">Research</a>
+        <a href="#screens" class="nav-link">UI Screens</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://www.figma.com/proto/yjMFuoHBEfPLZ2ykzwbGb1/crowdfix-UI?page-id=0%3A1&node-id=29-8462&viewport=-9373%2C-3344%2C0.19&t=SQNoU711aNHlMCVK-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=29%3A8540" target="_blank" rel="noopener noreferrer" class="nav-cta nav-cta-desktop">Prototype ↗</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="nav-toggle-lines"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-links">
+      <a href="../index.html"><span>01</span>Home</a>
+      <a href="../projects.html"><span>02</span>All Projects</a>
+      <a href="#overview"><span>03</span>Overview</a>
+      <a href="#screens"><span>04</span>UI Screens</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="container">
+        <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
+        <div class="cs-kicker gsap-hero">Civic Tech · India · Product Design · 2025–2026</div>
+        <h1 class="cs-title gsap-hero">CrowdFix.</h1>
+        <p class="cs-lead gsap-hero">When citizens unite, solutions happen — India's digital voice engine for collective civic action.</p>
+
+        <div class="tag-row gsap-hero">
+          <span class="tag">Civic Tech</span>
+          <span class="tag">UI/UX Design</span>
+          <span class="tag">Mobile App</span>
+          <span class="tag">Social Impact</span>
+          <span class="tag">Figma</span>
+        </div>
+
+        <div class="cs-hero-actions gsap-hero">
+          <a href="https://www.figma.com/proto/yjMFuoHBEfPLZ2ykzwbGb1/crowdfix-UI?page-id=0%3A1&node-id=29-8462&viewport=-9373%2C-3344%2C0.19&t=SQNoU711aNHlMCVK-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=29%3A8540" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent btn-magnetic">View App Prototype →</a>
+          <a href="#screens" class="btn btn-secondary">Explore 6 UI Screens ↓</a>
+        </div>
+
+        <div class="cs-metrics-bar gsap-stagger-group">
+          <div class="cs-metric-card gsap-stagger-item">
+            <div class="cs-metric-value">300+</div>
+            <div class="cs-metric-label">Escalation Threshold</div>
+          </div>
+          <div class="cs-metric-card gsap-stagger-item">
+            <div class="cs-metric-value">6 Days</div>
+            <div class="cs-metric-label">Resolution Target</div>
+          </div>
+          <div class="cs-metric-card gsap-stagger-item">
+            <div class="cs-metric-value">18+</div>
+            <div class="cs-metric-label">Indian Languages Supported</div>
+          </div>
+          <div class="cs-metric-card gsap-stagger-item">
+            <div class="cs-metric-value">3 Weeks</div>
+            <div class="cs-metric-label">Solo Design Sprint</div>
+          </div>
+        </div>
+
+        <div class="cs-hero-cover gsap-reveal">
+          <img src="../assets/thumbnails/crowdfix-hero.png" alt="CrowdFix Civic-Tech App Hero Showcase">
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="cs-layout">
+        <aside class="cs-toc" aria-label="Case Study Chapters">
+          <div class="cs-toc-title">Case Study Acts</div>
+          <div class="cs-toc-list">
+            <a href="#overview" class="is-active">01 · Overview</a>
+            <a href="#problem">02 · The Broken System</a>
+            <a href="#research">03 · Research &amp; Personas</a>
+            <a href="#story">04 · Lakshmi's Story</a>
+            <a href="#features">05 · Features &amp; Routing</a>
+            <a href="#wireframes">06 · Wireframes &amp; Brand</a>
+            <a href="#screens">07 · UI Screens</a>
+            <a href="#impact">08 · GTM &amp; Metrics</a>
+            <a href="#learnings">09 · Learnings</a>
+          </div>
+        </aside>
+
+        <div class="cs-content">
+          <!-- Overview -->
+          <section class="cs-section gsap-reveal" id="overview">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act I · Scene 01 of 08 — A Road Nobody Fixed</div>
+              <h2>What is CrowdFix?</h2>
+              <p class="cs-prose">In a small village in Karnataka, a giant pothole had swallowed the school road for months. Children slipped. Bikes crashed. Mothers worried. Complaints were filed — and ignored. Not because the problem wasn't real. But because one voice, alone, is just noise.</p>
+            </div>
+
+            <div class="cs-callout">
+              <strong>Scope Note:</strong> This is a concept prototype. All design decisions, testing results, and metrics in this case study are based on prototype testing and secondary research — not a live deployed product. The Lakshmi story and scenario details are illustrative, based on composite real-world civic issues documented in research.
+            </div>
+
+            <p class="cs-prose">CrowdFix is a digital public grievance platform where citizens report local problems — roads, water, safety, corruption, public services — and gather support from others nearby, turning personal frustration into undeniable community pressure. Individual complaints are requests. When 300 people raise the same complaint with photo evidence, GPS verification, and digital signatures — it becomes a demand.</p>
+
+            <div class="cs-glance-grid">
+              <div class="cs-glance-item"><span>Product</span><strong>CrowdFix (Mobile + Web)</strong></div>
+              <div class="cs-glance-item"><span>Target Market</span><strong>India (Phase 1)</strong></div>
+              <div class="cs-glance-item"><span>Category</span><strong>Social Impact / GovTech</strong></div>
+              <div class="cs-glance-item"><span>Proposed Stack</span><strong>React Native + Next.js</strong></div>
+              <div class="cs-glance-item"><span>My Role</span><strong>Solo Designer — UX, Brand, Prototype</strong></div>
+              <div class="cs-glance-item"><span>Tools Used</span><strong>Figma, FigJam, Notion, Google Forms</strong></div>
+            </div>
+
+            <div class="cs-cards-2">
+              <div class="cs-card">
+                <span class="cs-card-num">Mission</span>
+                <h3>Amplify voices that were never heard.</h3>
+                <p>Build a trusted civic platform where citizens — even those who cannot read or write — can raise, support, and track real-world issues through collective demand.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Vision</span>
+                <h3>A collaborative India built by citizens.</h3>
+                <p>From Bengaluru to the smallest village — every voice counts, every issue gets seen, and every resolution gets publicly tracked.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Problem -->
+          <section class="cs-section gsap-reveal" id="problem">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act II · Scene 02 of 08 — The Broken System</div>
+              <h2>Why individual complaints always fail.</h2>
+              <p class="cs-prose">Lakshmi cannot read. She cannot write. When her son broke his arm falling into that pothole, she went to the Panchayat office — the officer looked busy and her complaint was never filed. This is the reality for 600 million Indians.</p>
+            </div>
+
+            <div class="cs-cards-3">
+              <div class="cs-card">
+                <span class="cs-card-num">Failure 01</span>
+                <h3>Voices Are Isolated</h3>
+                <p>300 villagers walked through the same broken road every day. Individual complaints were invisible, untracked, informal, and ignored.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Failure 02</span>
+                <h3>No Digital Proof of Severity</h3>
+                <p>Without photo evidence, GPS coordinates, crowd support count, or escalation trails, authorities easily dismiss verbal complaints.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Failure 03</span>
+                <h3>Excluded by Literacy Barriers</h3>
+                <p>Existing grievance portals require reading, writing, and digital literacy — excluding the most affected citizens.</p>
+              </div>
+            </div>
+
+            <div class="cs-quote">
+              <blockquote>“One person complaining is a request. But 300 people complaining is a demand.”</blockquote>
+              <cite>— CrowdFix Core Insight · The founding principle</cite>
+            </div>
+          </section>
+
+          <!-- Research -->
+          <section class="cs-section gsap-reveal" id="research">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Scene 02.5 — Before I Designed</div>
+              <h2>What I found before designing.</h2>
+              <p class="cs-prose">Conducted 6 informal interviews with urban and semi-urban residents, reviewed 3 existing platforms (MyGov, PG Portal, FixMyStreet UK), and read 4 secondary sources on digital literacy gaps in India.</p>
+            </div>
+
+            <div class="cs-cards-3">
+              <div class="cs-card">
+                <span class="cs-card-num">Persona 01</span>
+                <h3>Village Resident</h3>
+                <p>Low digital literacy, relies on family members to interact with apps. Voice-first is the only realistic input method.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Persona 02</span>
+                <h3>Urban Youth</h3>
+                <p>Digitally fluent, frustrated by the lack of accountability on existing civic platforms. Motivated by visible social proof.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Persona 03</span>
+                <h3>Local Journalist</h3>
+                <p>Needs verifiable, geo-tagged evidence for stories. Values access to trending community issues and a public evidence trail.</p>
+              </div>
+            </div>
+
+            <div class="cs-cards-3">
+              <div class="cs-card">
+                <span class="cs-card-num">Finding 01</span>
+                <h3>Loss of Faith</h3>
+                <p>Most people tried to complain once and stopped — not because the problem was fixed, but because nothing happened.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Finding 02</span>
+                <h3>Friction Before Step One</h3>
+                <p>Existing apps required 6–9 taps and text input before a complaint was submitted. The barrier isn't motivation — it's the interface.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Finding 03</span>
+                <h3>Voice is Non-Negotiable</h3>
+                <p>Voice input in regional languages was the single most-requested feature — the only way millions can participate independently.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Lakshmi Story -->
+          <section class="cs-section gsap-reveal" id="story">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act III · Scene 03 of 08 — One Student. One App.</div>
+              <h2>Voice-first reporting to 5-channel escalation.</h2>
+              <p class="cs-prose">Lakshmi pressed one button — the microphone — and spoke in Kannada. CrowdFix transcribed, structured, geo-tagged, and published her complaint in 30 seconds. Once local support crossed the threshold, the system escalated automatically across 5 channels simultaneously.</p>
+            </div>
+
+            <div class="cs-cards-2">
+              <div class="cs-card">
+                <span class="cs-card-num">Chapter 01 · Input</span>
+                <h3>Single-Button Voice Entry</h3>
+                <p>Full-screen microphone entry supporting Kannada, Hindi, Tamil, Telugu, and 18+ Indian languages via proposed Bhashini ASR with offline fallback.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Chapter 03 · Auto-Escalation</span>
+                <h3>5 Channels in 30 Seconds</h3>
+                <ul>
+                  <li>Panchayat Engineer — WhatsApp + Email</li>
+                  <li>District Office tagged on X (Twitter)</li>
+                  <li>Digital petition — 128 signatures (PDF)</li>
+                  <li>Local media alerted with photo evidence</li>
+                  <li>Issue marked Critical on public dashboard</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Features & Authority Mapping -->
+          <section class="cs-section gsap-reveal" id="features">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act IV · Scene 04 of 08 — Solution Design</div>
+              <h2>Built for the billion who were left out.</h2>
+              <p class="cs-prose">Lowering the barrier for excluded citizens while building enough verifiable pressure to force action from institutions.</p>
+            </div>
+
+            <div class="cs-cards-2">
+              <div class="cs-card">
+                <span class="cs-card-num">Feature 01</span>
+                <h3>Voice-First Issue Reporting</h3>
+                <p>Record in any Indian language. Auto-transcribes, categorises, detects severity, and tags GPS — zero typing required.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Feature 02</span>
+                <h3>Crowd Validation Engine</h3>
+                <p>Single-tap support without mandatory upfront registration. Anonymous taps weighted 0.4x; OTP-verified local supporters weighted 1.0x.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Feature 03</span>
+                <h3>Smart Authority Mapping</h3>
+                <p>Routes complaints across India's 3 tiers of government using GPS coordinates, boundary layers, and category decision rules.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Feature 04</span>
+                <h3>Citizen-Verified Resolution</h3>
+                <p>Authorities cannot unilaterally close a ticket — full closure requires a GPS-stamped "After" photo confirmed by citizens within 72 hours.</p>
+              </div>
+            </div>
+
+            <div class="cs-table-wrap">
+              <table class="cs-table">
+                <thead>
+                  <tr><th>Category</th><th>Jurisdiction Match</th><th>Routed Authority</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Road / Pothole</td><td>State Highway boundary</td><td>PWD Sub-Divisional Engineer (State)</td></tr>
+                  <tr><td>Road / Pothole</td><td>Gram Panchayat boundary</td><td>Panchayat Secretary + Panchayat Engineer</td></tr>
+                  <tr><td>Water / Drainage</td><td>Municipal Ward</td><td>Ward Councillor + Municipal Engineer</td></tr>
+                  <tr><td>Corruption / Officer</td><td>Any boundary</td><td>District Vigilance Officer + Lokayukta Portal</td></tr>
+                  <tr><td>Safety / Crime</td><td>GPS coordinates</td><td>Nearest Police Station (SHO) + District SP</td></tr>
+                  <tr><td>Public Health</td><td>Taluk boundary</td><td>Taluk Health Officer + District CMO</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Wireframes & Brand -->
+          <section class="cs-section gsap-reveal" id="wireframes">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Scene 06 &amp; 06.5 — Brand Identity &amp; Lo-Fi</div>
+              <h2>Empowering. Bold. Reliable. Compassionate.</h2>
+              <p class="cs-prose">Trust Blue (#1A73E8) ensures WCAG AA contrast under bright outdoor sunlight on low-end Android screens, paired with Action Orange (#F68B1E) for urgent civic calls to action and Plus Jakarta Sans for high legibility.</p>
+            </div>
+
+            <div class="cs-swatches">
+              <button type="button" class="cs-swatch" data-copy="#1A73E8">
+                <div class="cs-swatch-color" style="background:#1A73E8;"></div>
+                <div class="cs-swatch-info"><strong>Trust Blue</strong><span>#1A73E8</span></div>
+              </button>
+              <button type="button" class="cs-swatch" data-copy="#2D84F5">
+                <div class="cs-swatch-color" style="background:#2D84F5;"></div>
+                <div class="cs-swatch-info"><strong>Active Blue</strong><span>#2D84F5</span></div>
+              </button>
+              <button type="button" class="cs-swatch" data-copy="#F68B1E">
+                <div class="cs-swatch-color" style="background:#F68B1E;"></div>
+                <div class="cs-swatch-info"><strong>Action Orange</strong><span>#F68B1E</span></div>
+              </button>
+              <button type="button" class="cs-swatch" data-copy="#FFFFFF">
+                <div class="cs-swatch-color" style="background:#FFFFFF;"></div>
+                <div class="cs-swatch-info"><strong>Pure White</strong><span>#FFFFFF</span></div>
+              </button>
+              <button type="button" class="cs-swatch" data-copy="#666666">
+                <div class="cs-swatch-color" style="background:#666666;"></div>
+                <div class="cs-swatch-info"><strong>Neutral Grey</strong><span>#666666</span></div>
+              </button>
+            </div>
+
+            <div class="cs-screens-grid cs-screens-grid--2" style="margin-top:28px;">
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/wf-home.png" data-caption="Wireframe 01 — Home Screen">
+                  <img src="../assets/projects/crowdfix/wf-home.png" alt="CrowdFix Home Wireframe" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Wireframe 01</span>
+                  <h4>Home Screen</h4>
+                  <p>GPS-first layout with complaint cards, prominent crowd count, and single-tap report entry.</p>
+                </div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/wf-feed.png" data-caption="Wireframe 02 — Community Feed">
+                  <img src="../assets/projects/crowdfix/wf-feed.png" alt="CrowdFix Feed Wireframe" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Wireframe 02</span>
+                  <h4>Community Feed</h4>
+                  <p>Mapping status badges, support count, and category labels before introducing colour.</p>
+                </div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/wf-explore.png" data-caption="Wireframe 03 — Explore">
+                  <img src="../assets/projects/crowdfix/wf-explore.png" alt="CrowdFix Explore Wireframe" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Wireframe 03</span>
+                  <h4>Explore</h4>
+                  <p>Visual category navigation so low-literacy users navigate by icon recognition.</p>
+                </div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/wf-profile.png" data-caption="Wireframe 04 — Profile">
+                  <img src="../assets/projects/crowdfix/wf-profile.png" alt="CrowdFix Profile Wireframe" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Wireframe 04</span>
+                  <h4>Profile</h4>
+                  <p>Complaint history, verification status, and citizen contribution record.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Final UI Screens -->
+          <section class="cs-section gsap-reveal" id="screens">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Scene 07 — Final UI Screens</div>
+              <h2>6 screens that carry civic weight.</h2>
+              <p class="cs-prose">Every screen completable with one hand, readable below a Class 5 level, and providing immediate confirmation feedback. Click any screen to inspect full-size.</p>
+            </div>
+
+            <div class="cs-screens-grid">
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/screen-home.png" data-caption="Screen 01 — Smart Dashboard">
+                  <img src="../assets/projects/crowdfix/screen-home.png" alt="CrowdFix Smart Dashboard" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Screen 01</span>
+                  <h4>Smart Dashboard</h4>
+                  <p>GPS-first home screen with instant access to local issues and real-time community updates.</p>
+                </div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/screen-categories.png" data-caption="Screen 02 — Service Categories">
+                  <img src="../assets/projects/crowdfix/screen-categories.png" alt="CrowdFix Service Categories" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Screen 02</span>
+                  <h4>Service Categories</h4>
+                  <p>Icon-first category grid navigable by visual recognition alone — no reading required.</p>
+                </div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/screen-report.png" data-caption="Screen 03 — Report an Issue">
+                  <img src="../assets/projects/crowdfix/screen-report.png" alt="CrowdFix Report an Issue" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Screen 03</span>
+                  <h4>Report an Issue</h4>
+                  <p>Reduced from 7 steps to a 3-step complaint flow: photo, voice, location.</p>
+                </div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/screen-location.png" data-caption="Screen 04 — Location Detection">
+                  <img src="../assets/projects/crowdfix/screen-location.png" alt="CrowdFix Location Detection" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Screen 04</span>
+                  <h4>Location Detection</h4>
+                  <p>Auto GPS detection with zero effort by default and verification when needed.</p>
+                </div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/screen-feed.png" data-caption="Screen 05 — Community Issue Feed">
+                  <img src="../assets/projects/crowdfix/screen-feed.png" alt="CrowdFix Community Issue Feed" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Screen 05</span>
+                  <h4>Community Issue Feed</h4>
+                  <p>Support count shown larger than category — social proof is the activation signal.</p>
+                </div>
+              </article>
+              <article class="cs-screen-card">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/screen-details.png" data-caption="Screen 06 — Issue Details & Tracking">
+                  <img src="../assets/projects/crowdfix/screen-details.png" alt="CrowdFix Issue Details and Tracking" loading="lazy">
+                </div>
+                <div class="cs-screen-body">
+                  <span class="screen-tag">Screen 06</span>
+                  <h4>Issue Details &amp; Tracking</h4>
+                  <p>Full timestamped timeline from Pending → Escalated → Resolved, publicly verifiable.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- GTM & Metrics -->
+          <section class="cs-section gsap-reveal" id="impact">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Scene 08 &amp; 09 — Go-To-Market &amp; Target Benchmarks</div>
+              <h2>Four phases to fix India city by city.</h2>
+              <p class="cs-prose">Target benchmarks defined during the design phase to guide product decisions (not live KPIs).</p>
+            </div>
+
+            <div class="cs-cards-2">
+              <div class="cs-card"><span class="cs-card-num">40%+</span><h3>Support Conversion</h3><p>Target for issues attracting crowd backing after posting to the local feed.</p></div>
+              <div class="cs-card"><span class="cs-card-num">&lt;20 Days</span><h3>Resolution Target</h3><p>Down from typical 6-month+ government response windows.</p></div>
+              <div class="cs-card"><span class="cs-card-num">60%</span><h3>Retention Target</h3><p>Citizens returning to track complaints or support neighbors.</p></div>
+              <div class="cs-card"><span class="cs-card-num">100K MAU</span><h3>5-City Pilot Goal</h3><p>Bengaluru, Delhi, Mumbai, Kochi, and Hyderabad pilot trajectory.</p></div>
+            </div>
+          </section>
+
+          <!-- Learnings -->
+          <section class="cs-section gsap-reveal" id="learnings">
+            <div class="cs-act-banner">
+              <div class="cs-act-label">Act VII · Scene 10 — Reflection</div>
+              <h2>What building CrowdFix taught me.</h2>
+            </div>
+
+            <div class="cs-cards-2">
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Literacy Is a Design Failure</h3><p>Voice-first design isn't a nice-to-have — for half of India, it's the only interface that works.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Social Proof Drives Action</h3><p>Seeing 128 neighbours supporting a complaint makes citizens feel safe adding their voice.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Authorities Respond to Format</h3><p>Translating raw voice complaints into structured, geo-tagged PDF petitions drives institutional action.</p></div>
+              <div class="cs-card"><span class="cs-card-num">04</span><h3>Public Accountability</h3><p>Making the entire lifecycle publicly visible prevents silent dismissal and enforces follow-through.</p></div>
+            </div>
+
+            <div class="cs-quote">
+              <blockquote>“CrowdFix is not just an app. It's India's Digital Voice Engine.”</blockquote>
+              <cite>— CrowdFix Positioning Statement · 2025</cite>
+            </div>
+
+            <div class="cs-next-bar">
+              <a href="../projects.html" class="cs-next-card">
+                <span>Directory</span>
+                <strong>← All Projects</strong>
+              </a>
+              <a href="scrapx.html" class="cs-next-card">
+                <span>Next Case Study</span>
+                <strong>ScrapX →</strong>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="../assets/brand/logo-alt.svg" alt="Sharon Derik" width="34" height="34">
+          <div><strong>Sharon Derik</strong><div class="footer-copy">CrowdFix UX Case Study</div></div>
+        </div>
+        <div class="footer-actions">
+          <a href="../home.html#contact" class="btn btn-primary" style="padding:9px 18px;font-size:0.84rem;">Get in Touch →</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image preview">×</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/gsap-animations.js" defer></script>
+</body>
+</html>
