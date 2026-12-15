@@ -2,7 +2,7 @@
    Sharon Derik 3D — Main Three.js Application Controller
    ========================================================================== */
 
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from 'three';
 import { ISLAND_DISTRICTS } from '../data/portfolio-data.js';
 import { WorldAudio } from './audio.js';
 import { ParticleEngine } from './particles.js';
@@ -25,51 +25,20 @@ import { WorldUI } from './ui.js';
   const pauseModal = document.getElementById('pauseModal');
   const pauseCloseBtn = document.getElementById('pauseCloseBtn');
   const resumeBtn = document.getElementById('resumeBtn');
+  const controlsLegend = document.getElementById('controlsLegend');
+  const controlsToggleBtn = document.getElementById('controlsToggleBtn');
+  const perfBanner = document.getElementById('perfBanner');
+  const perfBannerClose = document.getElementById('perfBannerClose');
   const fallbackEl = document.getElementById('webglFallback');
 
   const isMobile =
     window.matchMedia('(hover: none) and (pointer: coarse)').matches || window.innerWidth < 820;
 
-  // 1. Initialize Renderer with Graceful WebGL Fallback
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: !isMobile,
-      powerPreference: 'high-performance'
-    });
-  } catch (err) {
+  const showFallback = () => {
+    window.__WORLD_READY = true;
     if (fallbackEl) fallbackEl.classList.add('is-visible');
     if (loaderOverlay) loaderOverlay.classList.add('is-hidden');
-    return;
-  }
-
-  if (!renderer.getContext()) {
-    if (fallbackEl) fallbackEl.classList.add('is-visible');
-    if (loaderOverlay) loaderOverlay.classList.add('is-hidden');
-    return;
-  }
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.4 : 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = isMobile ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
-
-  // 2. Scene & Camera
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.2, 460);
-  camera.position.set(0, 12, 24);
-
-  // 3. Systems
-  const audio = new WorldAudio();
-  const ui = new WorldUI(audio);
-  const particles = new ParticleEngine(scene, isMobile);
-  const hovercraft = new Hovercraft(scene, particles, audio);
-  const env = buildEnvironment(scene, isMobile);
-
-  const textureLoader = new THREE.TextureLoader();
+  };
 
   const updateProgress = (pct, label) => {
     const p = Math.min(100, Math.round(pct));
@@ -78,54 +47,153 @@ import { WorldUI } from './ui.js';
     if (progressLabel && label) progressLabel.textContent = label;
   };
 
-  updateProgress(35, 'Building floating islands & hovercraft...');
+  // 1. Initialize Renderer with Soft Shadows & Graceful WebGL Fallback
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: !isMobile,
+      powerPreference: 'high-performance'
+    });
+  } catch (err) {
+    showFallback();
+    return;
+  }
 
-  // 4. Auto-Enter 3D World Immediately on Land
-  let started = true;
-  let paused = false;
+  if (!renderer || !renderer.getContext()) {
+    showFallback();
+    return;
+  }
+
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    showFallback();
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.18;
+
+  // 2. Scene, Camera & Core World Systems
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.2, 460);
+  camera.position.set(0, 12, 24);
+
+  const audio = new WorldAudio();
+  const ui = new WorldUI(audio);
+  let particles;
+  let hovercraft;
+  let env;
+  let world;
+
+  const textureLoader = new THREE.TextureLoader();
+
   let loaderDismissed = false;
-
   const dismissLoader = () => {
+    window.__WORLD_READY = true;
     if (loaderDismissed) return;
     loaderDismissed = true;
     updateProgress(100, 'Ready');
     if (loaderOverlay) loaderOverlay.classList.add('is-hidden');
   };
 
+  try {
+    updateProgress(45, 'Building navy skyline & lighting...');
+    particles = new ParticleEngine(scene, isMobile);
+    hovercraft = new Hovercraft(scene, particles, audio);
+    env = buildEnvironment(scene, isMobile);
+
+    updateProgress(75, 'Assembling islands & skill blocks...');
+    world = buildWorldIslands(scene, textureLoader, audio, (loaded, total) => {
+      const pct = 75 + (loaded / Math.max(1, total)) * 25;
+      updateProgress(pct, 'Entering 3D Archipelago...');
+    });
+  } catch (err) {
+    showFallback();
+    return;
+  }
+
+  // 3. Subtle Post-Processing Bloom on Emissive Materials (Desktop 60fps; direct fast render on Mobile)
+  let composer = null;
+  let bloomPass = null;
+  if (!isMobile) {
+    (async function initBloom() {
+      try {
+        const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+          import('three/addons/postprocessing/EffectComposer.js'),
+          import('three/addons/postprocessing/RenderPass.js'),
+          import('three/addons/postprocessing/UnrealBloomPass.js'),
+          import('three/addons/postprocessing/OutputPass.js')
+        ]);
+
+        const nextComposer = new EffectComposer(renderer);
+        nextComposer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        nextComposer.setSize(window.innerWidth, window.innerHeight);
+
+        const renderPass = new RenderPass(scene, camera);
+        nextComposer.addPass(renderPass);
+
+        bloomPass = new UnrealBloomPass(
+          new THREE.Vector2(window.innerWidth, window.innerHeight),
+          0.32, // subtle strength
+          0.42, // radius
+          0.82  // high threshold so only bright emissives bloom
+        );
+        nextComposer.addPass(bloomPass);
+
+        const outputPass = new OutputPass();
+        nextComposer.addPass(outputPass);
+
+        composer = nextComposer;
+      } catch {
+        // Keep fast direct renderer if postprocessing modules fail to load
+        composer = null;
+      }
+    })();
+  }
+
+  let started = true;
+  let paused = false;
+
   const minimizeLandingHero = () => {
     if (landingHeroCard) landingHeroCard.classList.add('is-minimized');
   };
 
-  const world = buildWorldIslands(scene, textureLoader, audio, (loaded, total) => {
-    const pct = 40 + (loaded / Math.max(1, total)) * 60;
-    updateProgress(pct, `Loading showcases (${loaded}/${total})...`);
-    if (loaded >= total) {
-      setTimeout(dismissLoader, 180);
-    }
-  });
-
-  // Ensure world appears right away even if textures are still finishing
-  setTimeout(dismissLoader, 700);
-
   if (flyExploreBtn) {
     flyExploreBtn.addEventListener('click', () => {
       minimizeLandingHero();
-      ui.showToast('Use WASD / Arrows to fly · Space to Jump');
+      ui.showToast('Use WASD / ↑ ↓ ← → to fly · Space to Jump');
     });
   }
 
   function updateSoundBtn() {
     if (!soundBtn) return;
     soundBtn.classList.toggle('is-on', audio.enabled);
-    soundBtn.innerHTML = audio.enabled
-      ? '🔊 <span class="hud-btn-label">Sound On</span>'
-      : '🔇 <span class="hud-btn-label">Sound Off</span>';
+    const svgOn = `<svg class="hud-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+    const svgOff = `<svg class="hud-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
+    soundBtn.innerHTML = `${audio.enabled ? svgOn : svgOff}<span class="hud-btn-label">${audio.enabled ? 'Sound On' : 'Sound Off'}</span>`;
   }
 
   if (soundBtn) {
     soundBtn.addEventListener('click', () => {
       audio.toggle();
       updateSoundBtn();
+    });
+  }
+
+  if (controlsToggleBtn && controlsLegend) {
+    controlsToggleBtn.addEventListener('click', () => {
+      const collapsed = controlsLegend.classList.toggle('is-collapsed');
+      controlsToggleBtn.setAttribute('aria-expanded', String(!collapsed));
+    });
+  }
+
+  if (perfBannerClose && perfBanner) {
+    perfBannerClose.addEventListener('click', () => {
+      perfBanner.classList.remove('is-visible');
     });
   }
 
@@ -142,12 +210,13 @@ import { WorldUI } from './ui.js';
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       hovercraft.reset();
+      world.resetProps();
       if (landingHeroCard) landingHeroCard.classList.remove('is-minimized');
       ui.showToast('Hovercraft reset to Home Plaza');
     });
   }
 
-  // 5. Controls State (Keyboard, Mouse Orbit, Raycast Click & Touch Joystick)
+  // 4. Controls State (Keyboard, Mouse Orbit, Raycast Click & Touch Joystick)
   const input = {
     forward: false,
     backward: false,
@@ -167,7 +236,6 @@ import { WorldUI } from './ui.js';
   const pointerNDC = new THREE.Vector2();
 
   window.addEventListener('keydown', (e) => {
-    // Allow typing freely inside contact form inputs
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
       if (e.key === 'Escape') ui.closePanel();
       return;
@@ -213,6 +281,7 @@ import { WorldUI } from './ui.js';
       case 'KeyR':
         if (started && !ui.isOpen) {
           hovercraft.reset();
+          world.resetProps();
           ui.showToast('Hovercraft reset to Home Plaza');
         }
         break;
@@ -240,7 +309,6 @@ import { WorldUI } from './ui.js';
     }
   });
 
-  // Mouse camera orbit + 3D object raycast click
   canvas.addEventListener('pointerdown', (e) => {
     isDragging = true;
     dragDistance = 0;
@@ -273,7 +341,6 @@ import { WorldUI } from './ui.js';
     }
   });
 
-  // Proximity prompt click
   if (ui.zonePromptBtn) {
     ui.zonePromptBtn.addEventListener('click', () => {
       if (!ui.currentInteractable) return;
@@ -282,7 +349,6 @@ import { WorldUI } from './ui.js';
     });
   }
 
-  // Top HUD Section Navigation (Autopilot Hovercraft along exact sky-bridges via Home hub)
   document.querySelectorAll('.hud-nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-district');
@@ -294,7 +360,6 @@ import { WorldUI } from './ui.js';
       const curDistToHome = Math.hypot(hovercraft.position.x, hovercraft.position.z);
       const waypoints = [];
 
-      // Find nearest island center to current hovercraft position
       let currentIsland = ISLAND_DISTRICTS[0];
       let bestDist = Infinity;
       ISLAND_DISTRICTS.forEach((isl) => {
@@ -305,7 +370,6 @@ import { WorldUI } from './ui.js';
         }
       });
 
-      // If starting from another outer island, route cleanly back along its bridge to Home (0, 0) first
       if (currentIsland.id !== 'home' && currentIsland.id !== id && curDistToHome > 18) {
         waypoints.push([currentIsland.coords[0] * 0.72, currentIsland.coords[1] * 0.72]);
         waypoints.push([0, 0]);
@@ -317,7 +381,6 @@ import { WorldUI } from './ui.js';
         waypoints.push([0, -14]);
         waypoints.push([0, -45]);
       } else {
-        // Align final parking spot right along the bridge axis just before the district orb
         const len = Math.hypot(d.coords[0], d.coords[1]) || 1;
         const ux = d.coords[0] / len;
         const uz = d.coords[1] / len;
@@ -330,7 +393,7 @@ import { WorldUI } from './ui.js';
     });
   });
 
-  // 6. Mobile Virtual Joystick & Action Buttons
+  // 5. Mobile Virtual Joystick & Action Buttons
   const joystick = document.getElementById('touchJoystick');
   const joyKnob = document.getElementById('touchKnob');
   const touchBoost = document.getElementById('touchBoostBtn');
@@ -388,22 +451,29 @@ import { WorldUI } from './ui.js';
     });
   }
 
-  // 7. Resize Handling
+  // 6. Resize Handling
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    if (composer) composer.setSize(window.innerWidth, window.innerHeight);
+    if (bloomPass) bloomPass.resolution.set(window.innerWidth, window.innerHeight);
   });
 
-  // 8. Main Animation Loop
+  // 7. Main 60fps Animation Loop & Adaptive Performance Guard
   const clock = new THREE.Clock();
   const camTargetPos = new THREE.Vector3();
   const camLookAt = new THREE.Vector3();
   let lastZoneId = null;
+  let perfFrames = 0;
+  let perfAccumDt = 0;
+  let perfWarned = false;
+  let firstFrameDone = false;
 
   function animate() {
     requestAnimationFrame(animate);
-    const dt = Math.min(0.05, clock.getDelta());
+    const rawDt = clock.getDelta();
+    const dt = Math.min(0.05, rawDt);
     const elapsed = clock.elapsedTime;
 
     if (!paused) {
@@ -416,38 +486,28 @@ import { WorldUI } from './ui.js';
 
       world.update(dt, elapsed, hovercraft.position);
 
-      // Smooth Camera Follow + Intro Orbit
-      if (!started) {
-        const orbitAngle = elapsed * 0.16;
-        camTargetPos.set(Math.sin(orbitAngle) * 26, 13, Math.cos(orbitAngle) * 26);
-        camera.position.lerp(camTargetPos, 0.06);
-        camera.lookAt(0, 2.5, -4);
-      } else {
-        // Slowly return mouse yaw offset toward zero while driving
-        if (!isDragging && speed > 2) {
-          cameraYawOffset *= Math.pow(0.25, dt);
-        }
-
-        const totalAngle = hovercraft.yaw + cameraYawOffset;
-        const camDist = isMobile ? 15.5 : 13.5;
-        const camHeight = 5.2 + cameraPitchOffset * 11;
-
-        camTargetPos.set(
-          hovercraft.position.x + Math.sin(totalAngle) * camDist,
-          hovercraft.hoverY + camHeight,
-          hovercraft.position.z + Math.cos(totalAngle) * camDist
-        );
-
-        camera.position.lerp(camTargetPos, Math.min(1, dt * 6.5));
-        camLookAt.set(
-          hovercraft.position.x - Math.sin(hovercraft.yaw) * 4,
-          hovercraft.hoverY + 1.8,
-          hovercraft.position.z - Math.cos(hovercraft.yaw) * 4
-        );
-        camera.lookAt(camLookAt);
+      if (!isDragging && speed > 2) {
+        cameraYawOffset *= Math.pow(0.25, dt);
       }
 
-      // Proximity Detection
+      const totalAngle = hovercraft.yaw + cameraYawOffset;
+      const camDist = isMobile ? 15.5 : 13.5;
+      const camHeight = 5.2 + cameraPitchOffset * 11;
+
+      camTargetPos.set(
+        hovercraft.position.x + Math.sin(totalAngle) * camDist,
+        hovercraft.hoverY + camHeight,
+        hovercraft.position.z + Math.cos(totalAngle) * camDist
+      );
+
+      camera.position.lerp(camTargetPos, Math.min(1, dt * 6.5));
+      camLookAt.set(
+        hovercraft.position.x - Math.sin(hovercraft.yaw) * 4,
+        hovercraft.hoverY + 1.8,
+        hovercraft.position.z - Math.cos(hovercraft.yaw) * 4
+      );
+      camera.lookAt(camLookAt);
+
       const nearest = world.getNearestInteractable(hovercraft.position.x, hovercraft.position.z);
       if (nearest?.id !== lastZoneId) {
         if (nearest && started) audio.playZoneChime();
@@ -455,9 +515,32 @@ import { WorldUI } from './ui.js';
       }
       ui.setPrompt(nearest);
       ui.updateDistrictHUD(hovercraft.position.x, hovercraft.position.z, speed);
+
+      // Sustained low-FPS detection (after first 2s settle)
+      if (!perfWarned && elapsed > 2.5 && rawDt > 0 && rawDt < 0.25) {
+        perfFrames++;
+        perfAccumDt += rawDt;
+        if (perfFrames >= 120) {
+          const avgFps = perfFrames / perfAccumDt;
+          if (avgFps < 20) {
+            perfWarned = true;
+            composer = null;
+            renderer.shadowMap.enabled = false;
+            if (perfBanner) perfBanner.classList.add('is-visible');
+          }
+          perfFrames = 0;
+          perfAccumDt = 0;
+        }
+      }
     }
 
-    renderer.render(scene, camera);
+    if (composer) composer.render();
+    else renderer.render(scene, camera);
+
+    if (!firstFrameDone) {
+      firstFrameDone = true;
+      setTimeout(dismissLoader, 120);
+    }
   }
 
   animate();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sharon Derik — UI/UX &amp; Product Designer | Interactive 3D Portfolio</title>
-  <meta name="description" content="Portfolio of Sharon Derik, UI/UX &amp; Product Designer at Starstack Technologies, showcasing 18 projects in civic-tech, fintech, circular economy, dashboards, and modern web design.">
+  <meta name="description" content="Sharon Derik — UI/UX and Product Designer creating intuitive digital experiences through research, strategy, and design.">
   <link rel="canonical" href="https://sharonderik.in/">
   <meta property="og:title" content="Sharon Derik — UI/UX &amp; Product Designer">
   <meta property="og:description" content="Interactive 3D portfolio and UX case studies across mobile apps, SaaS dashboards, and web design by Sharon Derik.">
@@ -21,6 +21,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/world.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -88,22 +96,35 @@
       </nav>
 
       <div class="hud-utilities">
-        <button type="button" class="hud-icon-btn" id="hudSoundBtn" aria-label="Toggle procedural sound effects" title="Toggle procedural audio">🔇 <span class="hud-btn-label">Sound Off</span></button>
+        <button type="button" class="hud-icon-btn" id="hudSoundBtn" aria-label="Toggle procedural sound effects" title="Toggle procedural audio">
+          <svg class="hud-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="hud-btn-label">Sound Off</span>
+        </button>
         <button type="button" class="hud-icon-btn" id="hudResetBtn" aria-label="Reset hovercraft to Home Plaza (Shortcut: R)" title="Reset hovercraft position (R)">↺ <span class="hud-btn-label">Reset</span></button>
         <button type="button" class="hud-icon-btn" id="hudPauseBtn" aria-label="Pause 3D simulation (Shortcut: Escape)" title="Pause simulation (Esc)">⏸ <span class="hud-btn-label">Pause</span></button>
         <a href="home.html" class="hud-icon-btn" aria-label="View Classic 2D Portfolio" title="View Classic 2D Portfolio">2D <span class="hud-btn-label">View </span>↗</a>
       </div>
     </header>
 
-    <!-- Desktop Controls Guide -->
+    <!-- Desktop Collapsible Controls Guide -->
     <div class="hud-bottom-left">
-      <div class="controls-guide" aria-live="polite" aria-label="Keyboard controls guide: Use WASD or Arrow keys to move, drag mouse to orbit camera, Space to jump, Enter to open location, R to reset, Escape to pause">
-        <span class="controls-guide-item"><span class="kbd">WASD</span>/<span class="kbd">↑↓←→</span> Fly</span>
-        <span class="controls-guide-item"><span class="kbd">Drag</span> Camera</span>
-        <span class="controls-guide-item"><span class="kbd">Space</span> Jump</span>
-        <span class="controls-guide-item"><span class="kbd">Enter</span> Open</span>
-        <span class="controls-guide-item"><span class="kbd">R</span> Reset</span>
-        <span class="controls-guide-item"><span class="kbd">Esc</span> Pause/Close</span>
+      <div class="controls-legend" id="controlsLegend">
+        <button type="button" class="controls-legend-toggle" id="controlsToggleBtn" aria-expanded="true" aria-controls="controlsGuideBody">
+          <span>Controls</span>
+          <span class="controls-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="controls-guide" id="controlsGuideBody" aria-live="polite" aria-label="Keyboard controls guide: Use WASD or Arrow keys to move, drag mouse to orbit camera, Space to jump, Enter to open location, R to reset, Escape to pause">
+          <span class="controls-guide-item"><span class="kbd">WASD</span> / <span class="kbd">↑ ↓ ← →</span> Fly</span>
+          <span class="controls-guide-item"><span class="kbd">Drag</span> Camera</span>
+          <span class="controls-guide-item"><span class="kbd">Space</span> Jump</span>
+          <span class="controls-guide-item"><span class="kbd">Enter</span> Open</span>
+          <span class="controls-guide-item"><span class="kbd">R</span> Reset</span>
+          <span class="controls-guide-item"><span class="kbd">Esc</span> Pause/Close</span>
+        </div>
       </div>
     </div>
 
@@ -211,6 +232,50 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Low-FPS 2D Switch Banner (only shown if sustained performance is poor) -->
+  <div class="perf-banner" id="perfBanner" role="status" aria-live="polite">
+    <span>Running slowly on this device?</span>
+    <a href="home.html" class="perf-banner-link">Switch to 2D Portfolio →</a>
+    <button type="button" class="perf-banner-close" id="perfBannerClose" aria-label="Dismiss performance notice">×</button>
+  </div>
+
+  <!-- Failsafe: immediately detect missing WebGL or stalled 3D module load -->
+  <script>
+    (function () {
+      var loader = document.getElementById('loaderOverlay');
+      var fallback = document.getElementById('webglFallback');
+      var fill = document.getElementById('loaderProgressFill');
+      var pct = document.getElementById('loaderProgressPct');
+      var label = document.getElementById('loaderStatusLabel');
+
+      function hasWebGL() {
+        try {
+          var c = document.createElement('canvas');
+          return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+        } catch (e) {
+          return false;
+        }
+      }
+
+      if (!hasWebGL()) {
+        if (loader) loader.classList.add('is-hidden');
+        if (fallback) fallback.classList.add('is-visible');
+        return;
+      }
+
+      if (fill) fill.style.width = '30%';
+      if (pct) pct.textContent = '30%';
+      if (label) label.textContent = 'Initializing 3D engine...';
+
+      setTimeout(function () {
+        if (!window.__WORLD_READY) {
+          if (loader) loader.classList.add('is-hidden');
+          if (fallback) fallback.classList.add('is-visible');
+        }
+      }, 4500);
+    })();
+  </script>
 
   <script type="module" src="js/world/app.js"></script>
 </body>

@@ -518,11 +518,25 @@ export function buildWorldIslands(scene, textureLoader, audio, onLoadProgress) {
     });
   });
 
-  // 5. Build 3D Project Pedestals with Real Thumbnail Textures on the Work Promenade
+  // 5. Build 3D Project Pedestals with Lazy-Loaded Thumbnail Textures
   const showcaseProjects = PROJECTS_DATA.filter((p) => Array.isArray(p.pedestalPos));
-  let loadedTexCount = 0;
+  const lazyTextureQueue = [];
 
-  showcaseProjects.forEach((proj) => {
+  const loadPedestalTexture = (item) => {
+    if (item.loaded) return;
+    item.loaded = true;
+    textureLoader.load(
+      item.thumbnail,
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        item.mat.map = tex;
+        item.mat.color.setHex(0xffffff);
+        item.mat.needsUpdate = true;
+      }
+    );
+  };
+
+  showcaseProjects.forEach((proj, idx) => {
     const [px, pz] = proj.pedestalPos;
     const isCrowdFix = proj.id === 'crowdfix';
     const pGroup = new THREE.Group();
@@ -566,22 +580,17 @@ export function buildWorldIslands(scene, textureLoader, audio, onLoadProgress) {
     clickableMeshes.push(frame);
     pGroup.add(frame);
 
-    const screenMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    textureLoader.load(
-      proj.thumbnail,
-      (tex) => {
-        tex.colorSpace = THREE.SRGBColorSpace;
-        screenMat.map = tex;
-        screenMat.needsUpdate = true;
-        loadedTexCount++;
-        if (onLoadProgress) onLoadProgress(loadedTexCount, showcaseProjects.length);
-      },
-      undefined,
-      () => {
-        loadedTexCount++;
-        if (onLoadProgress) onLoadProgress(loadedTexCount, showcaseProjects.length);
-      }
-    );
+    const placeholderTex = createSignTexture(proj.title, 'Preview Loading', '#38BDF8', 512, 320);
+    const screenMat = new THREE.MeshBasicMaterial({ map: placeholderTex, color: 0xffffff });
+    const entry = { x: px, z: pz, thumbnail: proj.thumbnail, mat: screenMat, loaded: false };
+    lazyTextureQueue.push(entry);
+
+    // Only eager-load flagship CrowdFix after scene geometry completes; all other pedestals lazy-load near Selected Work
+    if (isCrowdFix) {
+      setTimeout(() => loadPedestalTexture(entry), 120);
+    } else {
+      setTimeout(() => loadPedestalTexture(entry), 1400 + idx * 350);
+    }
 
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(frameW, frameH), screenMat);
     screen.position.set(0, 2.95 * scale, 0.13);
@@ -748,11 +757,29 @@ export function buildWorldIslands(scene, textureLoader, audio, onLoadProgress) {
     }
   };
 
+  if (onLoadProgress) onLoadProgress(1, 1);
+
   return {
     interactables,
     clickableMeshes,
     drivableBounds,
+    resetProps() {
+      for (const b of skillBlocks) {
+        b.x = b.homeX;
+        b.z = b.homeZ;
+        b.vx = 0;
+        b.vz = 0;
+        b.mesh.position.set(b.homeX, b.halfSize, b.homeZ);
+        b.mesh.rotation.set(0, b.rotY, 0);
+      }
+    },
     update(dt, elapsed, hoverPos) {
+      // Lazy-load any remaining showcase textures immediately when entering Selected Work zone
+      if (hoverPos.z < -20) {
+        for (const item of lazyTextureQueue) {
+          if (!item.loaded) loadPedestalTexture(item);
+        }
+      }
       animatedObjects.forEach((obj) => {
         if (obj.type === 'spin') {
           obj.mesh.rotation.y = elapsed * obj.speed;

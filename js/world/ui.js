@@ -139,7 +139,7 @@ export class WorldUI {
     ctx.beginPath();
     ctx.arc(px, py, 3.8, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#fc3910';
+    ctx.strokeStyle = '#ff5a1f';
     ctx.lineWidth = 1.5;
     ctx.stroke();
   }

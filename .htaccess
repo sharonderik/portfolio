@@ -1,7 +1,8 @@
 DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
-  RewriteEngine Off
+  RewriteEngine On
+  RewriteRule ^portfolio/?$ / [R=301,L]
 </IfModule>
 
 <IfModule mod_deflate.c>
