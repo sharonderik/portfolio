@@ -107,37 +107,85 @@
     }
   }
 
-  /* 6. Static-host friendly Contact Form */
+  /* 6. Direct In-Page Contact Form Delivery (FormSubmit AJAX) */
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   if (contactForm && formStatus) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = (document.getElementById('cfName')?.value || '').trim();
       const email = (document.getElementById('cfEmail')?.value || '').trim();
       const type = (document.getElementById('cfType')?.value || '').trim();
       const budget = (document.getElementById('cfBudget')?.value || '').trim();
       const message = (document.getElementById('cfMessage')?.value || '').trim();
+      const honey = (document.getElementById('cfHoney')?.value || '').trim();
 
       if (!name || !email || !message) {
         showToast('Please fill in your name, email, and project details.');
         return;
       }
 
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name} — ${type || 'UI/UX Project'}`);
-      const bodyText = `Hi Sharon,\n\nName: ${name}\nEmail: ${email}\nProject Type: ${type || 'Not specified'}\nBudget: ${budget || 'Open to discuss'}\n\nProject Details:\n${message}`;
-      const mailtoUrl = `mailto:sharonderik4@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
-      const waUrl = `https://wa.me/919567738318?text=${encodeURIComponent(bodyText)}`;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Please enter a valid email address.');
+        return;
+      }
 
-      formStatus.innerHTML = `
-        <strong>Ready to send, ${escapeHtml(name)}!</strong> Choose how you'd like to deliver your brief:
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
-          <a href="${mailtoUrl}" class="btn btn-primary" style="padding:9px 16px;font-size:0.82rem;">Open in Email App →</a>
-          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:9px 16px;font-size:0.82rem;">Send via WhatsApp ↗</a>
-        </div>
-      `;
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Message →';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+
+      formStatus.innerHTML = 'Sending your message directly to Sharon...';
       formStatus.classList.add('is-visible');
-      showToast('Brief prepared — pick Email or WhatsApp to send');
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/sharonderik4@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            project_type: type || 'UI/UX Project',
+            budget: budget || 'Open to discuss',
+            message,
+            _subject: `Portfolio Inquiry from ${name} — ${type || 'UI/UX Project'}`,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: honey
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false || data.success === 'false') {
+          const serverMsg = String(data.message || '');
+          if (/activate|confirm/i.test(serverMsg)) {
+            formStatus.innerHTML = `<strong>Almost done, ${escapeHtml(name)}!</strong> This domain needs one-time email activation at <strong>sharonderik4@gmail.com</strong> (check Inbox/Spam and click Activate Form). Once activated, messages deliver automatically.`;
+            showToast('Check sharonderik4@gmail.com once to activate direct sending');
+            return;
+          }
+          throw new Error(serverMsg || 'Delivery failed');
+        }
+
+        contactForm.reset();
+        formStatus.innerHTML = `<strong>✓ Message sent, ${escapeHtml(name)}!</strong> Your inquiry has been delivered to Sharon's inbox. Expect a reply at <strong>${escapeHtml(email)}</strong> soon.`;
+        showToast('Message sent directly to Sharon!');
+      } catch (err) {
+        const bodyText = `Hi Sharon,\n\nName: ${name}\nEmail: ${email}\nProject Type: ${type || 'Not specified'}\nBudget: ${budget || 'Open to discuss'}\n\nProject Details:\n${message}`;
+        const waUrl = `https://wa.me/919567738318?text=${encodeURIComponent(bodyText)}`;
+        formStatus.innerHTML = `Couldn't reach the mail relay right now (${escapeHtml(err.message || 'network issue')}). Please try again or <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:inherit;">message directly on WhatsApp ↗</a>.`;
+        showToast('Could not send message — please try again');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   }
 
