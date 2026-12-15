@@ -2,7 +2,7 @@
    Sharon Derik 3D — Main Three.js Application Controller
    ========================================================================== */
 
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { ISLAND_DISTRICTS } from '../data/portfolio-data.js';
 import { WorldAudio } from './audio.js';
 import { ParticleEngine } from './particles.js';
@@ -65,9 +65,17 @@ import { WorldUI } from './ui.js';
     return;
   }
 
+  let ctxLostTimer = null;
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
-    showFallback();
+    clearTimeout(ctxLostTimer);
+    ctxLostTimer = setTimeout(() => {
+      showFallback();
+    }, 2500);
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    clearTimeout(ctxLostTimer);
+    if (fallbackEl) fallbackEl.classList.remove('is-visible');
   });
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2));
@@ -94,6 +102,7 @@ import { WorldUI } from './ui.js';
   let loaderDismissed = false;
   const dismissLoader = () => {
     window.__WORLD_READY = true;
+    if (fallbackEl) fallbackEl.classList.remove('is-visible');
     if (loaderDismissed) return;
     loaderDismissed = true;
     updateProgress(100, 'Ready');
@@ -111,7 +120,12 @@ import { WorldUI } from './ui.js';
       const pct = 75 + (loaded / Math.max(1, total)) * 25;
       updateProgress(pct, 'Entering 3D Archipelago...');
     });
+
+    // Render frame 0 synchronously & mark world ready immediately (works even in background tabs)
+    renderer.render(scene, camera);
+    dismissLoader();
   } catch (err) {
+    console.error('3D initialization error:', err);
     showFallback();
     return;
   }
