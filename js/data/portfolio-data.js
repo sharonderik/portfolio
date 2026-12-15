@@ -470,7 +470,7 @@ export const ISLAND_DISTRICTS = [
     subtitle: 'Sharon Derik · UI/UX & Product Designer',
     coords: [0, 0],
     radius: 22,
-    color: '#FC3910'
+    color: '#FF5A1F'
   },
   {
     id: 'about',
@@ -488,7 +488,7 @@ export const ISLAND_DISTRICTS = [
     subtitle: 'CrowdFix, Case Studies & All 18 Projects',
     coords: [0, -64],
     radius: 24,
-    color: '#2E7CF6'
+    color: '#0EA5E9'
   },
   {
     id: 'services',
@@ -497,7 +497,7 @@ export const ISLAND_DISTRICTS = [
     subtitle: 'UI/UX, Web, Graphic & Design in Motion',
     coords: [48, -16],
     radius: 18,
-    color: '#F59E0B'
+    color: '#38BDF8'
   },
   {
     id: 'journey',
@@ -506,7 +506,7 @@ export const ISLAND_DISTRICTS = [
     subtitle: 'Starstack Technologies, Certifications & Degree',
     coords: [42, 34],
     radius: 18,
-    color: '#14B8A6'
+    color: '#22D3EE'
   },
   {
     id: 'contact',
@@ -515,6 +515,6 @@ export const ISLAND_DISTRICTS = [
     subtitle: 'Email, WhatsApp, Socials & Project Brief',
     coords: [-42, 34],
     radius: 18,
-    color: '#A855F7'
+    color: '#38BDF8'
   }
 ];

@@ -48,10 +48,10 @@ export class ParticleEngine {
     const moteGeo = new THREE.BufferGeometry();
     moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
     const moteMat = new THREE.PointsMaterial({
-      color: 0xf5d0b5,
+      color: 0x7dd3fc,
       size: 0.22,
       transparent: true,
-      opacity: 0.48,
+      opacity: 0.45,
       depthWrite: false
     });
     this.motes = new THREE.Points(moteGeo, moteMat);
