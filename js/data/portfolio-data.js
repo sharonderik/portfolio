@@ -195,7 +195,7 @@ export const PROJECTS_DATA = [
     accent: '#1A73E8',
     thumbnail: 'assets/thumbnails/crowdfix-hero.png',
     description:
-      'A civic-tech platform that empowers communities to report, track, and resolve local issues — turning public frustration into collective action. Voice-first reporting in 18+ Indian languages and automated threshold escalation at 300+ community supporters.',
+      'A civic-tech platform that empowers communities to report, track, and resolve local issues — turning public frustration into collective action. Real problems, real solutions, real impact.',
     tags: ['UI/UX Design', 'Mobile App', 'Figma', 'Case Study', 'Civic Tech'],
     caseStudyUrl: 'case-studies/crowdfix.html',
     prototypeUrl:
@@ -212,7 +212,7 @@ export const PROJECTS_DATA = [
     accent: '#0C9488',
     thumbnail: 'assets/thumbnails/scrapx.jpg',
     description:
-      'A smart platform for buying and selling scrap materials easily, offering real-time transparent pricing, doorstep pickup scheduling, and eco-friendly recycling solutions — validated with 12 user interviews and 68 survey responses.',
+      'A smart platform for buying and selling scrap materials easily, offering real-time pricing, doorstep pickup, and eco-friendly recycling solutions.',
     tags: ['UI/UX Design', 'Mobile App', 'Figma', 'Case Study'],
     caseStudyUrl: 'case-studies/scrapx.html',
     prototypeUrl:
@@ -228,7 +228,7 @@ export const PROJECTS_DATA = [
     accent: '#5BCAE9',
     thumbnail: 'assets/thumbnails/fruitice.jpg',
     description:
-      'A refreshing brand offering natural, fruit-based ice creams and desserts — made with real flavors, live outlet stock tracking, GPS store finder, and seamless loyalty rewards.',
+      'A refreshing brand offering natural, fruit-based ice creams and desserts — made with real flavors for a healthy and delicious treat.',
     tags: ['UI Design', 'Figma', 'Case Study'],
     caseStudyUrl: 'case-studies/fruitice.html',
     prototypeUrl:
@@ -244,7 +244,7 @@ export const PROJECTS_DATA = [
     accent: '#2C55DB',
     thumbnail: 'assets/thumbnails/spendly.jpg',
     description:
-      'AI-powered app for smart expense tracking, budgeting, and plain-language investment guidance — eliminating manual entry via automatic UPI and bank sync.',
+      'AI-powered app for smart expense tracking, budgeting, and investment advice — your financial co-pilot.',
     tags: ['UI/UX Design', 'AI App', 'Figma'],
     caseStudyUrl: 'case-studies/spendly.html',
     prototypeUrl:
@@ -260,7 +260,7 @@ export const PROJECTS_DATA = [
     accent: '#EDFE19',
     thumbnail: 'assets/thumbnails/califit.jpg',
     description:
-      'Calisthenics training app that delivers personalized bodyweight workouts, visual skill trees, voice-guided form coaching, and compassion-first progress tracking.',
+      'CaliFit is a calisthenics training app that delivers personalized bodyweight workouts with progress tracking to help users build strength and consistency.',
     tags: ['Mobile UI', 'Figma', 'Case Study'],
     caseStudyUrl: 'case-studies/califit.html',
     prototypeUrl:
@@ -276,7 +276,7 @@ export const PROJECTS_DATA = [
     accent: '#ED1E24',
     thumbnail: 'assets/thumbnails/viewly.jpg',
     description:
-      'Personalized OTT platform offering seamless content discovery, time-aware curated queues, mood discovery, and Focus Mode distraction-free viewing.',
+      'Personalized OTT platform offering seamless discovery, AI recommendations, and contextual viewing.',
     tags: ['UI/UX Design', 'Figma', 'Case Study'],
     caseStudyUrl: 'case-studies/viewly.html',
     prototypeUrl:
@@ -292,7 +292,7 @@ export const PROJECTS_DATA = [
     accent: '#1E90FF',
     thumbnail: 'assets/thumbnails/student-dashboard.jpg',
     description:
-      'Simple, elegant platform to manage courses, attendance, assignments, and grades in one unified academic interface — validated with an 84 SUS score.',
+      'Simple, elegant platform to manage courses, assignments, and grades in one unified interface.',
     tags: ['UI/UX Design', 'Dashboard UI', 'Figma'],
     caseStudyUrl: 'case-studies/student-dashboard.html',
     prototypeUrl:
@@ -308,7 +308,7 @@ export const PROJECTS_DATA = [
     accent: '#14B8A6',
     thumbnail: 'assets/thumbnails/lifetrack.png',
     description:
-      'A unified digital dashboard that brings together habit tracking, vehicle/home maintenance, finance, documents, and life analytics across 8 core modules.',
+      'A unified digital dashboard that brings together habit tracking, goal setting, journaling, and life analytics — designed to help users take control of every dimension of their life.',
     tags: ['UI/UX Design', 'Mobile App', 'Dashboard UI', 'Figma'],
     caseStudyUrl: 'case-studies/lifetrack.html',
     prototypeUrl: '',
@@ -339,7 +339,7 @@ export const PROJECTS_DATA = [
     accent: '#0D9488',
     thumbnail: 'assets/thumbnails/loadgo.png',
     description:
-      'Mobile logistics platform designed to simplify goods transportation for shop owners and manufacturers — compressing 12 broker steps into 3 taps.',
+      'Mobile logistics platform designed to simplify goods transportation for shop owners and manufacturers.',
     tags: ['Logistics', 'B2B Mobile', 'Figma', 'Case Study'],
     caseStudyUrl: 'case-studies/loadgo.html',
     prototypeUrl:
@@ -355,7 +355,7 @@ export const PROJECTS_DATA = [
     accent: '#2563EB',
     thumbnail: 'assets/thumbnails/flowsight.jpg',
     description:
-      'B2B water and energy monitoring analytics dashboard helping facility managers track consumption, anomalies, CO₂ savings, and exportable compliance reports.',
+      'Sustainable Resource Analytics Dashboard — data-rich design built for clarity and daily insight.',
     tags: ['SaaS Dashboard', 'Analytics', 'Figma', 'Case Study'],
     caseStudyUrl: 'case-studies/flowsight.html',
     prototypeUrl:
@@ -371,7 +371,7 @@ export const PROJECTS_DATA = [
     accent: '#38BDF8',
     thumbnail: 'assets/thumbnails/web-cinelux.jpg',
     description:
-      'Sleek movie ticket booking platform offering smooth seat selection, IMAX/4DX/Luxe formats, and real-time theatre schedules.',
+      'A sleek movie ticket booking platform offering smooth seat selection, real-time schedules, and a seamless booking experience built for modern cinema lovers.',
     tags: ['Web Design', 'Booking UI', 'WordPress'],
     caseStudyUrl: 'web-concepts.html#cinelux',
     prototypeUrl: ''
@@ -379,13 +379,13 @@ export const PROJECTS_DATA = [
   {
     id: 'stonecraft',
     index: '12',
-    title: 'StoneCraft',
+    title: 'Stonecraft',
     subtitle: 'Construction & Engineering Website',
     category: 'web',
     accent: '#F59E0B',
     thumbnail: 'assets/thumbnails/web-stonecraft.jpg',
     description:
-      'Modern construction website UI highlighting architectural projects, structural engineering services, and client trust.',
+      'Modern construction website UI highlighting projects and services with clean, professional design.',
     tags: ['Web Design', 'Corporate', 'Figma'],
     caseStudyUrl: 'web-concepts.html#stonecraft',
     prototypeUrl: ''
@@ -399,7 +399,7 @@ export const PROJECTS_DATA = [
     accent: '#FB7185',
     thumbnail: 'assets/thumbnails/web-renorevive.jpg',
     description:
-      'Modern renovation service website focused on before-and-after project showcases, consultation booking, and trust.',
+      'Modern renovation service website focused on showcasing projects and building trust with clean design.',
     tags: ['Web Design', 'Service Brand', 'WordPress'],
     caseStudyUrl: 'web-concepts.html#renorevive',
     prototypeUrl: ''
@@ -407,13 +407,13 @@ export const PROJECTS_DATA = [
   {
     id: 'velvet-bean',
     index: '14',
-    title: 'Velvet Bean',
+    title: 'VelvetBean',
     subtitle: 'Artisan Café Landing Page',
     category: 'web',
     accent: '#D97706',
     thumbnail: 'assets/thumbnails/web-velvetbean.jpg',
     description:
-      'Cozy café website UI reflecting warmth, craft coffee, signature menu discovery, and curated shop items.',
+      'Cozy café website UI reflecting warmth, flavor, and ambiance through elegant visuals and smooth navigation.',
     tags: ['Café Brand', 'Web Design', 'WordPress'],
     caseStudyUrl: 'web-concepts.html#velvet-bean',
     prototypeUrl: ''
@@ -427,7 +427,7 @@ export const PROJECTS_DATA = [
     accent: '#A855F7',
     thumbnail: 'assets/thumbnails/web-eventora.jpg',
     description:
-      'Modern event management website simplifying wedding and corporate planning, promotion, and consultation booking.',
+      'Modern event management website simplifying planning, promotion, and booking with elegant design.',
     tags: ['Events', 'Web Design', 'WordPress'],
     caseStudyUrl: 'web-concepts.html#eventora',
     prototypeUrl: ''
@@ -455,7 +455,7 @@ export const PROJECTS_DATA = [
     accent: '#00B342',
     thumbnail: 'assets/thumbnails/web-zestzero.jpg',
     description:
-      'Interactive web prototype for ZestZero zero-waste cooking kits, local farm sourcing story, and subscription flow.',
+      'Zero-waste cooking kit brand promoting sustainable living with eco-friendly packaging and planet-friendly recipes.',
     tags: ['Eco Brand', 'Web Prototype', 'Figma'],
     caseStudyUrl: 'web-concepts.html#zestzero-web',
     prototypeUrl: 'https://www.figma.com/proto/R5ktBBW3uHLVyVsi9TUW0G/Untitled?page-id=0%3A1&node-id=1-2'
