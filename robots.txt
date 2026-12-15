@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_backup_sharonderik_in/
+Disallow: /_backup_v1_editorial/
+
+Sitemap: https://sharonderik.in/sitemap.xml

@@ -23,6 +23,7 @@ import { WorldUI } from './ui.js';
   const pauseBtn = document.getElementById('hudPauseBtn');
   const resetBtn = document.getElementById('hudResetBtn');
   const pauseModal = document.getElementById('pauseModal');
+  const pauseCloseBtn = document.getElementById('pauseCloseBtn');
   const resumeBtn = document.getElementById('resumeBtn');
   const fallbackEl = document.getElementById('webglFallback');
 
@@ -135,6 +136,7 @@ import { WorldUI } from './ui.js';
   }
 
   if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
+  if (pauseCloseBtn) pauseCloseBtn.addEventListener('click', () => setPaused(false));
   if (resumeBtn) resumeBtn.addEventListener('click', () => setPaused(false));
 
   if (resetBtn) {

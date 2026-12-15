@@ -167,7 +167,7 @@ export class WorldUI {
 
     this.panelBody.innerHTML = `
       <div class="panel-cover">
-        <img src="${proj.thumbnail}" alt="${proj.title}">
+        <img src="${proj.thumbnail}" alt="${proj.title} — ${proj.subtitle}" loading="lazy">
       </div>
       <div class="panel-tags">${tagsHtml}</div>
       <p class="panel-prose">${proj.description}</p>
@@ -201,9 +201,9 @@ export class WorldUI {
       <div class="panel-tags">${skillsHtml}</div>
       <div class="panel-grid-2">${statsHtml}</div>
       <div class="panel-actions">
-        <a href="home.html" class="btn btn-primary">Open Full 2D Homepage →</a>
+        <a href="home.html" class="btn btn-primary">View Classic 2D Portfolio →</a>
         <a href="projects.html" class="btn btn-secondary">All 18 Projects →</a>
-        <a href="${PORTFOLIO_PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Resume PDF ↗</a>
+        <a href="${PORTFOLIO_PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" aria-label="Download Resume PDF">Resume PDF ↗</a>
       </div>
     `;
     this.showPanel();
@@ -384,20 +384,35 @@ export class WorldUI {
 
       <h3 style="font-family:var(--font-display);margin-bottom:8px;">Start a Conversation</h3>
       <form class="panel-form" id="worldContactForm">
-        <input id="wName" type="text" placeholder="Your Name" required>
-        <input id="wEmail" type="email" placeholder="Email Address" required>
-        <select id="wType">
-          <option value="">Project Type</option>
-          <option value="UI/UX Design">UI/UX &amp; Product Design</option>
-          <option value="Mobile or SaaS Interface">Mobile or SaaS Interface</option>
-          <option value="Website or Landing Page">Website or Landing Page</option>
-          <option value="Brand &amp; Graphic Design">Brand &amp; Graphic Design</option>
-          <option value="Full-time Opportunity">Full-time Opportunity</option>
-        </select>
-        <input id="wBudget" type="text" placeholder="Budget Range (e.g. ₹50k–₹1L or open to discuss)">
-        <textarea id="wMsg" rows="3" placeholder="Tell me about your project..." required></textarea>
+        <div class="panel-form-field">
+          <label for="wName">Your Name</label>
+          <input id="wName" name="name" type="text" placeholder="John Doe" required>
+        </div>
+        <div class="panel-form-field">
+          <label for="wEmail">Email Address</label>
+          <input id="wEmail" name="email" type="email" placeholder="john@example.com" required>
+        </div>
+        <div class="panel-form-field">
+          <label for="wType">Project Type</label>
+          <select id="wType" name="type">
+            <option value="">Select an option</option>
+            <option value="UI/UX Design">UI/UX &amp; Product Design</option>
+            <option value="Mobile or SaaS Interface">Mobile or SaaS Interface</option>
+            <option value="Website or Landing Page">Website or Landing Page</option>
+            <option value="Brand &amp; Graphic Design">Brand &amp; Graphic Design</option>
+            <option value="Full-time Opportunity">Full-time Opportunity</option>
+          </select>
+        </div>
+        <div class="panel-form-field">
+          <label for="wBudget">Budget Range (Optional)</label>
+          <input id="wBudget" name="budget" type="text" placeholder="e.g. ₹50k–₹1L or open to discuss">
+        </div>
+        <div class="panel-form-field">
+          <label for="wMsg">Project Details</label>
+          <textarea id="wMsg" name="message" rows="3" placeholder="Tell me about your project..." required></textarea>
+        </div>
         <button type="submit" class="btn btn-primary">Send Message →</button>
-        <div id="wFormOut" style="font-size:0.86rem;color:#5eead4;"></div>
+        <div id="wFormOut" role="status" aria-live="polite" style="font-size:0.86rem;color:#5eead4;"></div>
       </form>
     `;
 
