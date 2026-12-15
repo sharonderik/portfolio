@@ -59,7 +59,9 @@
   </div>
 
   <main id="main">
-    <section class="cs-hero">
+    <section class="cs-hero cs-hero--civic">
+      <div class="cs-hero-ambient" aria-hidden="true"></div>
+      <canvas class="cs-hero-bg-canvas" id="crowdfixHeroCanvas" aria-hidden="true"></canvas>
       <div class="container">
         <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
         <div class="cs-kicker gsap-hero">Civic Tech · India · Product Design · 2025–2026</div>
@@ -86,7 +88,7 @@
           </div>
           <div class="cs-metric-card gsap-stagger-item">
             <div class="cs-metric-value">6 Days</div>
-            <div class="cs-metric-label">Resolution Target</div>
+            <div class="cs-metric-label">Urgent Resolution Target</div>
           </div>
           <div class="cs-metric-card gsap-stagger-item">
             <div class="cs-metric-value">18+</div>
@@ -98,7 +100,7 @@
           </div>
         </div>
 
-        <div class="cs-hero-cover gsap-reveal">
+        <div class="cs-hero-cover cs-hero-cover--framed gsap-reveal">
           <img src="../assets/thumbnails/crowdfix-hero.png" alt="CrowdFix Civic-Tech App Hero Showcase">
         </div>
       </div>
@@ -116,7 +118,7 @@
             <a href="#features">05 · Features &amp; Routing</a>
             <a href="#wireframes">06 · Wireframes &amp; Brand</a>
             <a href="#screens">07 · UI Screens</a>
-            <a href="#impact">08 · GTM &amp; Metrics</a>
+            <a href="#impact">08 · Rollout &amp; Metrics</a>
             <a href="#learnings">09 · Learnings</a>
           </div>
         </aside>
@@ -125,7 +127,7 @@
           <!-- Overview -->
           <section class="cs-section gsap-reveal" id="overview">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act I · Scene 01 of 08 — A Road Nobody Fixed</div>
+              <div class="cs-act-label">Act I · 01 of 09 — A Road Nobody Fixed</div>
               <h2>What is CrowdFix?</h2>
               <p class="cs-prose">In a small village in Karnataka, a giant pothole had swallowed the school road for months. Children slipped. Bikes crashed. Mothers worried. Complaints were filed — and ignored. Not because the problem wasn't real. But because one voice, alone, is just noise.</p>
             </div>
@@ -162,7 +164,7 @@
           <!-- Problem -->
           <section class="cs-section gsap-reveal" id="problem">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act II · Scene 02 of 08 — The Broken System</div>
+              <div class="cs-act-label">Act II · 02 of 09 — The Broken System</div>
               <h2>Why individual complaints always fail.</h2>
               <p class="cs-prose">Lakshmi cannot read. She cannot write. When her son broke his arm falling into that pothole, she went to the Panchayat office — the officer looked busy and her complaint was never filed. This is the reality for 600 million Indians.</p>
             </div>
@@ -194,7 +196,7 @@
           <!-- Research -->
           <section class="cs-section gsap-reveal" id="research">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Scene 02.5 — Before I Designed</div>
+              <div class="cs-act-label">Act II · 03 of 09 — Before I Designed</div>
               <h2>What I found before designing.</h2>
               <p class="cs-prose">Conducted 6 informal interviews with urban and semi-urban residents, reviewed 3 existing platforms (MyGov, PG Portal, FixMyStreet UK), and read 4 secondary sources on digital literacy gaps in India.</p>
             </div>
@@ -239,26 +241,31 @@
           <!-- Lakshmi Story -->
           <section class="cs-section gsap-reveal" id="story">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act III · Scene 03 of 08 — One Student. One App.</div>
-              <h2>Voice-first reporting to 5-channel escalation.</h2>
-              <p class="cs-prose">Lakshmi pressed one button — the microphone — and spoke in Kannada. CrowdFix transcribed, structured, geo-tagged, and published her complaint in 30 seconds. Once local support crossed the threshold, the system escalated automatically across 5 channels simultaneously.</p>
+              <div class="cs-act-label">Act III · 04 of 09 — One Voice. One App.</div>
+              <h2>Voice-first reporting to automated escalation.</h2>
+              <p class="cs-prose">Lakshmi pressed one button — the microphone — and spoke in Kannada. CrowdFix transcribed, structured, geo-tagged, and published her complaint in 30 seconds. Once nearby residents co-signed past the threshold, the system triggered automated escalation across 5 channels simultaneously.</p>
             </div>
 
-            <div class="cs-cards-2">
+            <div class="cs-cards-3">
               <div class="cs-card">
                 <span class="cs-card-num">Chapter 01 · Input</span>
                 <h3>Single-Button Voice Entry</h3>
-                <p>Full-screen microphone entry supporting Kannada, Hindi, Tamil, Telugu, and 18+ Indian languages via proposed Bhashini ASR with offline fallback.</p>
+                <p>Single-button voice entry powered by Bhashini Automatic Speech Recognition (ASR) across 18+ Indian languages — including Kannada, Hindi, Tamil, and Telugu with offline fallback.</p>
+              </div>
+              <div class="cs-card">
+                <span class="cs-card-num">Chapter 02 · Crowd Validation</span>
+                <h3>One-Tap Local Co-Signing</h3>
+                <p>Nearby citizens see the geo-tagged report in their local feed and co-sign it in one tap. Once weighted support crosses the 300+ threshold, the issue moves from an individual complaint to a verified civic demand.</p>
               </div>
               <div class="cs-card">
                 <span class="cs-card-num">Chapter 03 · Auto-Escalation</span>
-                <h3>5 Channels in 30 Seconds</h3>
+                <h3>Automated 5-Channel Escalation</h3>
                 <ul>
-                  <li>Panchayat Engineer — WhatsApp + Email</li>
-                  <li>District Office tagged on X (Twitter)</li>
-                  <li>Digital petition — 128 signatures (PDF)</li>
-                  <li>Local media alerted with photo evidence</li>
-                  <li>Issue marked Critical on public dashboard</li>
+                  <li>Municipal grievance portal filing (geo-tagged dossier)</li>
+                  <li>Ward office &amp; Panchayat Engineer email</li>
+                  <li>SMS / WhatsApp alert to responsible officials</li>
+                  <li>Public X (Twitter) post with local issue thread</li>
+                  <li>Local press digest with 128+ petition signatures (PDF)</li>
                 </ul>
               </div>
             </div>
@@ -267,7 +274,7 @@
           <!-- Features & Authority Mapping -->
           <section class="cs-section gsap-reveal" id="features">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act IV · Scene 04 of 08 — Solution Design</div>
+              <div class="cs-act-label">Act IV · 05 of 09 — Solution Design</div>
               <h2>Built for the billion who were left out.</h2>
               <p class="cs-prose">Lowering the barrier for excluded citizens while building enough verifiable pressure to force action from institutions.</p>
             </div>
@@ -281,7 +288,7 @@
               <div class="cs-card">
                 <span class="cs-card-num">Feature 02</span>
                 <h3>Crowd Validation Engine</h3>
-                <p>Single-tap support without mandatory upfront registration. Anonymous taps weighted 0.4x; OTP-verified local supporters weighted 1.0x.</p>
+                <p>Single-tap support without mandatory upfront registration. Weighting anonymous co-signs at 0.4x and OTP-verified citizens at 1.0x prevents bot brigading while ensuring hesitant first-time users aren't blocked from participating.</p>
               </div>
               <div class="cs-card">
                 <span class="cs-card-num">Feature 03</span>
@@ -315,7 +322,7 @@
           <!-- Wireframes & Brand -->
           <section class="cs-section gsap-reveal" id="wireframes">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Scene 06 &amp; 06.5 — Brand Identity &amp; Lo-Fi</div>
+              <div class="cs-act-label">Act V · 06 of 09 — Brand Identity &amp; Lo-Fi</div>
               <h2>Empowering. Bold. Reliable. Compassionate.</h2>
               <p class="cs-prose">Trust Blue (#1A73E8) ensures WCAG AA contrast under bright outdoor sunlight on low-end Android screens, paired with Action Orange (#F68B1E) for urgent civic calls to action and Plus Jakarta Sans for high legibility.</p>
             </div>
@@ -385,12 +392,16 @@
                 </div>
               </article>
             </div>
+
+            <div class="cs-callout" style="margin-top:28px;">
+              <strong>Key Iteration — 7-to-3 Step Simplification:</strong> Early feedback on the 7-step complaint form showed severe drop-off before location tagging. Collapsing the flow into 3 steps—photo, voice note, and auto-detected location—cut form friction while keeping every detail authorities need.
+            </div>
           </section>
 
           <!-- Final UI Screens -->
           <section class="cs-section gsap-reveal" id="screens">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Scene 07 — Final UI Screens</div>
+              <div class="cs-act-label">Act VI · 07 of 09 — Final UI Screens</div>
               <h2>6 screens that carry civic weight.</h2>
               <p class="cs-prose">Every screen completable with one hand, readable below a Class 5 level, and providing immediate confirmation feedback. Click any screen to inspect full-size.</p>
             </div>
@@ -417,13 +428,13 @@
                 </div>
               </article>
               <article class="cs-screen-card">
-                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/screen-report.png" data-caption="Screen 03 — Report an Issue">
-                  <img src="../assets/projects/crowdfix/screen-report.png" alt="CrowdFix Report an Issue" loading="lazy">
+                <div class="cs-screen-img-wrap" data-lightbox="../assets/projects/crowdfix/screen-report.png" data-caption="Screen 03 — Review &amp; Submit Report">
+                  <img src="../assets/projects/crowdfix/screen-report.png" alt="CrowdFix Review and Submit Report" loading="lazy">
                 </div>
                 <div class="cs-screen-body">
                   <span class="screen-tag">Screen 03</span>
-                  <h4>Report an Issue</h4>
-                  <p>Reduced from 7 steps to a 3-step complaint flow: photo, voice, location.</p>
+                  <h4>Report Review &amp; Submit</h4>
+                  <p>Pre-submission summary showing photo evidence, category, description, GPS location, visibility, and edit controls before filing.</p>
                 </div>
               </article>
               <article class="cs-screen-card">
@@ -459,26 +470,50 @@
             </div>
           </section>
 
-          <!-- GTM & Metrics -->
+          <!-- Rollout & Metrics -->
           <section class="cs-section gsap-reveal" id="impact">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Scene 08 &amp; 09 — Go-To-Market &amp; Target Benchmarks</div>
+              <div class="cs-act-label">Act VII · 08 of 09 — Rollout Strategy &amp; Projected Metrics</div>
               <h2>Four phases to fix India city by city.</h2>
-              <p class="cs-prose">Target benchmarks defined during the design phase to guide product decisions (not live KPIs).</p>
+              <p class="cs-prose">Phased national deployment plan pairing hyperlocal adoption with municipal grievance system integration.</p>
             </div>
 
-            <div class="cs-cards-2">
-              <div class="cs-card"><span class="cs-card-num">40%+</span><h3>Support Conversion</h3><p>Target for issues attracting crowd backing after posting to the local feed.</p></div>
-              <div class="cs-card"><span class="cs-card-num">&lt;20 Days</span><h3>Resolution Target</h3><p>Down from typical 6-month+ government response windows.</p></div>
-              <div class="cs-card"><span class="cs-card-num">60%</span><h3>Retention Target</h3><p>Citizens returning to track complaints or support neighbors.</p></div>
-              <div class="cs-card"><span class="cs-card-num">100K MAU</span><h3>5-City Pilot Goal</h3><p>Bengaluru, Delhi, Mumbai, Kochi, and Hyderabad pilot trajectory.</p></div>
+            <div class="cs-phases-grid">
+              <div class="cs-phase-card">
+                <span class="cs-card-num">Phase 01</span>
+                <h3>Hyperlocal Pilot</h3>
+                <p>Launch in 5 high-density cities (Bengaluru, Delhi, Mumbai, Kochi, Hyderabad) via RWA and college partnerships.</p>
+              </div>
+              <div class="cs-phase-card">
+                <span class="cs-card-num">Phase 02</span>
+                <h3>Municipal API Integration</h3>
+                <p>Connect directly with state grievance portals and automate ward-level routing.</p>
+              </div>
+              <div class="cs-phase-card">
+                <span class="cs-card-num">Phase 03</span>
+                <h3>Tier-2 &amp; Vernacular Expansion</h3>
+                <p>Scale Bhashini voice onboarding across regional districts and panchayats.</p>
+              </div>
+              <div class="cs-phase-card">
+                <span class="cs-card-num">Phase 04</span>
+                <h3>Open Civic Dashboard</h3>
+                <p>Publish city-wide resolution leaderboards for media and public accountability.</p>
+              </div>
+            </div>
+
+            <div class="cs-metrics-sublabel">Projected Success Metrics (Concept Targets)</div>
+            <div class="cs-cards-2" style="margin-top:10px;">
+              <div class="cs-card"><span class="cs-card-num">40%+</span><h3>Support Conversion</h3><p>Feed viewers who co-sign a local issue after spotting it in their neighbourhood feed.</p></div>
+              <div class="cs-card"><span class="cs-card-num">&lt;20 Days</span><h3>Avg. Resolution Target</h3><p>Down from typical 6-month+ government response windows (6 days for safety-critical issues).</p></div>
+              <div class="cs-card"><span class="cs-card-num">60%</span><h3>Retention Target</h3><p>Citizens returning to track complaints or support neighbours.</p></div>
+              <div class="cs-card"><span class="cs-card-num">100K Monthly Active Users (MAU)</span><h3>5-City Pilot Goal</h3><p>Bengaluru, Delhi, Mumbai, Kochi, and Hyderabad pilot trajectory.</p></div>
             </div>
           </section>
 
           <!-- Learnings -->
           <section class="cs-section gsap-reveal" id="learnings">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act VII · Scene 10 — Reflection</div>
+              <div class="cs-act-label">Act VIII · 09 of 09 — Reflection</div>
               <h2>What building CrowdFix taught me.</h2>
             </div>
 
@@ -535,5 +570,110 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/gsap-animations.js" defer></script>
+  <script>
+    (function () {
+      var canvas = document.getElementById('crowdfixHeroCanvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var width = 0;
+      var height = 0;
+      var dpr = 1;
+      var animId = null;
+      var start = performance.now();
+
+      function resize() {
+        var rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: window.innerWidth, height: 640 };
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(320, rect.width);
+        height = Math.max(360, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      var beacons = [
+        { x: 0.78, y: 0.24, color: '26, 115, 232', phase: 0 },
+        { x: 0.86, y: 0.36, color: '246, 139, 30', phase: 1.8 },
+        { x: 0.16, y: 0.32, color: '45, 132, 245', phase: 3.1 }
+      ];
+
+      function drawFrame(now) {
+        var t = (now - start) * 0.001;
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Subtle civic sonar beacon ripples
+        for (var b = 0; b < beacons.length; b++) {
+          var bc = beacons[b];
+          var cx = width * bc.x;
+          var cy = height * bc.y;
+          for (var r = 0; r < 3; r++) {
+            var p = ((t * 0.28 + bc.phase * 0.33 + r / 3) % 1);
+            var radius = 14 + p * 125;
+            var alpha = (1 - p) * 0.22;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(' + bc.color + ', ' + alpha.toFixed(3) + ')';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + bc.color + ', 0.65)';
+          ctx.fill();
+        }
+
+        // 2. Layered Bhashini voice-wave ribbons across upper hero backdrop
+        var waves = [
+          { yRatio: 0.26, amp: 18, freq: 0.0065, speed: 1.25, color: 'rgba(26, 115, 232, 0.18)', lw: 1.8 },
+          { yRatio: 0.30, amp: 13, freq: 0.009, speed: 1.75, color: 'rgba(45, 132, 245, 0.14)', lw: 1.3 },
+          { yRatio: 0.34, amp: 10, freq: 0.011, speed: 0.95, color: 'rgba(246, 139, 30, 0.12)', lw: 1.1 }
+        ];
+
+        for (var w = 0; w < waves.length; w++) {
+          var wv = waves[w];
+          ctx.beginPath();
+          var baseY = height * wv.yRatio;
+          for (var x = 0; x <= width; x += 12) {
+            var env = Math.sin((x / width) * Math.PI);
+            var y = baseY + Math.sin(x * wv.freq + t * wv.speed) * wv.amp * env
+                          + Math.cos(x * wv.freq * 0.5 - t * 0.8) * (wv.amp * 0.45) * env;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = wv.color;
+          ctx.lineWidth = wv.lw;
+          ctx.stroke();
+        }
+
+        if (!reducedMotion) {
+          animId = requestAnimationFrame(drawFrame);
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      if (reducedMotion) {
+        drawFrame(performance.now());
+      } else {
+        animId = requestAnimationFrame(drawFrame);
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            var visible = entries[0] && entries[0].isIntersecting;
+            if (visible && !animId) {
+              animId = requestAnimationFrame(drawFrame);
+            } else if (!visible && animId) {
+              cancelAnimationFrame(animId);
+              animId = null;
+            }
+          });
+          obs.observe(canvas);
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
