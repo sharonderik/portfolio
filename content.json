@@ -1,0 +1,692 @@
+{
+    "meta":  {
+                 "rule":  "cover if |imgRatio - frameRatio| / frameRatio \u003c= 0.15 and not device mockup/portrait clipping risk; else contain with blurred --img fill.",
+                 "cardAspect":  "4 / 3",
+                 "heroAspect":  {
+                                    "desktop":  "16 / 10",
+                                    "tablet":  "4 / 3",
+                                    "mobile":  "4 / 5"
+                                },
+                 "galleryAspect":  {
+                                       "phoneScreens":  "9 / 19",
+                                       "tabletAndDesktopScreens":  "4 / 3",
+                                       "fit":  "contain"
+                                   },
+                 "note":  "To override any project fit manually, change cardFit/heroFit/screenFit and set \"override\": true."
+             },
+    "projects":  [
+                     {
+                         "id":  "crowdfix",
+                         "title":  "CrowdFix",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/crowdfix-thumb.webp",
+                         "cardWidth":  1200,
+                         "cardHeight":  964,
+                         "cardRatio":  1.245,
+                         "cardFit":  "cover",
+                         "featuredFit":  "contain",
+                         "heroImage":  "assets/thumbnails/crowdfix-hero.webp",
+                         "heroWidth":  1200,
+                         "heroHeight":  1115,
+                         "heroFit":  "contain",
+                         "screenAspect":  "9 / 19",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/crowdfix/screen-categories.png",
+                                             "width":  589,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/crowdfix/screen-details.webp",
+                                             "width":  589,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/crowdfix/screen-feed.webp",
+                                             "width":  589,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/crowdfix/screen-home.webp",
+                                             "width":  589,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/crowdfix/screen-location.webp",
+                                             "width":  589,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/crowdfix/screen-report.webp",
+                                             "width":  589,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/crowdfix/wf-explore.png",
+                                             "width":  880,
+                                             "height":  1912,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/crowdfix/wf-feed.png",
+                                             "width":  880,
+                                             "height":  1912,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/crowdfix/wf-home.png",
+                                             "width":  880,
+                                             "height":  1912,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/crowdfix/wf-profile.png",
+                                             "width":  880,
+                                             "height":  1912,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "scrapx",
+                         "title":  "ScrapX",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/scrapx-hand.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  1174,
+                         "cardRatio":  1.022,
+                         "cardFit":  "contain",
+                         "homeCardThumbnail":  "assets/thumbnails/scrapx.jpg",
+                         "homeCardFit":  "contain",
+                         "heroImage":  "assets/thumbnails/scrapx.jpg",
+                         "heroWidth":  1200,
+                         "heroHeight":  1056,
+                         "heroFit":  "contain",
+                         "screenAspect":  "9 / 19",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/scrapx/screen-1.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/scrapx/screen-2.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/scrapx/screen-3.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/scrapx/screen-4.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/scrapx/screen-5.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/scrapx/screen-6.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "fruitice",
+                         "title":  "FruitIce",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/fruitice.jpg",
+                         "cardWidth":  2560,
+                         "cardHeight":  2469,
+                         "cardRatio":  1.037,
+                         "cardFit":  "contain",
+                         "heroImage":  "assets/thumbnails/fruitice.jpg",
+                         "heroWidth":  2560,
+                         "heroHeight":  2469,
+                         "heroFit":  "contain",
+                         "screenAspect":  "9 / 19",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/fruitice/screen-1.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/fruitice/screen-2.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/fruitice/screen-3.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/fruitice/screen-4.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/fruitice/screen-5.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/fruitice/screen-6.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "spendly",
+                         "title":  "Spendly",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/spendly.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  1132,
+                         "cardRatio":  1.06,
+                         "cardFit":  "contain",
+                         "heroImage":  "assets/thumbnails/spendly.jpg",
+                         "heroWidth":  1200,
+                         "heroHeight":  1132,
+                         "heroFit":  "contain",
+                         "screenAspect":  "9 / 19",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/spendly/screen-1.webp",
+                                             "width":  1264,
+                                             "height":  2560,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/spendly/screen-2.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/spendly/screen-3.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/spendly/screen-4.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/spendly/screen-5.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/spendly/screen-6.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "califit",
+                         "title":  "CaliFit",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/califit.jpg",
+                         "cardWidth":  2478,
+                         "cardHeight":  2560,
+                         "cardRatio":  0.968,
+                         "cardFit":  "contain",
+                         "heroImage":  "assets/thumbnails/califit.jpg",
+                         "heroWidth":  2478,
+                         "heroHeight":  2560,
+                         "heroFit":  "contain",
+                         "screenAspect":  "9 / 19",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/califit/screen-1.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/califit/screen-2.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/califit/screen-3.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/califit/screen-4.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/califit/screen-5.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/califit/screen-6.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "viewly",
+                         "title":  "Viewly",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/viewly.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  1138,
+                         "cardRatio":  1.054,
+                         "cardFit":  "contain",
+                         "heroImage":  "assets/thumbnails/viewly.jpg",
+                         "heroWidth":  1200,
+                         "heroHeight":  1138,
+                         "heroFit":  "contain",
+                         "screenAspect":  "9 / 19",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/viewly/screen-1.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/viewly/screen-2.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/viewly/screen-3.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/viewly/screen-4.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/viewly/screen-5.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/viewly/screen-6.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "student-dashboard",
+                         "title":  "Student Dashboard",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/student-dashboard.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  1132,
+                         "cardRatio":  1.06,
+                         "cardFit":  "contain",
+                         "heroImage":  "assets/thumbnails/student-dashboard.jpg",
+                         "heroWidth":  1200,
+                         "heroHeight":  1132,
+                         "heroFit":  "contain",
+                         "screenAspect":  "4 / 3",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/student-dashboard/screen-1.png",
+                                             "width":  1200,
+                                             "height":  873,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/student-dashboard/screen-2.png",
+                                             "width":  1200,
+                                             "height":  873,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/student-dashboard/screen-3.png",
+                                             "width":  1200,
+                                             "height":  873,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/student-dashboard/screen-4.png",
+                                             "width":  1200,
+                                             "height":  873,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/student-dashboard/screen-5.png",
+                                             "width":  1200,
+                                             "height":  873,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/student-dashboard/screen-6.png",
+                                             "width":  1200,
+                                             "height":  873,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "lifetrack",
+                         "title":  "LifeTrack",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/lifetrack.webp",
+                         "cardWidth":  1185,
+                         "cardHeight":  1200,
+                         "cardRatio":  0.988,
+                         "cardFit":  "contain",
+                         "heroImage":  "assets/thumbnails/lifetrack.webp",
+                         "heroWidth":  1185,
+                         "heroHeight":  1200,
+                         "heroFit":  "contain",
+                         "screenAspect":  "4 / 3",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/lifetrack/screen-digital.png",
+                                             "width":  1200,
+                                             "height":  838,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/lifetrack/screen-documents.png",
+                                             "width":  1200,
+                                             "height":  838,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/lifetrack/screen-financial.png",
+                                             "width":  1200,
+                                             "height":  838,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/lifetrack/screen-health.png",
+                                             "width":  1200,
+                                             "height":  838,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/lifetrack/screen-home.png",
+                                             "width":  1200,
+                                             "height":  838,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/lifetrack/screen-overview.png",
+                                             "width":  1200,
+                                             "height":  853,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/lifetrack/screen-subscription.png",
+                                             "width":  1200,
+                                             "height":  838,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/lifetrack/screen-vehicles.webp",
+                                             "width":  1200,
+                                             "height":  839,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "zestzero",
+                         "title":  "Zest Zero",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/zestzero.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  1132,
+                         "cardRatio":  1.06,
+                         "cardFit":  "contain",
+                         "heroImage":  "assets/thumbnails/zestzero.jpg",
+                         "heroWidth":  1200,
+                         "heroHeight":  1132,
+                         "heroFit":  "contain",
+                         "screenAspect":  "9 / 19",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/zestzero/screen-1.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/zestzero/screen-2.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/zestzero/screen-3.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/zestzero/screen-4.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/zestzero/screen-5.webp",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/zestzero/screen-6.png",
+                                             "width":  592,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "loadgo",
+                         "title":  "LoadGo",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/loadgo.webp",
+                         "cardWidth":  1196,
+                         "cardHeight":  1200,
+                         "cardRatio":  0.997,
+                         "cardFit":  "contain",
+                         "heroImage":  "assets/thumbnails/loadgo.webp",
+                         "heroWidth":  1196,
+                         "heroHeight":  1200,
+                         "heroFit":  "contain",
+                         "screenAspect":  "4 / 3",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/loadgo/screen-home.png",
+                                             "width":  1200,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/loadgo/screen-orders.png",
+                                             "width":  1200,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/loadgo/screen-profile.png",
+                                             "width":  1200,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/loadgo/screen-support.png",
+                                             "width":  1200,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/loadgo/screen-track.webp",
+                                             "width":  1200,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "flowsight",
+                         "title":  "FlowSight",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/flowsight.jpg",
+                         "cardWidth":  2560,
+                         "cardHeight":  1917,
+                         "cardRatio":  1.335,
+                         "cardFit":  "cover",
+                         "heroImage":  "assets/thumbnails/flowsight.jpg",
+                         "heroWidth":  2560,
+                         "heroHeight":  1917,
+                         "heroFit":  "contain",
+                         "screenAspect":  "4 / 3",
+                         "screenFit":  "contain",
+                         "screens":  [
+                                         {
+                                             "src":  "assets/projects/flowsight/screen-3.png",
+                                             "width":  873,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         },
+                                         {
+                                             "src":  "assets/projects/flowsight/screen-4.png",
+                                             "width":  873,
+                                             "height":  1200,
+                                             "fit":  "contain"
+                                         }
+                                     ]
+                     },
+                     {
+                         "id":  "cinelux",
+                         "title":  "CineLux",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/web-cinelux.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  1006,
+                         "cardRatio":  1.193,
+                         "cardFit":  "cover"
+                     },
+                     {
+                         "id":  "stonecraft",
+                         "title":  "Stonecraft",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/web-stonecraft.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  1037,
+                         "cardRatio":  1.157,
+                         "cardFit":  "cover"
+                     },
+                     {
+                         "id":  "renorevive",
+                         "title":  "RenoRevive",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/web-renorevive.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  1160,
+                         "cardRatio":  1.034,
+                         "cardFit":  "contain"
+                     },
+                     {
+                         "id":  "velvet-bean",
+                         "title":  "VelvetBean",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/web-velvetbean.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  1062,
+                         "cardRatio":  1.13,
+                         "cardFit":  "contain"
+                     },
+                     {
+                         "id":  "eventora",
+                         "title":  "Eventora",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/web-eventora.jpg",
+                         "cardWidth":  2560,
+                         "cardHeight":  2197,
+                         "cardRatio":  1.165,
+                         "cardFit":  "cover"
+                     },
+                     {
+                         "id":  "infinitic",
+                         "title":  "InfiniTic",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/web-infintic.jpg",
+                         "cardWidth":  1200,
+                         "cardHeight":  551,
+                         "cardRatio":  2.178,
+                         "cardFit":  "contain"
+                     },
+                     {
+                         "id":  "zestzero-web",
+                         "title":  "ZestZero Web Landing",
+                         "override":  false,
+                         "cardThumbnail":  "assets/thumbnails/web-zestzero.jpg",
+                         "cardWidth":  2560,
+                         "cardHeight":  2226,
+                         "cardRatio":  1.15,
+                         "cardFit":  "cover"
+                     }
+                 ]
+}

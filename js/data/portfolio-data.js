@@ -193,7 +193,7 @@ export const PROJECTS_DATA = [
     category: 'uiux',
     featured: true,
     accent: '#1A73E8',
-    thumbnail: 'assets/thumbnails/crowdfix-hero.png',
+    thumbnail: 'assets/thumbnails/crowdfix-hero.webp',
     description:
       'A civic-tech platform that empowers communities to report, track, and resolve local issues — turning public frustration into collective action. Real problems, real solutions, real impact.',
     tags: ['UI/UX Design', 'Mobile App', 'Figma', 'Case Study', 'Civic Tech'],
@@ -306,7 +306,7 @@ export const PROJECTS_DATA = [
     subtitle: '8-Module Life Management Dashboard',
     category: 'dashboard',
     accent: '#14B8A6',
-    thumbnail: 'assets/thumbnails/lifetrack.png',
+    thumbnail: 'assets/thumbnails/lifetrack.webp',
     description:
       'A unified digital dashboard that brings together habit tracking, goal setting, journaling, and life analytics — designed to help users take control of every dimension of their life.',
     tags: ['UI/UX Design', 'Mobile App', 'Dashboard UI', 'Figma'],
@@ -337,7 +337,7 @@ export const PROJECTS_DATA = [
     subtitle: 'B2B Logistics Booking Platform',
     category: 'uiux',
     accent: '#0D9488',
-    thumbnail: 'assets/thumbnails/loadgo.png',
+    thumbnail: 'assets/thumbnails/loadgo.webp',
     description:
       'Mobile logistics platform designed to simplify goods transportation for shop owners and manufacturers.',
     tags: ['Logistics', 'B2B Mobile', 'Figma', 'Case Study'],

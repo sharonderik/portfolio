@@ -167,60 +167,7 @@
 }
 
 .cs-hero-cover {
-  border-radius: var(--radius-xl);
-  overflow: hidden;
   border: 1px solid var(--border-strong);
-  background: var(--bg-card);
-}
-
-.cs-hero-cover img {
-  width: 100%;
-  max-height: 560px;
-  object-fit: cover;
-}
-
-.cs-hero-cover--framed {
-  width: 100%;
-  height: clamp(240px, 44vw, 540px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(18px, 3vw, 34px);
-  background: radial-gradient(circle at 50% 35%, rgba(26, 115, 232, 0.18), rgba(10, 15, 26, 0.96) 72%);
-}
-
-.cs-hero-cover--framed img {
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 14px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-}
-
-.cs-hero-cover--scrapx {
-  width: 100%;
-  height: clamp(260px, 44vw, 540px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  background:
-    radial-gradient(circle at 50% 10%, rgba(12, 148, 136, 0.16), transparent 62%),
-    #0b0d0e;
-}
-
-.cs-hero-cover--scrapx img {
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 0;
-  display: block;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 
 .cs-phases-grid {
@@ -553,7 +500,7 @@
 }
 
 .cs-screen-card {
-  border-radius: var(--radius-lg);
+  border-radius: 24px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -567,21 +514,9 @@
   border-color: var(--border-strong);
 }
 
-.cs-screen-img-wrap {
-  background: #0b0d12;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.cs-screen-media {
   cursor: zoom-in;
   border-bottom: 1px solid var(--border-subtle);
-}
-
-.cs-screen-img-wrap img {
-  max-height: 400px;
-  width: auto;
-  object-fit: contain;
-  border-radius: var(--radius-sm);
 }
 
 .cs-screen-body {
@@ -972,24 +907,6 @@
   white-space: nowrap;
 }
 
-.cs-hero--bespoke .cs-hero-cover--framed {
-  width: 100%;
-  max-width: 780px;
-  height: auto;
-  margin: 0 auto;
-  padding: clamp(14px, 2.2vw, 24px);
-  background: radial-gradient(circle at 50% 25%, var(--cs-accent-soft), rgba(10, 12, 16, 0.94) 76%);
-  border: 1px solid var(--border-strong);
-}
-
-.cs-hero--bespoke .cs-hero-cover--framed img {
-  width: 100%;
-  height: auto;
-  max-height: 540px;
-  object-fit: contain;
-  border-radius: 14px;
-}
-
 .cs-hero-visual-stage {
   position: relative;
 }
@@ -1296,7 +1213,7 @@
 }
 
 @media (max-width: 720px) {
-  .cs-hero--bespoke .cs-title {
+  .cs-hero .cs-title {
     font-size: clamp(1.85rem, 7.2vw, 2.55rem);
     max-width: 100%;
     overflow-wrap: break-word;

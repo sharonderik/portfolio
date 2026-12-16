@@ -35,6 +35,18 @@ export class WorldUI {
     this.isOpen = false;
     this.currentInteractable = null;
     this.toastTimer = null;
+    this.mediaMeta = {};
+
+    fetch('content.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.projects)) {
+          data.projects.forEach((p) => {
+            this.mediaMeta[p.id] = p;
+          });
+        }
+      })
+      .catch(() => {});
 
     if (this.panelClose) {
       this.panelClose.addEventListener('click', () => this.closePanel());
@@ -165,9 +177,16 @@ export class WorldUI {
       ? `<a href="${proj.prototypeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Figma Prototype ↗</a>`
       : '';
 
+    const meta = this.mediaMeta[proj.id] || {};
+    const fit = meta.heroFit || meta.cardFit || 'contain';
+    const isHeroImg = meta.heroImage === proj.thumbnail;
+    const w = isHeroImg ? (meta.heroWidth || 1200) : (meta.cardWidth || 1200);
+    const h = isHeroImg ? (meta.heroHeight || 1115) : (meta.cardHeight || 1100);
+    const cssBgUrl = '../' + proj.thumbnail.replace(/^\.\.\//, '');
+
     this.panelBody.innerHTML = `
-      <div class="panel-cover">
-        <img src="${proj.thumbnail}" alt="${proj.title} — ${proj.subtitle}" loading="lazy">
+      <div class="media media--card panel-cover" data-project-id="${proj.id}" data-media-slot="card" data-fit="${fit}" style="--img: url('${cssBgUrl}')">
+        <img src="${proj.thumbnail}" alt="${proj.title} — ${proj.subtitle}" loading="lazy" decoding="async" width="${w}" height="${h}">
       </div>
       <div class="panel-tags">${tagsHtml}</div>
       <p class="panel-prose">${proj.description}</p>
@@ -241,17 +260,24 @@ export class WorldUI {
     const renderList = (cat) => {
       const filtered = cat === 'all' ? PROJECTS_DATA : PROJECTS_DATA.filter((p) => p.category === cat);
       return filtered
-        .map(
-          (p) => `
+        .map((p) => {
+          const meta = this.mediaMeta[p.id] || {};
+          const fit = meta.cardFit || 'contain';
+          const w = meta.cardWidth || 1200;
+          const h = meta.cardHeight || 1100;
+          const cssBgUrl = '../' + p.thumbnail.replace(/^\.\.\//, '');
+          return `
         <div class="panel-project-row">
-          <img src="${p.thumbnail}" alt="${p.title}" loading="lazy">
+          <div class="media media--thumb" data-project-id="${p.id}" data-media-slot="card" data-fit="${fit}" style="--img: url('${cssBgUrl}')">
+            <img src="${p.thumbnail}" alt="${p.title}" loading="lazy" decoding="async" width="${w}" height="${h}">
+          </div>
           <div>
             <h5>${p.title}</h5>
             <p>${p.description}</p>
           </div>
           <a href="${p.caseStudyUrl}" class="btn btn-ghost">View →</a>
-        </div>`
-        )
+        </div>`;
+        })
         .join('');
     };
 

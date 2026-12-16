@@ -13,6 +13,7 @@ html {
   font-size: 16px;
   background-color: var(--bg-void);
   color: var(--ink-primary);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -22,7 +23,7 @@ body {
   background-color: var(--bg-void);
   color: var(--ink-primary);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
 }
 
@@ -589,16 +590,6 @@ ul, ol {
 
 .hero-spotlight-media {
   position: relative;
-  aspect-ratio: 4 / 3.2;
-  overflow: hidden;
-  background: #181c24;
-}
-
-.hero-spotlight-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s var(--ease-out-expo);
 }
 
 .hero-spotlight:hover .hero-spotlight-media img {
@@ -609,6 +600,7 @@ ul, ol {
   position: absolute;
   top: 16px;
   left: 16px;
+  z-index: 2;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   background: rgba(8, 9, 12, 0.78);
@@ -845,21 +837,14 @@ ul, ol {
 }
 
 .featured-visual {
-  border-radius: var(--radius-lg);
+  border-radius: 24px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
-  background: #0a0c12;
+  background: #0b1410;
   position: relative;
 }
 
-.featured-visual img {
-  width: 100%;
-  aspect-ratio: 16 / 11;
-  object-fit: cover;
-  transition: transform 0.7s var(--ease-out-expo);
-}
-
-.featured-drop:hover .featured-visual img {
+.featured-drop:hover .featured-visual .media img {
   transform: scale(1.03);
 }
 
@@ -956,6 +941,72 @@ ul, ol {
 }
 
 /* ==========================================================================
+   Shared Project Media Component (.media)
+   ========================================================================== */
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0b1410;
+}
+
+.media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.media[data-fit="cover"] img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.media[data-fit="contain"] img {
+  object-fit: contain;
+}
+
+.media[data-fit="contain"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center;
+  filter: blur(40px) brightness(.5);
+  transform: scale(1.2);
+}
+
+.media--hero {
+  aspect-ratio: 16 / 10;
+}
+
+.media--card {
+  aspect-ratio: 4 / 3;
+}
+
+.media--screen {
+  aspect-ratio: 9 / 19;
+}
+
+@media (max-width: 1024px) {
+  .media--hero {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 767px) {
+  .media--hero {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* ==========================================================================
    02 / Selected Work Grid
    ========================================================================== */
 
@@ -967,7 +1018,7 @@ ul, ol {
 
 .project-card {
   grid-column: span 6;
-  border-radius: var(--radius-lg);
+  border-radius: 24px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -981,6 +1032,7 @@ ul, ol {
   grid-column: span 12;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
 }
 
 .project-card:hover {
@@ -989,27 +1041,7 @@ ul, ol {
   box-shadow: var(--shadow-md);
 }
 
-.project-media {
-  position: relative;
-  overflow: hidden;
-  background: #0d0f15;
-  aspect-ratio: 16 / 10;
-}
-
-.project-card--wide .project-media {
-  height: 100%;
-  aspect-ratio: auto;
-  min-height: 320px;
-}
-
-.project-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.75s var(--ease-out-expo);
-}
-
-.project-card:hover .project-media img {
+.project-card:hover .media img {
   transform: scale(1.05);
 }
 
@@ -1017,6 +1049,7 @@ ul, ol {
   position: absolute;
   top: 16px;
   left: 16px;
+  z-index: 2;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   background: rgba(8, 9, 12, 0.8);
@@ -1595,8 +1628,10 @@ ul, ol {
 
 .footer-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  max-width: 100%;
 }
 
 .back-to-top {

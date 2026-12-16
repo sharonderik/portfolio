@@ -309,4 +309,50 @@
       });
     });
   }
+
+  /* 11. Shared .media --img sync + live content.json fit override support */
+  const mediaEls = document.querySelectorAll('.media');
+  if (mediaEls.length) {
+    mediaEls.forEach((el) => {
+      const img = el.querySelector('img');
+      if (img && img.getAttribute('src')) {
+        try {
+          const absUrl = new URL(img.getAttribute('src'), window.location.href).href;
+          el.style.setProperty('--img', "url('" + absUrl + "')");
+        } catch {
+          el.style.setProperty('--img', "url('" + img.getAttribute('src') + "')");
+        }
+      }
+    });
+
+    const isSubdir = window.location.pathname.indexOf('/case-studies/') !== -1;
+    const jsonUrl = isSubdir ? '../content.json' : 'content.json';
+    fetch(jsonUrl)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !Array.isArray(data.projects)) return;
+        const map = {};
+        data.projects.forEach((p) => { map[p.id] = p; });
+        mediaEls.forEach((el) => {
+          const pid = el.getAttribute('data-project-id');
+          const slot = el.getAttribute('data-media-slot');
+          const entry = pid ? map[pid] : null;
+          if (!entry) return;
+          let fit = el.getAttribute('data-fit');
+          if (slot === 'hero' && entry.heroFit) fit = entry.heroFit;
+          else if (slot === 'screen' && entry.screenFit) fit = entry.screenFit;
+          else if (slot === 'card') {
+            if (isSubdir === false && window.location.pathname.endsWith('home.html') && pid === 'crowdfix' && entry.featuredFit) {
+              fit = entry.featuredFit;
+            } else if (isSubdir === false && window.location.pathname.endsWith('home.html') && pid === 'scrapx' && entry.homeCardFit) {
+              fit = entry.homeCardFit;
+            } else if (entry.cardFit) {
+              fit = entry.cardFit;
+            }
+          }
+          if (fit) el.setAttribute('data-fit', fit);
+        });
+      })
+      .catch(() => {});
+  }
 })();
