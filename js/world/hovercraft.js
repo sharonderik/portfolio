@@ -2,7 +2,7 @@
    Sharon Derik 3D — Off-White Hovercraft, Glass Canopy & Thruster Trail
    ========================================================================== */
 
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 
 export class Hovercraft {
   constructor(scene, particles, audio) {

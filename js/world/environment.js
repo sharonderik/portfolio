@@ -2,7 +2,7 @@
    Sharon Derik 3D — Deep Navy Sky Dome, Cyan Horizon, Fog & Rim Lighting
    ========================================================================== */
 
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 
 export function buildEnvironment(scene, isMobile = false) {
   // Atmospheric distance fog in deep navy so distant islands remain visible with depth

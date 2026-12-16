@@ -24,8 +24,8 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        "three": "./js/vendor/three/build/three.module.min.js",
+        "three/addons/": "./js/vendor/three/examples/jsm/"
       }
     }
   </script>
@@ -240,7 +240,7 @@
     <button type="button" class="perf-banner-close" id="perfBannerClose" aria-label="Dismiss performance notice">×</button>
   </div>
 
-  <!-- Failsafe: immediately detect missing WebGL or stalled 3D module load -->
+  <!-- Failsafe: handle file:// CORS, missing WebGL, or stalled module load -->
   <script>
     (function () {
       var loader = document.getElementById('loaderOverlay');
@@ -249,18 +249,35 @@
       var pct = document.getElementById('loaderProgressPct');
       var label = document.getElementById('loaderStatusLabel');
 
+      function open2DPortfolio() {
+        try {
+          window.location.replace('home.html');
+        } catch (e) {
+          if (loader) loader.classList.add('is-hidden');
+          if (fallback) fallback.classList.add('is-visible');
+        }
+      }
+
+      if (window.location.protocol === 'file:') {
+        open2DPortfolio();
+        return;
+      }
+
       function hasWebGL() {
         try {
           var c = document.createElement('canvas');
-          return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+          var opts = { failIfMajorPerformanceCaveat: false };
+          return !!(
+            window.WebGLRenderingContext &&
+            (c.getContext('webgl2', opts) || c.getContext('webgl', opts) || c.getContext('experimental-webgl', opts))
+          );
         } catch (e) {
           return false;
         }
       }
 
       if (!hasWebGL()) {
-        if (loader) loader.classList.add('is-hidden');
-        if (fallback) fallback.classList.add('is-visible');
+        open2DPortfolio();
         return;
       }
 
@@ -270,13 +287,12 @@
 
       setTimeout(function () {
         if (!window.__WORLD_READY) {
-          if (loader) loader.classList.add('is-hidden');
-          if (fallback) fallback.classList.add('is-visible');
+          open2DPortfolio();
         }
       }, 12000);
     })();
   </script>
 
-  <script type="module" src="js/world/app.js"></script>
+  <script type="module" src="js/world/app.js" onerror="window.location.replace('home.html')"></script>
 </body>
 </html>

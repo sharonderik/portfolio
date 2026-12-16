@@ -2,7 +2,7 @@
    Sharon Derik 3D — Main Three.js Application Controller
    ========================================================================== */
 
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 import { ISLAND_DISTRICTS } from '../data/portfolio-data.js';
 import { WorldAudio } from './audio.js';
 import { ParticleEngine } from './particles.js';
@@ -36,8 +36,12 @@ import { WorldUI } from './ui.js';
 
   const showFallback = () => {
     window.__WORLD_READY = true;
-    if (fallbackEl) fallbackEl.classList.add('is-visible');
-    if (loaderOverlay) loaderOverlay.classList.add('is-hidden');
+    try {
+      window.location.replace('home.html');
+    } catch {
+      if (fallbackEl) fallbackEl.classList.add('is-visible');
+      if (loaderOverlay) loaderOverlay.classList.add('is-hidden');
+    }
   };
 
   const updateProgress = (pct, label) => {
@@ -47,17 +51,23 @@ import { WorldUI } from './ui.js';
     if (progressLabel && label) progressLabel.textContent = label;
   };
 
-  // 1. Initialize Renderer with Soft Shadows & Graceful WebGL Fallback
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: !isMobile,
-      powerPreference: 'high-performance'
-    });
-  } catch (err) {
-    showFallback();
-    return;
+  // 1. Initialize Renderer with Cascading Fallbacks
+  let renderer = null;
+  const rendererAttempts = [
+    { canvas, antialias: !isMobile, powerPreference: 'high-performance' },
+    { canvas, antialias: false, powerPreference: 'default' },
+    { canvas, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false }
+  ];
+  for (const opts of rendererAttempts) {
+    try {
+      const candidate = new THREE.WebGLRenderer(opts);
+      if (candidate && candidate.getContext()) {
+        renderer = candidate;
+        break;
+      }
+    } catch {
+      renderer = null;
+    }
   }
 
   if (!renderer || !renderer.getContext()) {
@@ -137,10 +147,10 @@ import { WorldUI } from './ui.js';
     (async function initBloom() {
       try {
         const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
-          import('three/addons/postprocessing/EffectComposer.js'),
-          import('three/addons/postprocessing/RenderPass.js'),
-          import('three/addons/postprocessing/UnrealBloomPass.js'),
-          import('three/addons/postprocessing/OutputPass.js')
+          import('../vendor/three/examples/jsm/postprocessing/EffectComposer.js'),
+          import('../vendor/three/examples/jsm/postprocessing/RenderPass.js'),
+          import('../vendor/three/examples/jsm/postprocessing/UnrealBloomPass.js'),
+          import('../vendor/three/examples/jsm/postprocessing/OutputPass.js')
         ]);
 
         const nextComposer = new EffectComposer(renderer);

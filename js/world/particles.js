@@ -2,7 +2,7 @@
    Sharon Derik 3D — Thruster Exhaust & Atmospheric Particle Engine
    ========================================================================== */
 
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 
 export class ParticleEngine {
   constructor(scene, isMobile = false) {

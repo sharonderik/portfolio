@@ -2,7 +2,7 @@
    Sharon Derik 3D — Navy/Cyan Islands, Enlarged Billboards & Skill Physics
    ========================================================================== */
 
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from '../vendor/three/build/three.module.min.js';
 import { ISLAND_DISTRICTS, PROJECTS_DATA } from '../data/portfolio-data.js';
 
 function createSignTexture(title, subtitle, accent = '#FF5A1F', width = 768, height = 256) {
