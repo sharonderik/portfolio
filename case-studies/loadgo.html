@@ -41,7 +41,11 @@
   </div>
 
   <main id="main">
-    <section class="cs-hero">
+    <section class="cs-hero cs-hero--bespoke lg-hero">
+      <svg class="lg-route-svg" viewBox="0 0 1200 320" fill="none" aria-hidden="true">
+        <path class="lg-route-path" d="M 80 250 Q 420 60 660 175 T 1120 90" stroke-width="2"/>
+        <circle class="lg-beacon" cx="660" cy="175" r="7"/>
+      </svg>
       <div class="container">
         <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
         <div class="cs-kicker gsap-hero">Logistics · Mobile UX · B2B · 2025</div>
@@ -51,13 +55,13 @@
           <a href="https://www.figma.com/proto/qHA1T0KN4wvake6yW2lhUY/Loadgo-main-UI?page-id=0%3A1&node-id=1-3799&viewport=479%2C22%2C0.07&t=nfN3msImNSJR8uL6-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A555" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent btn-magnetic">View Figma Prototype →</a>
           <a href="#screens" class="btn btn-secondary">Explore 5 Screens ↓</a>
         </div>
-        <div class="cs-metrics-bar gsap-stagger-group">
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">3 Taps</div><div class="cs-metric-label">Full Lorry Booking (vs 12 steps)</div></div>
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">0 Calls</div><div class="cs-metric-label">Needed After Confirmation</div></div>
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">&lt;4 min</div><div class="cs-metric-label">Support Response Target</div></div>
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">~40%</div><div class="cs-metric-label">Faster Repeat Booking</div></div>
+        <div class="cs-metrics-bar">
+          <div class="cs-metric-card"><div class="cs-metric-value">3 Taps</div><div class="cs-metric-label">Designed Lorry Flow (vs 12 steps)</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">0 Calls</div><div class="cs-metric-label">Target Post-Booking Follow-Up</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">&lt;4 min</div><div class="cs-metric-label">Support Response Goal</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">~40%</div><div class="cs-metric-label">Projected Repeat-Booking Lift</div></div>
         </div>
-        <div class="cs-hero-cover gsap-reveal">
+        <div class="cs-hero-cover cs-hero-cover--framed gsap-reveal">
           <img src="../assets/thumbnails/loadgo.png" alt="LoadGo B2B Logistics App Mockup">
         </div>
       </div>
@@ -79,29 +83,36 @@
         <div class="cs-content">
           <section class="cs-section gsap-reveal" id="overview">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act I · Scene 01 of 07</div>
+              <div class="cs-act-label">Act I · Chapter 01 of 05 — Overview</div>
               <h2>Replacing a human broker with a screen.</h2>
               <p class="cs-prose">Over 63 million Indian SMBs coordinate freight over 5–10 unanswered phone calls with opaque verbal quotes and zero visibility after dispatch. LoadGo replicates human broker trust through upfront quotes without registration walls, Verified Driver Cards, and primary-nav support.</p>
             </div>
+            <div class="cs-glance-grid">
+              <div class="cs-glance-item"><span>Role</span><strong>Solo UX Researcher &amp; Product Designer</strong></div>
+              <div class="cs-glance-item"><span>Timeline</span><strong>6 Weeks (Concept Case Study)</strong></div>
+              <div class="cs-glance-item"><span>Sector &amp; Platform</span><strong>B2B Freight Logistics · iOS &amp; Android</strong></div>
+              <div class="cs-glance-item"><span>Deliverables</span><strong>Field Observation · 5 Core Screens · Prototype</strong></div>
+            </div>
+            <div class="cs-callout"><strong>Scope &amp; Benchmark Note:</strong> Figures marked as goals or projections represent concept-level UX benchmarks for SMB logistics workflows rather than live production telemetry.</div>
           </section>
 
           <section class="cs-section gsap-reveal" id="research">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act II–III · Mumbai &amp; Pune Workflow Observation</div>
+              <div class="cs-act-label">Act II · Chapter 02 of 05 — Rajesh &amp; Field Study</div>
               <h2>Meet Rajesh Kumar — Hardware Wholesale Supplier, 38.</h2>
               <p class="cs-prose">Observed Rajesh spend 3 hours across 4 calls, 2 WhatsApp threads, and a notes app for one booking. Every element in LoadGo uses minimum 48px touch targets because Rajesh uses his phone on loading docks under pressure.</p>
             </div>
             <div class="cs-quote">
               <blockquote>“Delivery visibility is not a feature — it's the product.”</blockquote>
-              <cite>— LoadGo Research Insight · Workflow Observation Study</cite>
+              <cite>— LoadGo Research Insight · Mumbai &amp; Pune Workflow Observation</cite>
             </div>
           </section>
 
           <section class="cs-section gsap-reveal" id="ia">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act V · Scene 05 — Primary Navigation</div>
+              <div class="cs-act-label">Act III · Chapter 03 of 05 — Primary Navigation</div>
               <h2>Support in primary navigation — not buried in Settings.</h2>
-              <p class="cs-prose">Five primary nodes: Home (Quick Book), Orders, Track, Profile, and Support. When a delayed lorry is a business emergency, Support sits at the bottom nav with a 4-minute response target, direct call, and WhatsApp integration.</p>
+              <p class="cs-prose">Five primary nodes matching the mobile bottom navigation bar: Home (Quick Book), Orders, Track, Support, and Profile. When a delayed lorry is a business emergency, Support sits directly in the thumb bar with a sub-4-minute response goal, direct call, and WhatsApp integration.</p>
             </div>
             <div class="cs-swatches">
               <button type="button" class="cs-swatch" data-copy="#0D9488"><div class="cs-swatch-color" style="background:#0D9488;"></div><div class="cs-swatch-info"><strong>Reliability Teal</strong><span>#0D9488</span></div></button>
@@ -113,21 +124,21 @@
 
           <section class="cs-section gsap-reveal" id="screens">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act VI · Scene 06 — 5 Screens</div>
+              <div class="cs-act-label">Act IV · Chapter 04 of 05 — 5 Core Screens</div>
               <h2>Every decision earned.</h2>
             </div>
             <div class="cs-screens-grid">
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-home.png" data-caption="Screen 01 — Home Quick Book"><img src="../assets/projects/loadgo/screen-home.png" alt="LoadGo Home Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Home — Quick Book</h4><p>4-field booking above the fold with upfront quotes before sign-up.</p></div></article>
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-orders.png" data-caption="Screen 02 — Orders Status Cards"><img src="../assets/projects/loadgo/screen-orders.png" alt="LoadGo Orders Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Orders — Status Cards</h4><p>Status-first cards with adaptive Track Now, Contact Driver, and Re-Book actions.</p></div></article>
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-track.png" data-caption="Screen 03 — Live Map Tracking"><img src="../assets/projects/loadgo/screen-track.png" alt="LoadGo Track Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Track — Live Map</h4><p>Collapsible sticky header keeps booking context visible while maximizing map space.</p></div></article>
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-profile.png" data-caption="Screen 04 — Business Hub Profile"><img src="../assets/projects/loadgo/screen-profile.png" alt="LoadGo Profile Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Profile — Business Hub</h4><p>Read-only GST and saved routes prevent accidental edits during loading.</p></div></article>
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-support.png" data-caption="Screen 05 — Always-On Support"><img src="../assets/projects/loadgo/screen-support.png" alt="LoadGo Support Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 05</span><h4>Support — Always On</h4><p>Primary-nav emergency hub with 24/7 call, live chat, and WhatsApp channels.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-home.png" data-caption="Screen 01 — Home Quick Book"><img src="../assets/projects/loadgo/screen-home.png" alt="LoadGo Home Quick Book Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Home — Quick Book</h4><p>2-field Pickup/Drop quote entry above the fold with upfront pricing before sign-up.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-orders.png" data-caption="Screen 02 — Orders Status Cards"><img src="../assets/projects/loadgo/screen-orders.png" alt="LoadGo Orders Status Cards Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Orders — Status Cards</h4><p>Status-first cards with adaptive Track Lorry CTA, Contact Driver, and quick Re-Book actions.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-track.png" data-caption="Screen 03 — Live Map Tracking"><img src="../assets/projects/loadgo/screen-track.png" alt="LoadGo Live Map Tracking Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Track — Live Map</h4><p>Full-height route map paired with an expandable bottom-sheet tracker keeping ETA and driver details clear.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-profile.png" data-caption="Screen 04 — Business Hub Profile"><img src="../assets/projects/loadgo/screen-profile.png" alt="LoadGo Business Hub Profile Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Profile — Business Hub</h4><p>Business Hub profile surfacing GST billing details, saved routes, and guided edit controls.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/loadgo/screen-support.png" data-caption="Screen 05 — Always-On Support"><img src="../assets/projects/loadgo/screen-support.png" alt="LoadGo Always-On Support Screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 05</span><h4>Support — Always On</h4><p>Primary-nav emergency hub with 24/7 call, live chat, and WhatsApp escalation channels.</p></div></article>
             </div>
           </section>
 
           <section class="cs-section gsap-reveal" id="learnings">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act VII · Scene 07 — Learnings</div>
+              <div class="cs-act-label">Act V · Chapter 05 of 05 — Learnings</div>
               <h2>What LoadGo taught us about trust.</h2>
             </div>
             <div class="cs-cards-3">

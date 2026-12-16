@@ -41,7 +41,11 @@
   </div>
 
   <main id="main">
-    <section class="cs-hero">
+    <section class="cs-hero cs-hero--bespoke fs-hero">
+      <svg class="fs-telemetry-svg" viewBox="0 0 1200 240" fill="none" aria-hidden="true">
+        <path class="fs-wave-water" d="M0 130 Q 150 70 300 130 T 600 130 T 900 130 T 1200 130 T 1500 130" stroke-width="2"/>
+        <path class="fs-wave-energy" d="M0 165 Q 150 115 300 165 T 600 165 T 900 165 T 1200 165 T 1500 165" stroke-width="2"/>
+      </svg>
       <div class="container">
         <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
         <div class="cs-kicker gsap-hero">Dashboard UI · 2025 · Sustainable Resource Intelligence</div>
@@ -51,13 +55,13 @@
           <a href="https://www.figma.com/proto/TTpCO11P9ttNhqkdxNK9Ry/Untitled?page-id=0%3A1&node-id=1-2&viewport=-875%2C97%2C0.13&t=oW17MhffxUKmtp3z-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent btn-magnetic">View Live Prototype ↗</a>
           <a href="#screens" class="btn btn-secondary">Explore Designs ↓</a>
         </div>
-        <div class="cs-metrics-bar gsap-stagger-group">
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">~40%</div><div class="cs-metric-label">Faster Task Completion (14s → 8s)</div></div>
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">&lt;3s</div><div class="cs-metric-label">Highest Alert Detection</div></div>
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">&lt;60s</div><div class="cs-metric-label">Self-Service PDF Export</div></div>
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">2.3</div><div class="cs-metric-label">Avg Steps Per Core Task</div></div>
+        <div class="cs-metrics-bar">
+          <div class="cs-metric-card"><div class="cs-metric-value">~40%</div><div class="cs-metric-label">Faster Task Completion (14s → 8s)</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">&lt;3s</div><div class="cs-metric-label">Alert Detection (Test, n=5)</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">&lt;60s</div><div class="cs-metric-label">Self-Service PDF Export</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">2.3</div><div class="cs-metric-label">Avg Steps Per Core Task</div></div>
         </div>
-        <div class="cs-hero-cover gsap-reveal">
+        <div class="cs-hero-cover cs-hero-cover--framed gsap-reveal">
           <img src="../assets/thumbnails/flowsight.jpg" alt="FlowSight Sustainability Dashboard Mockup">
         </div>
       </div>
@@ -79,48 +83,55 @@
         <div class="cs-content">
           <section class="cs-section gsap-reveal" id="overview">
             <div class="cs-act-banner">
-              <div class="cs-act-label">01–03 — The Brief</div>
+              <div class="cs-act-label">Act I · Section 01 of 05 — The Brief</div>
               <h2>Where is the waste, and what do I do about it?</h2>
-              <p class="cs-prose">Organizations overpay 20–35% annually on utilities because leaks and overnight HVAC waste only appear on monthly PDF bills weeks later. FlowSight answers three questions at a glance: how much am I using, is that normal, and what does it cost in money and CO₂?</p>
+              <p class="cs-prose">Organizations often lose significant utility spend to undetected leaks and overnight HVAC drift that only appear on monthly PDF bills weeks later. FlowSight answers three questions at a glance: how much am I using, is that normal, and what does it cost in money and CO₂?</p>
             </div>
+            <div class="cs-glance-grid">
+              <div class="cs-glance-item"><span>Role</span><strong>Solo UX Researcher &amp; Dashboard UI Designer</strong></div>
+              <div class="cs-glance-item"><span>Timeline</span><strong>4 Weeks (Concept Brief + Validation)</strong></div>
+              <div class="cs-glance-item"><span>Research</span><strong>3 Facility Interviews · 10 SMB Surveys · n=5 Test</strong></div>
+              <div class="cs-glance-item"><span>Scope</span><strong>Information Architecture · Web Dashboard UI</strong></div>
+            </div>
+            <div class="cs-callout"><strong>Prototype Data &amp; Scope Note:</strong> FlowSight is scoped as a B2B facility analytics concept; the high-fidelity UI exploration renders a multi-unit residential/household telemetry demo dataset (showing sample figures like $342 and Gallons alongside regional cost examples in ₹).</div>
           </section>
 
           <section class="cs-section gsap-reveal" id="research">
             <div class="cs-act-banner">
-              <div class="cs-act-label">04–08 — Facility Manager Interviews &amp; Wireframe Testing</div>
+              <div class="cs-act-label">Act II · Section 02 of 05 — Research &amp; F-Pattern</div>
               <h2>3 facility managers, 10 SMB surveys, and 14s → 8s F-pattern wins.</h2>
-              <p class="cs-prose">Audited EnergyHub, Sense App, WaterSmart, and Schneider SE. Moving baseline comparisons into the top-left KPI card cut consumption-verdict identification from 14 seconds to 8 seconds across 5 test participants.</p>
+              <p class="cs-prose">Audited EnergyHub, Sense App, WaterSmart, and Schneider SE. Moving baseline comparisons into the top-left KPI card cut consumption-verdict identification from 14 seconds to 8 seconds across 5 wireframe test participants.</p>
             </div>
           </section>
 
           <section class="cs-section gsap-reveal" id="system">
             <div class="cs-act-banner">
-              <div class="cs-act-label">09 — Design System</div>
-              <h2>UI Blue vs. Data Viz Colours (Zero Overlap).</h2>
-              <p class="cs-prose">UI chrome uses Primary Blue (#2563EB) with Inter legible down to 11px status pills, while water uses Teal and energy uses Orange (#F97316) so data signals never collide with interactive controls.</p>
+              <div class="cs-act-label">Act III · Section 03 of 05 — Dual-Layer Palette</div>
+              <h2>Data Viz Signals vs. Brand Accent.</h2>
+              <p class="cs-prose">In the high-fidelity dashboard screens, Primary Blue (#2563EB) anchors both active action buttons and water usage visualizations alongside Amber Energy (#F59E0B/#F97316) and Savings Emerald (#10B981) — paired with 11px tabular-figure labels for instant scan contrast. In a multi-utility production system, water and interactive controls would separate onto Cyan (#38BDF8) vs. Action Indigo.</p>
             </div>
             <div class="cs-swatches">
-              <button type="button" class="cs-swatch" data-copy="#2563EB"><div class="cs-swatch-color" style="background:#2563EB;"></div><div class="cs-swatch-info"><strong>UI Primary Blue</strong><span>#2563EB</span></div></button>
-              <button type="button" class="cs-swatch" data-copy="#38BDF8"><div class="cs-swatch-color" style="background:#38BDF8;"></div><div class="cs-swatch-info"><strong>Water Teal/Sky</strong><span>#38BDF8</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#2563EB"><div class="cs-swatch-color" style="background:#2563EB;"></div><div class="cs-swatch-info"><strong>Water / Action Blue</strong><span>#2563EB</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#38BDF8"><div class="cs-swatch-color" style="background:#38BDF8;"></div><div class="cs-swatch-info"><strong>Production Teal</strong><span>#38BDF8</span></div></button>
               <button type="button" class="cs-swatch" data-copy="#F97316"><div class="cs-swatch-color" style="background:#F97316;"></div><div class="cs-swatch-info"><strong>Energy Orange</strong><span>#F97316</span></div></button>
-              <button type="button" class="cs-swatch" data-copy="#10B981"><div class="cs-swatch-color" style="background:#10B981;"></div><div class="cs-swatch-info"><strong>Savings</strong><span>#10B981</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#10B981"><div class="cs-swatch-color" style="background:#10B981;"></div><div class="cs-swatch-info"><strong>Savings Green</strong><span>#10B981</span></div></button>
             </div>
           </section>
 
           <section class="cs-section gsap-reveal" id="screens">
             <div class="cs-act-banner">
-              <div class="cs-act-label">10 — Final Designs</div>
+              <div class="cs-act-label">Act IV · Section 04 of 05 — UI Highlights</div>
               <h2>Analytics &amp; self-service reporting.</h2>
             </div>
             <div class="cs-screens-grid cs-screens-grid--2">
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/flowsight/screen-3.png" data-caption="Screen 03 — Energy Patterns"><img src="../assets/projects/flowsight/screen-3.png" alt="FlowSight Energy Patterns" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Energy Patterns</h4><p>Discrete hourly bar charts spotlighting peak-hour amber spikes for load shifting.</p></div></article>
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/flowsight/screen-4.png" data-caption="Screen 04 — Reports & Export"><img src="../assets/projects/flowsight/screen-4.png" alt="FlowSight Reports and Export" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Reports &amp; Export</h4><p>Self-service custom date-range PDF generator replacing 2–3 day IT helpdesk waits.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/flowsight/screen-3.png" data-caption="Screen 01 — Sustainability Goals"><img src="../assets/projects/flowsight/screen-3.png" alt="FlowSight Sustainability Goals screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Sustainability Goals</h4><p>Target progress cards tracking active water and energy conservation milestones with clear percentage bars and trend status.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/flowsight/screen-4.png" data-caption="Screen 02 — Resource Dashboard &amp; Export PDF"><img src="../assets/projects/flowsight/screen-4.png" alt="FlowSight Resource Dashboard and Export PDF screen" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Resource Dashboard &amp; Export PDF</h4><p>Unified water/energy overview paired with a self-service Export PDF action for audit-ready utility summaries in seconds.</p></div></article>
             </div>
           </section>
 
           <section class="cs-section gsap-reveal" id="learnings">
             <div class="cs-act-banner">
-              <div class="cs-act-label">14 — Learnings</div>
+              <div class="cs-act-label">Act V · Section 05 of 05 — Learnings</div>
               <h2>What FlowSight taught me.</h2>
             </div>
             <div class="cs-cards-3">

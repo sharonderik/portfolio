@@ -28,7 +28,7 @@
   <header class="site-header" id="siteHeader">
     <div class="nav-shell">
       <a href="../index.html" class="brand-link"><span class="brand-mark"><img src="../assets/brand/logo.svg" alt="Sharon Derik SD Mark" width="38" height="38"></span><span class="brand-name">Sharon Derik<span>Case Study · 08</span></span></a>
-      <nav class="nav-links"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link">All Projects</a><a href="#overview" class="nav-link">Overview</a><a href="#research" class="nav-link">Research</a><a href="#screens" class="nav-link">8 Modules</a></nav>
+      <nav class="nav-links" aria-label="Case Study Navigation"><a href="../index.html" class="nav-link">Home</a><a href="../projects.html" class="nav-link">All Projects</a><a href="#overview" class="nav-link">Overview</a><a href="#research" class="nav-link">Research</a><a href="#screens" class="nav-link">8 Modules</a></nav>
       <div class="nav-actions">
         <a href="#screens" class="nav-cta nav-cta-desktop">8 Modules ↓</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer"><span class="nav-toggle-lines"><span></span><span></span></span></button>
@@ -41,7 +41,7 @@
   </div>
 
   <main id="main">
-    <section class="cs-hero">
+    <section class="cs-hero cs-hero--bespoke lt-hero">
       <div class="container">
         <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
         <div class="cs-kicker gsap-hero">Dashboard UI · UX Research · Figma · 2024</div>
@@ -51,13 +51,18 @@
           <a href="#screens" class="btn cs-btn-accent btn-magnetic">Explore 8 Life Modules ↓</a>
           <a href="../projects.html" class="btn btn-secondary">All Projects</a>
         </div>
-        <div class="cs-metrics-bar gsap-stagger-group">
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">8+</div><div class="cs-metric-label">Scattered Apps Replaced</div></div>
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">12s → 3s</div><div class="cs-metric-label">Urgency Detection Time</div></div>
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">60%</div><div class="cs-metric-label">Faster Renewal Flow</div></div>
-          <div class="cs-metric-card gsap-stagger-item"><div class="cs-metric-value">6 Weeks</div><div class="cs-metric-label">Solo Research &amp; Design</div></div>
+        <div class="cs-metrics-bar">
+          <div class="cs-metric-card"><div class="cs-metric-value">8+</div><div class="cs-metric-label">Scattered Apps Replaced</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">12s → 3s</div><div class="cs-metric-label">Urgency Detection (Prototype Test, n=8)</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">60%</div><div class="cs-metric-label">Faster Inspection Flow (n=8)</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">6 Weeks</div><div class="cs-metric-label">Solo Research &amp; Design</div></div>
         </div>
-        <div class="cs-hero-cover gsap-reveal">
+        <div class="lt-pill-rail" aria-hidden="true">
+          <span class="lt-float-pill lt-float-pill--ok">● Healthy · 6 Items</span>
+          <span class="lt-float-pill lt-float-pill--due">◐ Due Soon · 2 Items</span>
+          <span class="lt-float-pill lt-float-pill--urgent">▲ Urgent · Priority Alert</span>
+        </div>
+        <div class="cs-hero-cover cs-hero-cover--framed">
           <img src="../assets/thumbnails/lifetrack.png" alt="LifeTrack Dashboard Showcase">
         </div>
       </div>
@@ -65,7 +70,7 @@
 
     <div class="container">
       <div class="cs-layout">
-        <aside class="cs-toc">
+        <aside class="cs-toc" aria-label="Case Study Chapters">
           <div class="cs-toc-title">Chapters</div>
           <div class="cs-toc-list">
             <a href="#overview" class="is-active">01 · Overview</a>
@@ -79,29 +84,35 @@
         <div class="cs-content">
           <section class="cs-section gsap-reveal" id="overview">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Chapter 01 — Project Overview</div>
+              <div class="cs-act-label">Act I · 01 of 05 — Project Overview</div>
               <h2>Clarity instead of 47 unread reminders.</h2>
               <p class="cs-prose">Urban professionals juggle 7–12 separate apps for vehicles, health, home maintenance, finance, subscriptions, documents, and devices. LifeTrack replaces noise with a ranked urgency view so users see what needs attention this week in under 3 seconds.</p>
             </div>
-            <div class="cs-callout"><strong>Scope Note:</strong> LifeTrack is a concept project validated through 8 informal user interviews in Bengaluru &amp; Mumbai and prototype usability testing. Projected outcomes (such as 70% fewer missed deadlines) are design hypotheses for live beta validation.</div>
+            <div class="cs-glance-grid">
+              <div class="cs-glance-item"><span>Role</span><strong>Solo UX Researcher &amp; UI Designer</strong></div>
+              <div class="cs-glance-item"><span>Timeline</span><strong>6 Weeks · 2024 Concept</strong></div>
+              <div class="cs-glance-item"><span>Domain</span><strong>8-Module Life Ops SaaS</strong></div>
+              <div class="cs-glance-item"><span>Testing Cohort</span><strong>8 Informal Interviews + Prototype Test</strong></div>
+            </div>
+            <div class="cs-callout"><strong>Scope Note:</strong> LifeTrack is a concept project validated through 8 informal user interviews in Bengaluru &amp; Mumbai and prototype usability testing (n=8). Projected outcomes (such as 70% fewer missed deadlines) are design hypotheses for live beta validation, and sample screen timestamps reflect a December 2025 demo dataset.</div>
           </section>
 
           <section class="cs-section gsap-reveal" id="research">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act II · Chapter 03–05 — Research &amp; Persona Ananya, 29</div>
-              <h2>8 interviews &amp; 7-app competitive audit.</h2>
-              <p class="cs-prose">Audited Notion, Todoist, Google Calendar, Mint, HealthifyMe, and reminder apps. Mapped Ananya's insurance renewal journey, switching from tables ("like checking a spreadsheet") to notification-style cards with contextual countdowns ("Due in 4 days").</p>
+              <div class="cs-act-label">Act II · 02 of 05 — Research &amp; Persona Ananya, 29</div>
+              <h2>8 interviews &amp; 5-app competitive audit.</h2>
+              <p class="cs-prose">Audited Notion, Todoist, Google Calendar, HealthifyMe, and Mint (legacy/archived pre-shutdown), alongside native phone reminder apps. Mapped Ananya's insurance renewal journey, switching from tables ("like checking a spreadsheet") to scannable status cards with Smart Insights triage.</p>
             </div>
             <div class="cs-cards-3">
-              <div class="cs-card"><span class="cs-card-num">Priority Banner</span><h3>12s → 3s Detection</h3><p>Surfacing the top 3 urgent items fixed at the top cut urgency detection time by 75%.</p></div>
-              <div class="cs-card"><span class="cs-card-num">Card Actions</span><h3>3 Steps → 1 Click</h3><p>Adding "Renew Now" and "Pay Bill" directly on cards reduced renewal task time by 60%.</p></div>
-              <div class="cs-card"><span class="cs-card-num">WCAG 1.4.1</span><h3>Colour + Icon + Label</h3><p>Mandatory text labels fixed colour-vision confusion between yellow and green badges.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Smart Insights Banner</span><h3>12s → 3s Detection</h3><p>Surfacing critical Smart Insights (such as expiring water filters) at the top cut urgency detection time to 3 seconds.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Structured Card View</span><h3>Consistent Hierarchy</h3><p>Unified status badges and single-action "View Details" inspection cut comparison friction across all 8 domains.</p></div>
+              <div class="cs-card"><span class="cs-card-num">WCAG 1.4.1</span><h3>Colour + Icon + Label</h3><p>Mandatory status labels fixed colour-vision confusion between warning and healthy indicators.</p></div>
             </div>
           </section>
 
           <section class="cs-section gsap-reveal" id="system">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Chapter 08 — Visual System</div>
+              <div class="cs-act-label">Act III · 03 of 05 — Visual System &amp; Accessibility</div>
               <h2>Calm Teal (#14B8A6) for sensitive life data.</h2>
             </div>
             <div class="cs-swatches">
@@ -115,13 +126,14 @@
 
           <section class="cs-section gsap-reveal" id="screens">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act IV · Chapter 07 — 8 Core Modules</div>
+              <div class="cs-act-label">Act IV · 04 of 05 — 8 Core Modules</div>
               <h2>One consistent card pattern across 8 domains.</h2>
+              <p class="cs-prose">High-fidelity dashboard views built around a shared card architecture. *(Note: sample UI screens show placeholder profile "Sarah Johnson" and static Dec 2025 mockup dates.)*</p>
             </div>
             <div class="cs-screens-grid cs-screens-grid--2">
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-overview.png" data-caption="Module 01 — Overview Dashboard"><img src="../assets/projects/lifetrack/screen-overview.png" alt="LifeTrack Overview Dashboard" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 01</span><h4>Overview Dashboard</h4><p>Priority banner leads above the fold with critical items ranked by urgency.</p></div></article>
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-vehicles.png" data-caption="Module 02 — Vehicle Management"><img src="../assets/projects/lifetrack/screen-vehicles.png" alt="LifeTrack Vehicle Management" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 02</span><h4>Vehicle Management</h4><p>Insurance, service intervals, and PUC certificates with countdowns and 1-click renewal.</p></div></article>
-              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-home.png" data-caption="Module 03 — Home & Utilities"><img src="../assets/projects/lifetrack/screen-home.png" alt="LifeTrack Home and Utilities" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 03</span><h4>Home &amp; Utilities</h4><p>Appliance maintenance, utility bills, and home warranties in one structured space.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-overview.png" data-caption="Module 01 — Overview Dashboard"><img src="../assets/projects/lifetrack/screen-overview.png" alt="LifeTrack Overview Dashboard" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 01</span><h4>Overview Dashboard</h4><p>Smart Insights banner leads above the fold highlighting urgent upcoming expirations and module summaries.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-vehicles.png" data-caption="Module 02 — Vehicle Management"><img src="../assets/projects/lifetrack/screen-vehicles.png" alt="LifeTrack Vehicle Management" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 02</span><h4>Vehicle Management</h4><p>Insurance, service intervals, and PUC expiry dates paired with status tags and View Details inspection.</p></div></article>
+              <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-home.png" data-caption="Module 03 — Home & Utilities"><img src="../assets/projects/lifetrack/screen-home.png" alt="LifeTrack Home and Utilities" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 03</span><h4>Home &amp; Utilities</h4><p>Appliance maintenance schedules, utility obligations, and home service records in one structured space.</p></div></article>
               <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-financial.png" data-caption="Module 04 — Financial Dashboard"><img src="../assets/projects/lifetrack/screen-financial.png" alt="LifeTrack Financial Dashboard" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 04</span><h4>Financial Dashboard</h4><p>Policies, recurring obligations, and muted anxiety-free visual hierarchy.</p></div></article>
               <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-health.png" data-caption="Module 05 — Health Management"><img src="../assets/projects/lifetrack/screen-health.png" alt="LifeTrack Health Management" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 05</span><h4>Health Management</h4><p>Doctor visits, medications, and health insurance coverage with instant urgency badges.</p></div></article>
               <article class="cs-screen-card"><div class="cs-screen-img-wrap" data-lightbox="../assets/projects/lifetrack/screen-subscription.png" data-caption="Module 06 — Subscriptions"><img src="../assets/projects/lifetrack/screen-subscription.png" alt="LifeTrack Subscriptions" loading="lazy"></div><div class="cs-screen-body"><span class="screen-tag">Module 06</span><h4>Subscriptions</h4><p>Recurring services, billing cycles, and renewal alerts before unwanted charges hit.</p></div></article>
@@ -132,13 +144,18 @@
 
           <section class="cs-section gsap-reveal" id="learnings">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Chapter 11 — Learnings &amp; 90-Day Roadmap</div>
-              <h2>What LifeTrack taught me.</h2>
+              <div class="cs-act-label">Act V · 05 of 05 — Learnings &amp; 90-Day Roadmap</div>
+              <h2>What LifeTrack taught me &amp; next 90 days.</h2>
             </div>
             <div class="cs-cards-3">
-              <div class="cs-card"><span class="cs-card-num">01</span><h3>Clarity Beats Features</h3><p>Replacing an unused trend graph with a "3 days ahead this week" banner raised satisfaction.</p></div>
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Clarity Beats Complexity</h3><p>Replacing dense charts with a clear Smart Insights priority strip above the fold lifted task confidence immediately.</p></div>
               <div class="cs-card"><span class="cs-card-num">02</span><h3>Consistency Cuts Load</h3><p>Identical card anatomy across all 8 modules removed hesitation completely.</p></div>
               <div class="cs-card"><span class="cs-card-num">03</span><h3>Calm Builds Trust</h3><p>Muted, professional tones earn trust when displaying sensitive health and financial records.</p></div>
+            </div>
+            <div class="cs-roadmap-grid" aria-label="90-Day Product Roadmap">
+              <div class="cs-card"><span class="cs-card-num">Days 1–30</span><h3>Overdue &amp; Date Normalization</h3><p>Replace static negative countdown deltas with explicit Overdue badges and dynamic 1-click "Renew Now" card actions.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Days 31–60</span><h3>Document &amp; Invoice OCR</h3><p>Auto-parse PDF policy expirations and warranty receipts directly into Health, Vehicle, and Document modules.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Days 61–90</span><h3>Shared Household Sync</h3><p>Allow family members to share vehicle, utility, and home maintenance alerts without duplicate reminders.</p></div>
             </div>
             <div class="cs-next-bar">
               <a href="student-dashboard.html" class="cs-next-card"><span>Previous Case Study</span><strong>← Student Dashboard</strong></a>

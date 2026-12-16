@@ -17,16 +17,15 @@
   }
 
   gsap.context(() => {
-    /* 1. Hero Entrance */
+    /* 1. Hero Entrance (keeps opacity: 1 immediately so hero copy & KPIs never flash invisible) */
     const heroEls = document.querySelectorAll('.gsap-hero');
     if (heroEls.length) {
       gsap.from(heroEls, {
-        y: 26,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.09,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity'
+        y: 12,
+        duration: 0.35,
+        stagger: 0.04,
+        ease: 'power2.out',
+        clearProps: 'transform'
       });
     }
 
@@ -34,9 +33,9 @@
     const revealEls = document.querySelectorAll('.gsap-reveal');
     revealEls.forEach((el) => {
       gsap.from(el, {
-        y: 28,
+        y: 24,
         opacity: 0,
-        duration: 0.75,
+        duration: 0.55,
         ease: 'power3.out',
         immediateRender: false,
         clearProps: 'transform,opacity',
@@ -48,15 +47,15 @@
       });
     });
 
-    /* 3. Staggered Card Grids */
-    document.querySelectorAll('.gsap-stagger-group').forEach((group) => {
+    /* 3. Staggered Card Grids (skip hero KPI bars so KPIs stay opacity: 1 at load) */
+    document.querySelectorAll('.gsap-stagger-group:not(.cs-metrics-bar)').forEach((group) => {
       const items = group.querySelectorAll('.gsap-stagger-item');
       if (!items.length) return;
       gsap.from(items, {
-        y: 30,
+        y: 24,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
+        duration: 0.5,
+        stagger: 0.06,
         ease: 'power3.out',
         immediateRender: false,
         clearProps: 'transform,opacity',
