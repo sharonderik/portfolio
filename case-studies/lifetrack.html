@@ -42,11 +42,17 @@
 
   <main id="main">
     <section class="cs-hero cs-hero--bespoke lt-hero">
+      <canvas class="cs-hero-bg-canvas" data-hero-theme="lifetrack" aria-hidden="true"></canvas>
       <div class="container">
         <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
         <div class="cs-kicker gsap-hero">Dashboard UI · UX Research · Figma · 2024</div>
         <h1 class="cs-title gsap-hero">LifeTrack.</h1>
         <p class="cs-lead gsap-hero">Comprehensive life-management dashboard — one calm place for everything that matters across 8 life modules.</p>
+        <div class="lt-pill-rail" aria-hidden="true">
+          <span class="lt-float-pill lt-float-pill--ok">● Healthy · 6 Items</span>
+          <span class="lt-float-pill lt-float-pill--due">◐ Due Soon · 2 Items</span>
+          <span class="lt-float-pill lt-float-pill--urgent">▲ Urgent · Priority Alert</span>
+        </div>
         <div class="cs-hero-actions gsap-hero">
           <a href="#screens" class="btn cs-btn-accent btn-magnetic">Explore 8 Life Modules ↓</a>
           <a href="../projects.html" class="btn btn-secondary">All Projects</a>
@@ -56,11 +62,6 @@
           <div class="cs-metric-card"><div class="cs-metric-value">12s → 3s</div><div class="cs-metric-label">Urgency Detection (Prototype Test, n=8)</div></div>
           <div class="cs-metric-card"><div class="cs-metric-value">60%</div><div class="cs-metric-label">Faster Inspection Flow (n=8)</div></div>
           <div class="cs-metric-card"><div class="cs-metric-value">6 Weeks</div><div class="cs-metric-label">Solo Research &amp; Design</div></div>
-        </div>
-        <div class="lt-pill-rail" aria-hidden="true">
-          <span class="lt-float-pill lt-float-pill--ok">● Healthy · 6 Items</span>
-          <span class="lt-float-pill lt-float-pill--due">◐ Due Soon · 2 Items</span>
-          <span class="lt-float-pill lt-float-pill--urgent">▲ Urgent · Priority Alert</span>
         </div>
         <div class="cs-hero-cover cs-hero-cover--framed">
           <img src="../assets/thumbnails/lifetrack.png" alt="LifeTrack Dashboard Showcase">
@@ -174,5 +175,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/gsap-animations.js" defer></script>
+  <script src="../js/hero-canvases.js" defer></script>
 </body>
 </html>

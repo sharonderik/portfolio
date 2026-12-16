@@ -953,11 +953,41 @@
 
 .cs-hero--bespoke {
   overflow: hidden;
+  padding-bottom: 56px;
 }
 
 .cs-hero--bespoke > .container {
   position: relative;
   z-index: 2;
+}
+
+.cs-hero--bespoke .cs-metric-card {
+  background: rgba(255, 255, 255, 0.032);
+  backdrop-filter: blur(8px);
+}
+
+.cs-hero--bespoke .cs-metric-value {
+  font-size: clamp(1.35rem, 2.05vw, 1.85rem);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.cs-hero--bespoke .cs-hero-cover--framed {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  padding: clamp(14px, 2.2vw, 24px);
+  background: radial-gradient(circle at 50% 25%, var(--cs-accent-soft), rgba(10, 12, 16, 0.94) 76%);
+  border: 1px solid var(--border-strong);
+}
+
+.cs-hero--bespoke .cs-hero-cover--framed img {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  border-radius: 14px;
 }
 
 .cs-hero-visual-stage {
@@ -990,8 +1020,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  justify-content: center;
-  margin-bottom: 18px;
+  justify-content: flex-start;
+  margin: 0 0 26px;
 }
 
 .lt-float-pill {
@@ -1083,8 +1113,8 @@
 .vw-timeline-bar {
   height: 2px;
   width: 100%;
-  max-width: 340px;
-  margin: 0 auto 18px;
+  max-width: 280px;
+  margin: 0 0 26px;
   background: rgba(245, 240, 239, 0.14);
   overflow: hidden;
 }
@@ -1270,6 +1300,10 @@
     font-size: clamp(1.85rem, 7.2vw, 2.55rem);
     max-width: 100%;
     overflow-wrap: break-word;
+  }
+
+  .cs-hero--bespoke .cs-metric-value {
+    white-space: normal;
   }
 
   .cs-roadmap-grid {

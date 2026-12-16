@@ -42,10 +42,7 @@
 
   <main id="main">
     <section class="cs-hero cs-hero--bespoke lg-hero">
-      <svg class="lg-route-svg" viewBox="0 0 1200 320" fill="none" aria-hidden="true">
-        <path class="lg-route-path" d="M 80 250 Q 420 60 660 175 T 1120 90" stroke-width="2"/>
-        <circle class="lg-beacon" cx="660" cy="175" r="7"/>
-      </svg>
+      <canvas class="cs-hero-bg-canvas" data-hero-theme="loadgo" aria-hidden="true"></canvas>
       <div class="container">
         <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
         <div class="cs-kicker gsap-hero">Logistics · Mobile UX · B2B · 2025</div>
@@ -61,7 +58,7 @@
           <div class="cs-metric-card"><div class="cs-metric-value">&lt;4 min</div><div class="cs-metric-label">Support Response Goal</div></div>
           <div class="cs-metric-card"><div class="cs-metric-value">~40%</div><div class="cs-metric-label">Projected Repeat-Booking Lift</div></div>
         </div>
-        <div class="cs-hero-cover cs-hero-cover--framed gsap-reveal">
+        <div class="cs-hero-cover cs-hero-cover--framed">
           <img src="../assets/thumbnails/loadgo.png" alt="LoadGo B2B Logistics App Mockup">
         </div>
       </div>
@@ -163,5 +160,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/gsap-animations.js" defer></script>
+  <script src="../js/hero-canvases.js" defer></script>
 </body>
 </html>

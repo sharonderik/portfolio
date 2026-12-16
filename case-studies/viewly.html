@@ -42,11 +42,13 @@
 
   <main id="main">
     <section class="cs-hero cs-hero--bespoke vw-hero">
+      <canvas class="cs-hero-bg-canvas" data-hero-theme="viewly" aria-hidden="true"></canvas>
       <div class="container">
         <a href="../projects.html" class="cs-breadcrumb gsap-hero">← Back to All Projects</a>
         <div class="cs-kicker gsap-hero">UI/UX · Streaming · AI Discovery · Mobile · 2025</div>
         <h1 class="cs-title gsap-hero">Viewly.</h1>
         <p class="cs-lead gsap-hero">Built around the viewer's clock — not the platform's engagement metrics.</p>
+        <div class="vw-timeline-bar" aria-hidden="true"></div>
         <div class="cs-hero-actions gsap-hero">
           <a href="https://www.figma.com/proto/FXCjyAcTlHV9oGkdb3Kfoc/Untitled?page-id=0%3A1&node-id=1-2&viewport=214%2C526%2C0.44&t=NO67e1WtZBVstJ9Y-1&scaling=min-zoom&content-scaling=fixed" target="_blank" rel="noopener noreferrer" class="btn cs-btn-accent btn-magnetic">View Prototype →</a>
           <a href="#screens" class="btn btn-secondary">Explore 6 Screens ↓</a>
@@ -57,7 +59,6 @@
           <div class="cs-metric-card"><div class="cs-metric-value">6 / 6</div><div class="cs-metric-label">Preferred Focus Mode Default</div></div>
           <div class="cs-metric-card"><div class="cs-metric-value">100%</div><div class="cs-metric-label">"Why Recommended" Clarity</div></div>
         </div>
-        <div class="vw-timeline-bar" aria-hidden="true"></div>
         <div class="cs-hero-cover cs-hero-cover--framed">
           <img src="../assets/thumbnails/viewly.jpg" alt="Viewly AI OTT Streaming Platform">
         </div>
@@ -205,5 +206,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/gsap-animations.js" defer></script>
+  <script src="../js/hero-canvases.js" defer></script>
 </body>
 </html>
