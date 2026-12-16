@@ -293,6 +293,7 @@
 }
 
 .cs-content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 64px;
@@ -581,6 +582,7 @@
 
 /* Comparison Table */
 .cs-table-wrap {
+  max-width: 100%;
   overflow-x: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
@@ -661,7 +663,7 @@
 
 @media (max-width: 1024px) {
   .cs-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cs-toc {
@@ -691,5 +693,185 @@
 
   .cs-act-banner {
     padding: 26px 22px;
+  }
+}
+
+/* ScrapX Circular-Economy Hero, Empathy Map, IA Flow & Brand Specimens */
+.cs-hero-ambient--scrapx {
+  background:
+    radial-gradient(circle at 76% 24%, rgba(12, 148, 136, 0.24) 0%, transparent 48%),
+    radial-gradient(circle at 20% 34%, rgba(245, 158, 11, 0.12) 0%, transparent 44%);
+}
+
+.cs-empathy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.cs-empathy-card {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--cs-accent);
+}
+
+.cs-empathy-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cs-empathy-card li {
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  padding-left: 14px;
+  position: relative;
+}
+
+.cs-empathy-card li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--cs-accent);
+  font-weight: 700;
+}
+
+.cs-ia-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  margin: 20px 0 6px;
+}
+
+.cs-ia-node {
+  flex: 1 1 135px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.cs-ia-node span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--cs-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.cs-ia-node strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.cs-ia-arrow {
+  color: var(--cs-accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.cs-brand-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.cs-logo-tile {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.cs-logo-tile--dark {
+  background: #06100f;
+}
+
+.cs-logo-tile--light {
+  background: #f5f4f0;
+  color: #0b1413;
+}
+
+.cs-logo-tile img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.cs-logo-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.cs-logo-wordmark span {
+  color: #f59e0b;
+}
+
+.cs-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.cs-type-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.cs-type-preview {
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--ink-primary);
+  margin: 8px 0 10px;
+}
+
+.cs-x {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .cs-empathy-grid,
+  .cs-brand-showcase,
+  .cs-type-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-ia-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cs-ia-node {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .cs-ia-arrow {
+    display: none;
   }
 }
