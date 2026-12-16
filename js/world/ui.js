@@ -178,7 +178,7 @@ export class WorldUI {
       : '';
 
     const meta = this.mediaMeta[proj.id] || {};
-    const fit = meta.heroFit || meta.cardFit || 'contain';
+    const fit = meta.cardFit || 'cover';
     const isHeroImg = meta.heroImage === proj.thumbnail;
     const w = isHeroImg ? (meta.heroWidth || 1200) : (meta.cardWidth || 1200);
     const h = isHeroImg ? (meta.heroHeight || 1115) : (meta.cardHeight || 1100);
