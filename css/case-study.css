@@ -452,6 +452,10 @@
 }
 
 .cs-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--bg-card);
@@ -468,6 +472,7 @@
 
 .cs-swatch-color {
   height: 76px;
+  flex-shrink: 0;
   width: 100%;
 }
 

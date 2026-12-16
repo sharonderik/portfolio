@@ -54,7 +54,7 @@
         </div>
         <div class="cs-metrics-bar">
           <div class="cs-metric-card"><div class="cs-metric-value">Auto-Sync</div><div class="cs-metric-label">Primary Flow (Optional Manual Add)</div></div>
-          <div class="cs-metric-card"><div class="cs-metric-value">6</div><div class="cs-metric-label">Screens Designed</div></div>
+          <div class="cs-metric-card"><div class="cs-metric-value">6</div><div class="cs-metric-label">Core Prototype Screens</div></div>
           <div class="cs-metric-card"><div class="cs-metric-value">5 Apps</div><div class="cs-metric-label">Competitive Audit</div></div>
           <div class="cs-metric-card"><div class="cs-metric-value">&lt;3 Taps</div><div class="cs-metric-label">To Spending Insights</div></div>
         </div>
@@ -83,14 +83,15 @@
             <div class="cs-act-banner">
               <div class="cs-act-label">Act I · 01 of 06 — Project Overview</div>
               <h2>What is Spendly?</h2>
-              <p class="cs-prose">On the 28th of the month, Arjun's ₹60,000 salary is down to ₹3,400 across 200 uncategorised UPI transactions. Research interviews highlighted manual expense entry as the top cause of early app abandonment — so Spendly prioritizes automatic bank and UPI sync with lightweight optional manual entry.</p>
+              <p class="cs-prose">On the 28th of the month, Arjun's ₹60,000 salary is down to ₹3,400 across 200 uncategorised UPI transactions. User interviews highlighted manual expense entry as the single biggest reason young earners abandon personal finance apps within their first few days. Rather than designing a faster form to type expenses into, Spendly is structured around automatic bank-account syncing, AI-surfaced spending insights, and lightweight optional manual entry for cash transactions.</p>
             </div>
             <div class="cs-glance-grid">
               <div class="cs-glance-item"><span>Role</span><strong>Solo UX Researcher &amp; UI Designer</strong></div>
               <div class="cs-glance-item"><span>Timeline</span><strong>4-Week Design Sprint · 2025 Concept</strong></div>
               <div class="cs-glance-item"><span>Platform</span><strong>Mobile App (iOS &amp; Android)</strong></div>
-              <div class="cs-glance-item"><span>Accent</span><strong>#2C55DB — Brand Blue (Light UI)</strong></div>
+              <div class="cs-glance-item"><span>Visual System</span><strong>#2C55DB Brand Blue · Light Mode UI (#FFFFFF)</strong></div>
             </div>
+            <div class="cs-callout"><strong>Scope Note:</strong> Spendly is a 2025 concept prototype designed in Figma to explore low-friction personal finance for salaried Indian earners. The embedded UI screens use illustrative placeholder figures and sample bank templates to demonstrate layout, hierarchy, and core user flows.</div>
             <div class="cs-quote">
               <blockquote>“The #1 reason people abandon finance apps isn't bad UI. It's manual expense entry. So instead of designing a better way to type — we automated the sync.”</blockquote>
               <cite>— Spendly Core Design Insight</cite>
@@ -99,14 +100,14 @@
 
           <section class="cs-section gsap-reveal" id="problem">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act II · 02 of 06 — What Was Broken</div>
+              <div class="cs-act-label">Act II · 02 of 06 — The Problem</div>
               <h2>Four barriers to financial clarity.</h2>
             </div>
             <div class="cs-cards-2">
-              <div class="cs-card"><span class="cs-card-num">01</span><h3>No Visibility Into Spending</h3><p>200+ raw UPI entries with zero automatic categorisation leave earners guessing at month-end.</p></div>
-              <div class="cs-card"><span class="cs-card-num">02</span><h3>Fragmented Apps (5+ Tools)</h3><p>Users juggle separate apps for expenses, investments, and budgeting with no unified view.</p></div>
-              <div class="cs-card"><span class="cs-card-num">03</span><h3>Financial Anxiety</h3><p>Uncertainty breeds avoidance — participants often stopped logging transactions within their first few days.</p></div>
-              <div class="cs-card"><span class="cs-card-num">04</span><h3>Jargon Walls in Investing</h3><p>Complex financial terminology repels first-time earners who simply want relatable outcome guidance.</p></div>
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>No Visibility Into Spending</h3><p>200+ raw monthly UPI entries with no automatic categorisation leave young earners guessing where their salary went by month-end.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Fragmented Apps (5+ Tools)</h3><p>Users jump between separate apps for bank balances, expense tracking, budgeting, and investing with no unified daily snapshot.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Financial Anxiety</h3><p>Not knowing whether you are on track breeds avoidance—interview participants routinely stopped logging expenses within their first week.</p></div>
+              <div class="cs-card"><span class="cs-card-num">04</span><h3>Jargon Walls in Investing</h3><p>Dense trading interfaces and unfamiliar financial terminology intimidate first-time earners who simply want clear, approachable ways to grow their savings.</p></div>
             </div>
           </section>
 
@@ -114,12 +115,12 @@
             <div class="cs-act-banner">
               <div class="cs-act-label">Act III · 03 of 06 — Research &amp; Persona</div>
               <h2>Meet Arjun — 26, Software Developer, Bengaluru.</h2>
-              <p class="cs-prose">Audited 5 apps: Walnut (now Axio), Money View, CRED, Fi Money, and Mint (legacy/discontinued), plus 5 user interviews (aged 22–32). Key insights shaped an approachable, low-friction flow.</p>
+              <p class="cs-prose">To ground the product before opening Figma, I audited 5 personal finance apps—Walnut (now Axio), Money View, CRED, Fi Money, and Mint (legacy/discontinued)—and conducted 5 user interviews with salaried professionals aged 22–32. Three consistent themes shaped Spendly's architecture:</p>
             </div>
             <div class="cs-cards-3">
-              <div class="cs-card"><span class="cs-card-num">Consent Clarity</span><h3>Upfront Trust</h3><p>Clear permission steps help hesitant first-time earners connect accounts safely without fear.</p></div>
-              <div class="cs-card"><span class="cs-card-num">Approachable Money</span><h3>Clear Language</h3><p>Combining outcome framing ("Save ₹500/mo") with guided equity/ETF discovery lowers the investing barrier.</p></div>
-              <div class="cs-card"><span class="cs-card-num">Goal Framing</span><h3>4 of 5 Preferred Goals</h3><p>Goal-oriented saving targets ("Save for my Goa trip") beat restrictive category caps for 4 out of 5 interviewees.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Consent Clarity</span><h3>Guided Account Sync</h3><p>First-time earners hesitate when asked to link financial accounts. Breaking bank connection into a clear, step-by-step onboarding sequence (Step 1 of 3) with recognizable Indian banks reduces drop-off before the dashboard loads.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Plain-Language Signals</span><h3>Actionable Insights Over Raw Ledgers</h3><p>Users didn't want to interpret raw spreadsheets—they wanted immediate, plain-language signals (such as unusual category spend or whether they are on track for a savings goal) surfaced right on the Home screen.</p></div>
+              <div class="cs-card"><span class="cs-card-num">Goal Framing</span><h3>4 of 5 Preferred Goals</h3><p>Goal-oriented saving targets ("Save for my Goa trip") resonated far more strongly than restrictive category caps for 4 out of 5 interviewees, leading to active goal tracking right inside the Home insights and Profile summary.</p></div>
             </div>
           </section>
 
@@ -127,48 +128,49 @@
             <div class="cs-act-banner">
               <div class="cs-act-label">Act IV · 04 of 06 — 6 Core Screens</div>
               <h2>Screens that flow.</h2>
-              <p class="cs-prose">High-fidelity prototype screens showing the light-mode consumer interface. *(Note: early Figma UI frames include placeholder demo figures and sample bank templates for layout demonstration.)*</p>
+              <p class="cs-prose">Spendly's prototype pairs a linear two-part onboarding entry (Account Login → 3-Step Bank Sync) with a flat 4-tab bottom navigation bar (Home, Expenses, Investment, Profile) so users can reach spending breakdowns, AI insights, or portfolio performance in under three taps.</p>
             </div>
+            <div class="cs-callout"><strong>Prototype Note:</strong> Early Figma UI frames retain placeholder demo figures and sample bank templates for layout demonstration.</div>
             <div class="cs-screens-grid">
               <article class="cs-screen-card">
                 <div class="media media--screen cs-screen-media" data-project-id="spendly" data-media-slot="screen" data-fit="contain" style="--img: url('../assets/projects/spendly/screen-1.webp')" data-lightbox="../assets/projects/spendly/screen-1.webp" data-caption="Screen 01 — Account Login"><img src="../assets/projects/spendly/screen-1.webp" alt="Spendly Account Login Screen" loading="lazy" decoding="async" width="1264" height="2560"></div>
-                <div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Account Login</h4><p>Focused sign-in card with mobile/account entry, password masking, and clean hierarchy.</p></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 01</span><h4>Account Login</h4><p>A focused, distraction-free sign-in card featuring mobile/email input, password visibility toggle, quick recovery (Forgot Password?), and a direct Sign Up path to move returning users straight into their financial overview.</p></div>
               </article>
               <article class="cs-screen-card">
-                <div class="media media--screen cs-screen-media" data-project-id="spendly" data-media-slot="screen" data-fit="contain" style="--img: url('../assets/projects/spendly/screen-2.png')" data-lightbox="../assets/projects/spendly/screen-2.png" data-caption="Screen 02 — Bank Account Sync"><img src="../assets/projects/spendly/screen-2.png" alt="Spendly Bank Selection and Sync Screen" loading="lazy" decoding="async" width="592" height="1200"></div>
-                <div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Bank &amp; Account Sync</h4><p>Bank directory selector allowing users to pick and connect their checking accounts into Spendly.</p></div>
+                <div class="media media--screen cs-screen-media" data-project-id="spendly" data-media-slot="screen" data-fit="contain" style="--img: url('../assets/projects/spendly/screen-2.png')" data-lightbox="../assets/projects/spendly/screen-2.png" data-caption="Screen 02 — Bank &amp; Account Sync (Step 1 of 3)"><img src="../assets/projects/spendly/screen-2.png" alt="Spendly Bank Selection and Sync Screen" loading="lazy" decoding="async" width="592" height="1200"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 02</span><h4>Bank &amp; Account Sync (Step 1 of 3)</h4><p>Guided account-linking screen with a live search bar (Search your bank), a 2×3 quick-select grid for major Indian banks (HDFC Bank, Axis Bank, State Bank of India, Bank of Baroda, Punjab National Bank, Canara Bank), and an expandable All Banks directory.</p></div>
               </article>
               <article class="cs-screen-card">
                 <div class="media media--screen cs-screen-media" data-project-id="spendly" data-media-slot="screen" data-fit="contain" style="--img: url('../assets/projects/spendly/screen-3.png')" data-lightbox="../assets/projects/spendly/screen-3.png" data-caption="Screen 03 — Home Dashboard"><img src="../assets/projects/spendly/screen-3.png" alt="Spendly Home Dashboard" loading="lazy" decoding="async" width="592" height="1200"></div>
-                <div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Home Dashboard</h4><p>Total balance card paired with quick + Expense / + Goal shortcuts, recent activity, and bottom navigation.</p></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 03</span><h4>Home Dashboard</h4><p>Unified daily snapshot leading with a high-contrast Total Balance summary card (+2.4% this month), four one-tap quick actions (Send, + Expense, Invest, and Advice AI assistant), an AI Financial Insights card flagging unusual category spend, sector opportunities, and savings-goal status, and a scannable Recent Transactions feed.</p></div>
               </article>
               <article class="cs-screen-card">
                 <div class="media media--screen cs-screen-media" data-project-id="spendly" data-media-slot="screen" data-fit="contain" style="--img: url('../assets/projects/spendly/screen-4.png')" data-lightbox="../assets/projects/spendly/screen-4.png" data-caption="Screen 04 — Expenses Tracker"><img src="../assets/projects/spendly/screen-4.png" alt="Spendly Expenses Tracker" loading="lazy" decoding="async" width="592" height="1200"></div>
-                <div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Expenses Tracker</h4><p>Categorised spending progress bars, monthly budget overview, and quick + expense logging.</p></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 04</span><h4>Expenses Tracker</h4><p>Dedicated spending view pairing a monthly budget progress card with a top-right + button for optional manual entries, Filter, Sort, and Export utility pills, category breakdown cards (Shopping, Food, Transport, Housing), and timestamped transaction history.</p></div>
               </article>
               <article class="cs-screen-card">
                 <div class="media media--screen cs-screen-media" data-project-id="spendly" data-media-slot="screen" data-fit="contain" style="--img: url('../assets/projects/spendly/screen-5.png')" data-lightbox="../assets/projects/spendly/screen-5.png" data-caption="Screen 05 — Investment Explorer"><img src="../assets/projects/spendly/screen-5.png" alt="Spendly Investment Explorer" loading="lazy" decoding="async" width="592" height="1200"></div>
-                <div class="cs-screen-body"><span class="screen-tag">Screen 05</span><h4>Investment Explorer</h4><p>Direct Buy Stocks, Trade, and Crypto overview cards helping first-time earners browse markets cleanly.</p></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 05</span><h4>Investment Explorer</h4><p>Clean, approachable portfolio hub showing total investment value, a multi-timeframe performance line chart (1D, 1W, 1M, 3M, 1Y, ALL), four primary actions (Buy Stocks, Deposit, Withdraw, Trade), and tabbed browsing across Stocks, ETFs, and Crypto.</p></div>
               </article>
               <article class="cs-screen-card">
-                <div class="media media--screen cs-screen-media" data-project-id="spendly" data-media-slot="screen" data-fit="contain" style="--img: url('../assets/projects/spendly/screen-6.png')" data-lightbox="../assets/projects/spendly/screen-6.png" data-caption="Screen 06 — Profile & Settings"><img src="../assets/projects/spendly/screen-6.png" alt="Spendly Profile and Settings" loading="lazy" decoding="async" width="592" height="1200"></div>
-                <div class="cs-screen-body"><span class="screen-tag">Screen 06</span><h4>Profile &amp; Account Summary</h4><p>User account details, linked balance snapshot, and core app preferences.</p></div>
+                <div class="media media--screen cs-screen-media" data-project-id="spendly" data-media-slot="screen" data-fit="contain" style="--img: url('../assets/projects/spendly/screen-6.png')" data-lightbox="../assets/projects/spendly/screen-6.png" data-caption="Screen 06 — Profile &amp; Account Summary"><img src="../assets/projects/spendly/screen-6.png" alt="Spendly Profile and Settings" loading="lazy" decoding="async" width="592" height="1200"></div>
+                <div class="cs-screen-body"><span class="screen-tag">Screen 06</span><h4>Profile &amp; Account Summary</h4><p>Consolidated personal hub combining an at-a-glance snapshot (Total Balance, Monthly Savings, 4 Active Goals) with clearly separated Account Settings (Profile Information, Security &amp; Privacy, Notification Preferences, Connected Accounts) and Financial Settings (Banking Details, Investment Preferences).</p></div>
               </article>
             </div>
           </section>
 
           <section class="cs-section gsap-reveal" id="system">
             <div class="cs-act-banner">
-              <div class="cs-act-label">Act V · 05 of 06 — Visual Identity System</div>
+              <div class="cs-act-label">Act V · 05 of 06 — Design System</div>
               <h2>Clean, light-first financial clarity.</h2>
-              <p class="cs-prose">High-legibility Light Mode (`#FFFFFF`) paired with Brand Blue (`#2C55DB`), Active Blue (`#4A72F5`), and clear semantic indicators in Inter for effortless daytime and night check-ins.</p>
+              <p class="cs-prose">Spendly uses a high-legibility Light Mode (#FFFFFF) interface anchored by Brand Blue (#2C55DB) and Active Blue (#4A72F5) to convey banking-grade trust and calm readability, paired with Success Green (#50DC82) and Alert Coral (#FF6E6E) for instant positive/negative financial signals. Typography is set in Inter, chosen for its crisp tabular numerals and legibility across dense currency figures and mobile cards.</p>
             </div>
             <div class="cs-swatches">
-              <button type="button" class="cs-swatch" data-copy="#2C55DB"><div class="cs-swatch-color" style="background:#2C55DB;"></div><div class="cs-swatch-info"><strong>Brand Blue</strong><span>#2C55DB</span></div></button>
-              <button type="button" class="cs-swatch" data-copy="#4A72F5"><div class="cs-swatch-color" style="background:#4A72F5;"></div><div class="cs-swatch-info"><strong>Active Blue</strong><span>#4A72F5</span></div></button>
-              <button type="button" class="cs-swatch" data-copy="#FFFFFF"><div class="cs-swatch-color" style="background:#FFFFFF;"></div><div class="cs-swatch-info"><strong>App Surface</strong><span>#FFFFFF</span></div></button>
-              <button type="button" class="cs-swatch" data-copy="#50DC82"><div class="cs-swatch-color" style="background:#50DC82;"></div><div class="cs-swatch-info"><strong>Success</strong><span>#50DC82</span></div></button>
-              <button type="button" class="cs-swatch" data-copy="#FF6E6E"><div class="cs-swatch-color" style="background:#FF6E6E;"></div><div class="cs-swatch-info"><strong>Alert</strong><span>#FF6E6E</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#2C55DB"><div class="cs-swatch-color" style="background:#2C55DB;"></div><div class="cs-swatch-info"><strong>Brand Blue</strong><span>#2C55DB — Primary balance cards, active nav bar, and key CTAs</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#4A72F5"><div class="cs-swatch-color" style="background:#4A72F5;"></div><div class="cs-swatch-info"><strong>Active Blue</strong><span>#4A72F5 — Interactive highlights and chart accents</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#FFFFFF"><div class="cs-swatch-color" style="background:#FFFFFF;"></div><div class="cs-swatch-info"><strong>App Surface</strong><span>#FFFFFF — Clean light-mode canvas for clear daytime and evening scanning</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#50DC82"><div class="cs-swatch-color" style="background:#50DC82;"></div><div class="cs-swatch-info"><strong>Success</strong><span>#50DC82 — Positive monthly deltas, portfolio gains, and on-track savings indicators</span></div></button>
+              <button type="button" class="cs-swatch" data-copy="#FF6E6E"><div class="cs-swatch-color" style="background:#FF6E6E;"></div><div class="cs-swatch-info"><strong>Alert</strong><span>#FF6E6E — Negative deltas and spending caution signals</span></div></button>
             </div>
           </section>
 
@@ -178,9 +180,9 @@
               <h2>What Spendly taught me.</h2>
             </div>
             <div class="cs-cards-3">
-              <div class="cs-card"><span class="cs-card-num">01</span><h3>Product Decision &gt; UI Polish</h3><p>Automating transaction sync upstream solves what no form redesign can fix.</p></div>
-              <div class="cs-card"><span class="cs-card-num">02</span><h3>Trust Precedes Sync</h3><p>In fintech, clarity on account connections determines whether a user finishes onboarding.</p></div>
-              <div class="cs-card"><span class="cs-card-num">03</span><h3>Consistent Arithmetic Matters</h3><p>Clear budget math and localized Indian bank options are essential for everyday user confidence.</p></div>
+              <div class="cs-card"><span class="cs-card-num">01</span><h3>Product Decision &gt; UI Polish</h3><p>Automating transaction capture upstream through bank sync solves a retention problem that no amount of manual-entry form polish can fix.</p></div>
+              <div class="cs-card"><span class="cs-card-num">02</span><h3>Trust Precedes Sync</h3><p>In personal finance, how clearly you structure the account-connection step and privacy controls determines whether a user ever reaches the dashboard.</p></div>
+              <div class="cs-card"><span class="cs-card-num">03</span><h3>Data Realism &amp; Localization Matter</h3><p>Designing a FinTech prototype taught me that realistic arithmetic, localized Indian bank directories, and consistent account figures across screens are essential for building user confidence—and would be my immediate priorities alongside moderated usability testing in a V2 iteration.</p></div>
             </div>
             <div class="cs-next-bar">
               <a href="fruitice.html" class="cs-next-card"><span>Previous Case Study</span><strong>← FruitIce</strong></a>
