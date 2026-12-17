@@ -21,47 +21,47 @@
     const heroEls = document.querySelectorAll('.gsap-hero');
     if (heroEls.length) {
       gsap.from(heroEls, {
-        y: 12,
-        duration: 0.35,
-        stagger: 0.04,
+        y: 8,
+        duration: 0.22,
+        stagger: 0.03,
         ease: 'power2.out',
         clearProps: 'transform'
       });
     }
 
-    /* 2. Scroll-triggered Reveals (immediateRender: false keeps content safe) */
+    /* 2. Scroll-triggered Reveals (fast <250ms reveal, immediateRender: false) */
     const revealEls = document.querySelectorAll('.gsap-reveal');
     revealEls.forEach((el) => {
       gsap.from(el, {
-        y: 24,
+        y: 12,
         opacity: 0,
-        duration: 0.55,
-        ease: 'power3.out',
+        duration: 0.22,
+        ease: 'power2.out',
         immediateRender: false,
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 88%',
+          start: 'top 92%',
           once: true
         }
       });
     });
 
-    /* 3. Staggered Card Grids (skip hero KPI bars so KPIs stay opacity: 1 at load) */
-    document.querySelectorAll('.gsap-stagger-group:not(.cs-metrics-bar)').forEach((group) => {
+    /* 3. Staggered Card Grids (skip above-the-fold hero KPI bars so KPIs stay opacity: 1 at load) */
+    document.querySelectorAll('.gsap-stagger-group:not(.cs-metrics-bar):not(.stats-strip)').forEach((group) => {
       const items = group.querySelectorAll('.gsap-stagger-item');
       if (!items.length) return;
       gsap.from(items, {
-        y: 24,
+        y: 14,
         opacity: 0,
-        duration: 0.5,
-        stagger: 0.06,
-        ease: 'power3.out',
+        duration: 0.24,
+        stagger: 0.04,
+        ease: 'power2.out',
         immediateRender: false,
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: group,
-          start: 'top 86%',
+          start: 'top 92%',
           once: true
         }
       });

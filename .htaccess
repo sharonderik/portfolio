@@ -3,6 +3,34 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^portfolio/?$ / [R=301,L]
+  RewriteRule ^all-projects/?$ /projects.html [R=301,L]
+  RewriteRule ^web-concepts/?$ /web-concepts.html [R=301,L]
+  RewriteRule ^crowdfix/?$ /case-studies/crowdfix.html [R=301,L]
+  RewriteRule ^crowdfix-2/?$ /case-studies/crowdfix.html [R=301,L]
+  RewriteRule ^scrapx-3/?$ /case-studies/scrapx.html [R=301,L]
+  RewriteRule ^scrapx/?$ /case-studies/scrapx.html [R=301,L]
+  RewriteRule ^spendly/?$ /case-studies/spendly.html [R=301,L]
+  RewriteRule ^fruitice-2/?$ /case-studies/fruitice.html [R=301,L]
+  RewriteRule ^fruitice/?$ /case-studies/fruitice.html [R=301,L]
+  RewriteRule ^califit-2/?$ /case-studies/califit.html [R=301,L]
+  RewriteRule ^califit/?$ /case-studies/califit.html [R=301,L]
+  RewriteRule ^viewly-2/?$ /case-studies/viewly.html [R=301,L]
+  RewriteRule ^viewly/?$ /case-studies/viewly.html [R=301,L]
+  RewriteRule ^student-dashboard-2/?$ /case-studies/student-dashboard.html [R=301,L]
+  RewriteRule ^student-dashboard/?$ /case-studies/student-dashboard.html [R=301,L]
+  RewriteRule ^lifetrack-2/?$ /case-studies/lifetrack.html [R=301,L]
+  RewriteRule ^lifetrack/?$ /case-studies/lifetrack.html [R=301,L]
+  RewriteRule ^zestzero-2/?$ /case-studies/zestzero.html [R=301,L]
+  RewriteRule ^zestzero/?$ /case-studies/zestzero.html [R=301,L]
+  RewriteRule ^loadgo/?$ /case-studies/loadgo.html [R=301,L]
+  RewriteRule ^flowsight/?$ /case-studies/flowsight.html [R=301,L]
+  RewriteRule ^cinelux/?$ /web-concepts.html#cinelux [R=301,NE,L]
+  RewriteRule ^stonecraft/?$ /web-concepts.html#stonecraft [R=301,NE,L]
+  RewriteRule ^renorevive/?$ /web-concepts.html#renorevive [R=301,NE,L]
+  RewriteRule ^velvet-bean/?$ /web-concepts.html#velvetbean [R=301,NE,L]
+  RewriteRule ^eventora/?$ /web-concepts.html#eventora [R=301,NE,L]
+  RewriteRule ^infintic/?$ /web-concepts.html#infinitic [R=301,NE,L]
+  RewriteRule ^sharonderiknew/?$ /home.html [R=301,L]
 </IfModule>
 
 <IfModule mod_deflate.c>
@@ -22,6 +50,9 @@ DirectoryIndex index.html
 </IfModule>
 
 <IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
   <FilesMatch "\.(css|js|png|jpg|jpeg|webp|svg|pdf)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>

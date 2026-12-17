@@ -206,9 +206,19 @@
 
   if (filterTabs.length && filterCards.length) {
     filterTabs.forEach((tab) => {
+      tab.setAttribute('aria-pressed', tab.classList.contains('is-active') ? 'true' : 'false');
+    });
+    if (filterCountEl) {
+      filterCountEl.setAttribute('aria-live', 'polite');
+    }
+    filterTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const target = tab.getAttribute('data-filter');
-        filterTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+        filterTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
 
         let visible = 0;
         filterCards.forEach((card) => {
@@ -239,6 +249,7 @@
     if (!lightbox) return;
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
+    if (lightboxImg) lightboxImg.removeAttribute('src');
     document.body.style.overflow = '';
   }
 

@@ -379,7 +379,7 @@ export const PROJECTS_DATA = [
   {
     id: 'stonecraft',
     index: '12',
-    title: 'Stonecraft',
+    title: 'StoneCraft',
     subtitle: 'Construction & Engineering Website',
     category: 'web',
     accent: '#F59E0B',

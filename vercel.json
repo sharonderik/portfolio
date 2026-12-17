@@ -1,43 +1,90 @@
 {
   "cleanUrls": false,
   "redirects": [
-    {
-      "source": "/portfolio",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/portfolio/",
-      "destination": "/",
-      "permanent": true
-    }
+    { "source": "/portfolio", "destination": "/", "permanent": true },
+    { "source": "/portfolio/", "destination": "/", "permanent": true },
+    { "source": "/all-projects", "destination": "/projects.html", "permanent": true },
+    { "source": "/all-projects/", "destination": "/projects.html", "permanent": true },
+    { "source": "/web-concepts", "destination": "/web-concepts.html", "permanent": true },
+    { "source": "/web-concepts/", "destination": "/web-concepts.html", "permanent": true },
+    { "source": "/crowdfix", "destination": "/case-studies/crowdfix.html", "permanent": true },
+    { "source": "/crowdfix/", "destination": "/case-studies/crowdfix.html", "permanent": true },
+    { "source": "/crowdfix-2", "destination": "/case-studies/crowdfix.html", "permanent": true },
+    { "source": "/crowdfix-2/", "destination": "/case-studies/crowdfix.html", "permanent": true },
+    { "source": "/scrapx-3", "destination": "/case-studies/scrapx.html", "permanent": true },
+    { "source": "/scrapx-3/", "destination": "/case-studies/scrapx.html", "permanent": true },
+    { "source": "/scrapx", "destination": "/case-studies/scrapx.html", "permanent": true },
+    { "source": "/scrapx/", "destination": "/case-studies/scrapx.html", "permanent": true },
+    { "source": "/spendly", "destination": "/case-studies/spendly.html", "permanent": true },
+    { "source": "/spendly/", "destination": "/case-studies/spendly.html", "permanent": true },
+    { "source": "/fruitice-2", "destination": "/case-studies/fruitice.html", "permanent": true },
+    { "source": "/fruitice-2/", "destination": "/case-studies/fruitice.html", "permanent": true },
+    { "source": "/fruitice", "destination": "/case-studies/fruitice.html", "permanent": true },
+    { "source": "/fruitice/", "destination": "/case-studies/fruitice.html", "permanent": true },
+    { "source": "/califit-2", "destination": "/case-studies/califit.html", "permanent": true },
+    { "source": "/califit-2/", "destination": "/case-studies/califit.html", "permanent": true },
+    { "source": "/califit", "destination": "/case-studies/califit.html", "permanent": true },
+    { "source": "/califit/", "destination": "/case-studies/califit.html", "permanent": true },
+    { "source": "/viewly-2", "destination": "/case-studies/viewly.html", "permanent": true },
+    { "source": "/viewly-2/", "destination": "/case-studies/viewly.html", "permanent": true },
+    { "source": "/viewly", "destination": "/case-studies/viewly.html", "permanent": true },
+    { "source": "/viewly/", "destination": "/case-studies/viewly.html", "permanent": true },
+    { "source": "/student-dashboard-2", "destination": "/case-studies/student-dashboard.html", "permanent": true },
+    { "source": "/student-dashboard-2/", "destination": "/case-studies/student-dashboard.html", "permanent": true },
+    { "source": "/student-dashboard", "destination": "/case-studies/student-dashboard.html", "permanent": true },
+    { "source": "/student-dashboard/", "destination": "/case-studies/student-dashboard.html", "permanent": true },
+    { "source": "/lifetrack-2", "destination": "/case-studies/lifetrack.html", "permanent": true },
+    { "source": "/lifetrack-2/", "destination": "/case-studies/lifetrack.html", "permanent": true },
+    { "source": "/lifetrack", "destination": "/case-studies/lifetrack.html", "permanent": true },
+    { "source": "/lifetrack/", "destination": "/case-studies/lifetrack.html", "permanent": true },
+    { "source": "/zestzero-2", "destination": "/case-studies/zestzero.html", "permanent": true },
+    { "source": "/zestzero-2/", "destination": "/case-studies/zestzero.html", "permanent": true },
+    { "source": "/zestzero", "destination": "/case-studies/zestzero.html", "permanent": true },
+    { "source": "/zestzero/", "destination": "/case-studies/zestzero.html", "permanent": true },
+    { "source": "/loadgo", "destination": "/case-studies/loadgo.html", "permanent": true },
+    { "source": "/loadgo/", "destination": "/case-studies/loadgo.html", "permanent": true },
+    { "source": "/flowsight", "destination": "/case-studies/flowsight.html", "permanent": true },
+    { "source": "/flowsight/", "destination": "/case-studies/flowsight.html", "permanent": true },
+    { "source": "/cinelux", "destination": "/web-concepts.html#cinelux", "permanent": true },
+    { "source": "/cinelux/", "destination": "/web-concepts.html#cinelux", "permanent": true },
+    { "source": "/stonecraft", "destination": "/web-concepts.html#stonecraft", "permanent": true },
+    { "source": "/stonecraft/", "destination": "/web-concepts.html#stonecraft", "permanent": true },
+    { "source": "/renorevive", "destination": "/web-concepts.html#renorevive", "permanent": true },
+    { "source": "/renorevive/", "destination": "/web-concepts.html#renorevive", "permanent": true },
+    { "source": "/velvet-bean", "destination": "/web-concepts.html#velvetbean", "permanent": true },
+    { "source": "/velvet-bean/", "destination": "/web-concepts.html#velvetbean", "permanent": true },
+    { "source": "/eventora", "destination": "/web-concepts.html#eventora", "permanent": true },
+    { "source": "/eventora/", "destination": "/web-concepts.html#eventora", "permanent": true },
+    { "source": "/infintic", "destination": "/web-concepts.html#infinitic", "permanent": true },
+    { "source": "/infintic/", "destination": "/web-concepts.html#infinitic", "permanent": true },
+    { "source": "/sharonderiknew", "destination": "/home.html", "permanent": true },
+    { "source": "/sharonderiknew/", "destination": "/home.html", "permanent": true }
   ],
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
       "source": "/css/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=2592000"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
       ]
     },
     {
       "source": "/js/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=2592000"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
       ]
     }
   ]
