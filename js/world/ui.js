@@ -220,8 +220,8 @@ export class WorldUI {
       <div class="panel-tags">${skillsHtml}</div>
       <div class="panel-grid-2">${statsHtml}</div>
       <div class="panel-actions">
-        <a href="home.html" class="btn btn-primary">View Classic 2D Portfolio →</a>
-        <a href="projects.html" class="btn btn-secondary">All 18 Projects →</a>
+        <a href="/home" class="btn btn-primary">View Classic 2D Portfolio →</a>
+        <a href="/projects" class="btn btn-secondary">All 18 Projects →</a>
         <a href="${PORTFOLIO_PROFILE.resumeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" aria-label="Download Resume PDF">Resume PDF ↗</a>
       </div>
     `;
@@ -291,8 +291,8 @@ export class WorldUI {
       </div>
       <div class="panel-project-list" id="panelProjList">${renderList('all')}</div>
       <div class="panel-actions">
-        <a href="projects.html" class="btn btn-primary">Open Dedicated Projects Page ↗</a>
-        <a href="web-concepts.html" class="btn btn-secondary">Web Concepts Gallery ↗</a>
+        <a href="/projects" class="btn btn-primary">Open Dedicated Projects Page ↗</a>
+        <a href="/web-concepts" class="btn btn-secondary">Web Concepts Gallery ↗</a>
       </div>
     `;
 

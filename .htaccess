@@ -2,35 +2,53 @@ DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # 1. Strip .html externally from browser requests (no loop with THE_REQUEST)
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # 2. Legacy WordPress 301 redirects -> clean extensionless URLs
   RewriteRule ^portfolio/?$ / [R=301,L]
-  RewriteRule ^all-projects/?$ /projects.html [R=301,L]
-  RewriteRule ^web-concepts/?$ /web-concepts.html [R=301,L]
-  RewriteRule ^crowdfix/?$ /case-studies/crowdfix.html [R=301,L]
-  RewriteRule ^crowdfix-2/?$ /case-studies/crowdfix.html [R=301,L]
-  RewriteRule ^scrapx-3/?$ /case-studies/scrapx.html [R=301,L]
-  RewriteRule ^scrapx/?$ /case-studies/scrapx.html [R=301,L]
-  RewriteRule ^spendly/?$ /case-studies/spendly.html [R=301,L]
-  RewriteRule ^fruitice-2/?$ /case-studies/fruitice.html [R=301,L]
-  RewriteRule ^fruitice/?$ /case-studies/fruitice.html [R=301,L]
-  RewriteRule ^califit-2/?$ /case-studies/califit.html [R=301,L]
-  RewriteRule ^califit/?$ /case-studies/califit.html [R=301,L]
-  RewriteRule ^viewly-2/?$ /case-studies/viewly.html [R=301,L]
-  RewriteRule ^viewly/?$ /case-studies/viewly.html [R=301,L]
-  RewriteRule ^student-dashboard-2/?$ /case-studies/student-dashboard.html [R=301,L]
-  RewriteRule ^student-dashboard/?$ /case-studies/student-dashboard.html [R=301,L]
-  RewriteRule ^lifetrack-2/?$ /case-studies/lifetrack.html [R=301,L]
-  RewriteRule ^lifetrack/?$ /case-studies/lifetrack.html [R=301,L]
-  RewriteRule ^zestzero-2/?$ /case-studies/zestzero.html [R=301,L]
-  RewriteRule ^zestzero/?$ /case-studies/zestzero.html [R=301,L]
-  RewriteRule ^loadgo/?$ /case-studies/loadgo.html [R=301,L]
-  RewriteRule ^flowsight/?$ /case-studies/flowsight.html [R=301,L]
-  RewriteRule ^cinelux/?$ /web-concepts.html#cinelux [R=301,NE,L]
-  RewriteRule ^stonecraft/?$ /web-concepts.html#stonecraft [R=301,NE,L]
-  RewriteRule ^renorevive/?$ /web-concepts.html#renorevive [R=301,NE,L]
-  RewriteRule ^velvet-bean/?$ /web-concepts.html#velvetbean [R=301,NE,L]
-  RewriteRule ^eventora/?$ /web-concepts.html#eventora [R=301,NE,L]
-  RewriteRule ^infintic/?$ /web-concepts.html#infinitic [R=301,NE,L]
-  RewriteRule ^sharonderiknew/?$ /home.html [R=301,L]
+  RewriteRule ^all-projects/?$ /projects [R=301,L]
+  RewriteRule ^crowdfix/?$ /case-studies/crowdfix [R=301,L]
+  RewriteRule ^crowdfix-2/?$ /case-studies/crowdfix [R=301,L]
+  RewriteRule ^scrapx-3/?$ /case-studies/scrapx [R=301,L]
+  RewriteRule ^scrapx/?$ /case-studies/scrapx [R=301,L]
+  RewriteRule ^spendly/?$ /case-studies/spendly [R=301,L]
+  RewriteRule ^fruitice-2/?$ /case-studies/fruitice [R=301,L]
+  RewriteRule ^fruitice/?$ /case-studies/fruitice [R=301,L]
+  RewriteRule ^califit-2/?$ /case-studies/califit [R=301,L]
+  RewriteRule ^califit/?$ /case-studies/califit [R=301,L]
+  RewriteRule ^viewly-2/?$ /case-studies/viewly [R=301,L]
+  RewriteRule ^viewly/?$ /case-studies/viewly [R=301,L]
+  RewriteRule ^student-dashboard-2/?$ /case-studies/student-dashboard [R=301,L]
+  RewriteRule ^student-dashboard/?$ /case-studies/student-dashboard [R=301,L]
+  RewriteRule ^lifetrack-2/?$ /case-studies/lifetrack [R=301,L]
+  RewriteRule ^lifetrack/?$ /case-studies/lifetrack [R=301,L]
+  RewriteRule ^zestzero-2/?$ /case-studies/zestzero [R=301,L]
+  RewriteRule ^zestzero/?$ /case-studies/zestzero [R=301,L]
+  RewriteRule ^loadgo/?$ /case-studies/loadgo [R=301,L]
+  RewriteRule ^flowsight/?$ /case-studies/flowsight [R=301,L]
+  RewriteRule ^cinelux/?$ /web-concepts#cinelux [R=301,NE,L]
+  RewriteRule ^stonecraft/?$ /web-concepts#stonecraft [R=301,NE,L]
+  RewriteRule ^renorevive/?$ /web-concepts#renorevive [R=301,NE,L]
+  RewriteRule ^velvet-bean/?$ /web-concepts#velvet-bean [R=301,NE,L]
+  RewriteRule ^eventora/?$ /web-concepts#eventora [R=301,NE,L]
+  RewriteRule ^infintic/?$ /web-concepts#infinitic [R=301,NE,L]
+  RewriteRule ^sharonderiknew/?$ /home [R=301,L]
+  RewriteRule ^service/?$ /services [R=301,L]
+
+  # 3. Clean section routes -> internally serve home.html without changing URL
+  RewriteRule ^(about|featured|work|services|experience|contact)/?$ home.html [L]
+
+  # 4. Serve extensionless .html files seamlessly
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
 <IfModule mod_deflate.c>

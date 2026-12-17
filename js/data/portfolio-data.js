@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Sharon Derik — Complete Preserved Portfolio Data for 3D World
    Every heading, bio, stat, skill, service, timeline item, project, and link
    preserved verbatim from the existing portfolio.
@@ -197,7 +197,7 @@ export const PROJECTS_DATA = [
     description:
       'A civic-tech platform that empowers communities to report, track, and resolve local issues — turning public frustration into collective action. Real problems, real solutions, real impact.',
     tags: ['UI/UX Design', 'Mobile App', 'Figma', 'Case Study', 'Civic Tech'],
-    caseStudyUrl: 'case-studies/crowdfix.html',
+    caseStudyUrl: '/case-studies/crowdfix',
     prototypeUrl:
       'https://www.figma.com/proto/yjMFuoHBEfPLZ2ykzwbGb1/crowdfix-UI?page-id=0%3A1&node-id=29-8462&viewport=-9373%2C-3344%2C0.19&t=SQNoU711aNHlMCVK-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=29%3A8540',
     pedestalPos: [0, -49]
@@ -214,7 +214,7 @@ export const PROJECTS_DATA = [
     description:
       'A smart platform for buying and selling scrap materials easily, offering real-time pricing, doorstep pickup, and eco-friendly recycling solutions.',
     tags: ['UI/UX Design', 'Mobile App', 'Figma', 'Case Study'],
-    caseStudyUrl: 'case-studies/scrapx.html',
+    caseStudyUrl: '/case-studies/scrapx',
     prototypeUrl:
       'https://www.figma.com/proto/IDu4TfCkfBnP4r2vCJrDoc/ScrapX-UI?page-id=0%3A1&node-id=1-2&starting-point-node-id=1%3A2&t=nE4MEeRfIrvVRljF-1',
     pedestalPos: [-19, -56]
@@ -230,7 +230,7 @@ export const PROJECTS_DATA = [
     description:
       'A refreshing brand offering natural, fruit-based ice creams and desserts — made with real flavors for a healthy and delicious treat.',
     tags: ['UI Design', 'Figma', 'Case Study'],
-    caseStudyUrl: 'case-studies/fruitice.html',
+    caseStudyUrl: '/case-studies/fruitice',
     prototypeUrl:
       'https://www.figma.com/proto/raEBQhFgD07Ye3qb94PAUz/FruitIce?page-id=0%3A1&node-id=536-738&viewport=-2036%2C1631%2C0.24&t=BNjauUuvSCam7JhZ-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=62%3A93',
     pedestalPos: [-19, -68]
@@ -246,7 +246,7 @@ export const PROJECTS_DATA = [
     description:
       'AI-powered app for smart expense tracking, budgeting, and investment advice — your financial co-pilot.',
     tags: ['UI/UX Design', 'AI App', 'Figma'],
-    caseStudyUrl: 'case-studies/spendly.html',
+    caseStudyUrl: '/case-studies/spendly',
     prototypeUrl:
       'https://www.figma.com/proto/E1GykIlQq2DyaHQMX1FRJk/Spendly?page-id=0%3A1&node-id=70-1987&scaling=scale-down&content-scaling=fixed&starting-point-node-id=4%3A26&show-proto-sidebar=1',
     pedestalPos: [-19, -80]
@@ -262,7 +262,7 @@ export const PROJECTS_DATA = [
     description:
       'CaliFit is a calisthenics training app that delivers personalized bodyweight workouts with progress tracking to help users build strength and consistency.',
     tags: ['Mobile UI', 'Figma', 'Case Study'],
-    caseStudyUrl: 'case-studies/califit.html',
+    caseStudyUrl: '/case-studies/califit',
     prototypeUrl:
       'https://www.figma.com/proto/d8a2x9OtEuNmn6804KBiNk/Untitled?page-id=0%3A1&node-id=33-506&viewport=-2560%2C-543%2C0.37&t=0AAMN8iNsZk5GkRh-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A2',
     pedestalPos: [-9, -84]
@@ -278,7 +278,7 @@ export const PROJECTS_DATA = [
     description:
       'Personalized OTT platform offering seamless discovery, AI recommendations, and contextual viewing.',
     tags: ['UI/UX Design', 'Figma', 'Case Study'],
-    caseStudyUrl: 'case-studies/viewly.html',
+    caseStudyUrl: '/case-studies/viewly',
     prototypeUrl:
       'https://www.figma.com/proto/FXCjyAcTlHV9oGkdb3Kfoc/Untitled?page-id=0%3A1&node-id=1-2&viewport=214%2C526%2C0.44&t=NO67e1WtZBVstJ9Y-1&scaling=min-zoom&content-scaling=fixed',
     pedestalPos: [19, -56]
@@ -294,7 +294,7 @@ export const PROJECTS_DATA = [
     description:
       'Simple, elegant platform to manage courses, assignments, and grades in one unified interface.',
     tags: ['UI/UX Design', 'Dashboard UI', 'Figma'],
-    caseStudyUrl: 'case-studies/student-dashboard.html',
+    caseStudyUrl: '/case-studies/student-dashboard',
     prototypeUrl:
       'https://www.figma.com/proto/eZc6AFZVXeFxbXgOqdFffZ/Dashboard?page-id=0%3A1&node-id=1-604&viewport=395%2C90%2C0.08&t=PAJar4ZJ2sX4oVix-1&scaling=contain&content-scaling=fixed',
     pedestalPos: [19, -68]
@@ -310,7 +310,7 @@ export const PROJECTS_DATA = [
     description:
       'A unified digital dashboard that brings together habit tracking, goal setting, journaling, and life analytics — designed to help users take control of every dimension of their life.',
     tags: ['UI/UX Design', 'Mobile App', 'Dashboard UI', 'Figma'],
-    caseStudyUrl: 'case-studies/lifetrack.html',
+    caseStudyUrl: '/case-studies/lifetrack',
     prototypeUrl: '',
     pedestalPos: [19, -80]
   },
@@ -325,7 +325,7 @@ export const PROJECTS_DATA = [
     description:
       'A bold, zero-waste lifestyle brand and app concept designed around sustainable living — helping users track, reduce, and celebrate their environmental impact.',
     tags: ['UI/UX Design', 'Brand Identity', 'Mobile App', 'Figma'],
-    caseStudyUrl: 'case-studies/zestzero.html',
+    caseStudyUrl: '/case-studies/zestzero',
     prototypeUrl:
       'https://www.figma.com/proto/khUUuNiKwiZpCMawWtHp7c/Untitled?page-id=0%3A1&node-id=0-139&viewport=198%2C228%2C0.19&t=TcWNNUuuGyZy4gW7-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=0%3A3',
     pedestalPos: [9, -84]
@@ -341,7 +341,7 @@ export const PROJECTS_DATA = [
     description:
       'Mobile logistics platform designed to simplify goods transportation for shop owners and manufacturers.',
     tags: ['Logistics', 'B2B Mobile', 'Figma', 'Case Study'],
-    caseStudyUrl: 'case-studies/loadgo.html',
+    caseStudyUrl: '/case-studies/loadgo',
     prototypeUrl:
       'https://www.figma.com/proto/qHA1T0KN4wvake6yW2lhUY/Loadgo-main-UI?page-id=0%3A1&node-id=1-3799&viewport=479%2C22%2C0.07&t=nfN3msImNSJR8uL6-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1%3A555',
     pedestalPos: [-9, -63]
@@ -357,7 +357,7 @@ export const PROJECTS_DATA = [
     description:
       'Sustainable Resource Analytics Dashboard — data-rich design built for clarity and daily insight.',
     tags: ['SaaS Dashboard', 'Analytics', 'Figma', 'Case Study'],
-    caseStudyUrl: 'case-studies/flowsight.html',
+    caseStudyUrl: '/case-studies/flowsight',
     prototypeUrl:
       'https://www.figma.com/proto/TTpCO11P9ttNhqkdxNK9Ry/Untitled?page-id=0%3A1&node-id=1-2&viewport=-875%2C97%2C0.13&t=oW17MhffxUKmtp3z-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2',
     pedestalPos: [9, -63]
@@ -373,7 +373,7 @@ export const PROJECTS_DATA = [
     description:
       'A sleek movie ticket booking platform offering smooth seat selection, real-time schedules, and a seamless booking experience built for modern cinema lovers.',
     tags: ['Web Design', 'Booking UI', 'WordPress'],
-    caseStudyUrl: 'web-concepts.html#cinelux',
+    caseStudyUrl: '/web-concepts#cinelux',
     prototypeUrl: ''
   },
   {
@@ -387,7 +387,7 @@ export const PROJECTS_DATA = [
     description:
       'Modern construction website UI highlighting projects and services with clean, professional design.',
     tags: ['Web Design', 'Corporate', 'Figma'],
-    caseStudyUrl: 'web-concepts.html#stonecraft',
+    caseStudyUrl: '/web-concepts#stonecraft',
     prototypeUrl: ''
   },
   {
@@ -401,7 +401,7 @@ export const PROJECTS_DATA = [
     description:
       'Modern renovation service website focused on showcasing projects and building trust with clean design.',
     tags: ['Web Design', 'Service Brand', 'WordPress'],
-    caseStudyUrl: 'web-concepts.html#renorevive',
+    caseStudyUrl: '/web-concepts#renorevive',
     prototypeUrl: ''
   },
   {
@@ -415,7 +415,7 @@ export const PROJECTS_DATA = [
     description:
       'Cozy café website UI reflecting warmth, flavor, and ambiance through elegant visuals and smooth navigation.',
     tags: ['Café Brand', 'Web Design', 'WordPress'],
-    caseStudyUrl: 'web-concepts.html#velvet-bean',
+    caseStudyUrl: '/web-concepts#velvet-bean',
     prototypeUrl: ''
   },
   {
@@ -429,7 +429,7 @@ export const PROJECTS_DATA = [
     description:
       'Modern event management website simplifying planning, promotion, and booking with elegant design.',
     tags: ['Events', 'Web Design', 'WordPress'],
-    caseStudyUrl: 'web-concepts.html#eventora',
+    caseStudyUrl: '/web-concepts#eventora',
     prototypeUrl: ''
   },
   {
@@ -443,7 +443,7 @@ export const PROJECTS_DATA = [
     description:
       'Analogue & smartwatch landing page focused on clarity, horological craft, bestseller curation, and brand identity.',
     tags: ['E-Commerce', 'Luxury UI', 'Web Design'],
-    caseStudyUrl: 'web-concepts.html#infinitic',
+    caseStudyUrl: '/web-concepts#infinitic',
     prototypeUrl: ''
   },
   {
@@ -457,7 +457,7 @@ export const PROJECTS_DATA = [
     description:
       'Zero-waste cooking kit brand promoting sustainable living with eco-friendly packaging and planet-friendly recipes.',
     tags: ['Eco Brand', 'Web Prototype', 'Figma'],
-    caseStudyUrl: 'web-concepts.html#zestzero-web',
+    caseStudyUrl: '/web-concepts#zestzero-web',
     prototypeUrl: 'https://www.figma.com/proto/R5ktBBW3uHLVyVsi9TUW0G/Untitled?page-id=0%3A1&node-id=1-2'
   }
 ];

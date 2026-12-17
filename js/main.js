@@ -336,6 +336,7 @@
       }
     });
 
+    const isHomePage = Boolean(document.getElementById('featured') && document.getElementById('work'));
     const isSubdir = window.location.pathname.indexOf('/case-studies/') !== -1;
     const jsonUrl = isSubdir ? '../content.json' : 'content.json';
     fetch(jsonUrl)
@@ -353,9 +354,9 @@
           if (slot === 'hero' && entry.heroFit) fit = entry.heroFit;
           else if (slot === 'screen' && entry.screenFit) fit = entry.screenFit;
           else if (slot === 'card') {
-            if (isSubdir === false && window.location.pathname.endsWith('home.html') && pid === 'crowdfix' && entry.featuredFit) {
+            if (isHomePage && pid === 'crowdfix' && entry.featuredFit) {
               fit = entry.featuredFit;
-            } else if (isSubdir === false && window.location.pathname.endsWith('home.html') && pid === 'scrapx' && entry.homeCardFit) {
+            } else if (isHomePage && pid === 'scrapx' && entry.homeCardFit) {
               fit = entry.homeCardFit;
             } else if (entry.cardFit) {
               fit = entry.cardFit;
@@ -365,5 +366,80 @@
         });
       })
       .catch(() => {});
+  }
+
+  /* 12. Clean Section URL Routing on /home (/services, /about, /work, /contact) */
+  const isHomePageRoute = Boolean(document.getElementById('featured') && document.getElementById('work'));
+  if (isHomePageRoute && window.location.protocol !== 'file:') {
+    const sectionRouteMap = {
+      '/home': 'hero',
+      '/about': 'about',
+      '/featured': 'featured',
+      '/work': 'work',
+      '/services': 'services',
+      '/service': 'services',
+      '/experience': 'experience',
+      '/contact': 'contact'
+    };
+    const hashToRoute = {
+      '#hero': '/home',
+      '#about': '/about',
+      '#featured': '/featured',
+      '#work': '/work',
+      '#services': '/services',
+      '#experience': '/experience',
+      '#contact': '/contact'
+    };
+    const cleanPath = (window.location.pathname || '/home').replace(/\.html$/i, '').replace(/\/+$/, '') || '/home';
+    const initialSectionId = sectionRouteMap[cleanPath];
+
+    if (initialSectionId && initialSectionId !== 'hero') {
+      const targetSection = document.getElementById(initialSectionId);
+      if (targetSection) {
+        requestAnimationFrame(() => {
+          const offset = header ? header.offsetHeight + 16 : 84;
+          const top = Math.max(0, targetSection.getBoundingClientRect().top + window.scrollY - offset);
+          window.scrollTo({ top, behavior: 'auto' });
+        });
+      }
+      if (cleanPath === '/service') {
+        window.history.replaceState(null, '', '/services');
+      }
+    } else if (window.location.pathname.endsWith('.html')) {
+      const targetHash = window.location.hash;
+      const mapped = targetHash && hashToRoute[targetHash] ? hashToRoute[targetHash] : '/home';
+      window.history.replaceState(null, '', mapped);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const hash = anchor.getAttribute('href');
+        const nextRoute = hash ? hashToRoute[hash] : null;
+        if (!nextRoute) return;
+        const targetEl = document.querySelector(hash);
+        if (!targetEl) return;
+        e.preventDefault();
+        const offset = header ? header.offsetHeight + 16 : 84;
+        const top = hash === '#hero' ? 0 : Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - offset);
+        window.scrollTo({ top, behavior: 'smooth' });
+        window.history.replaceState(null, '', nextRoute);
+      });
+    });
+
+    const trackedIds = ['hero', 'about', 'featured', 'work', 'services', 'experience', 'contact'];
+    const trackedEls = trackedIds.map((id) => document.getElementById(id)).filter(Boolean);
+    if (trackedEls.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const nextRoute = hashToRoute['#' + entry.target.id];
+            if (nextRoute && window.location.pathname !== nextRoute) {
+              window.history.replaceState(null, '', nextRoute);
+            }
+          }
+        });
+      }, { rootMargin: '-38% 0px -52% 0px', threshold: 0 });
+      trackedEls.forEach((el) => observer.observe(el));
+    }
   }
 })();

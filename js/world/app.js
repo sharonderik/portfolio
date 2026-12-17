@@ -37,7 +37,7 @@ import { WorldUI } from './ui.js';
   const showFallback = () => {
     window.__WORLD_READY = true;
     try {
-      window.location.replace('home.html');
+      window.location.replace('/home');
     } catch {
       if (fallbackEl) fallbackEl.classList.add('is-visible');
       if (loaderOverlay) loaderOverlay.classList.add('is-hidden');

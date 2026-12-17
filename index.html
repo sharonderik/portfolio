@@ -59,7 +59,7 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="home.html">View Classic 2D Portfolio (Keyboard &amp; Screen Reader Accessible)</a>
+  <a class="skip-link" href="/home">View Classic 2D Portfolio (Keyboard &amp; Screen Reader Accessible)</a>
 
   <!-- Minimal Auto-Dismissing Preloader -->
   <div class="loader-overlay" id="loaderOverlay" aria-live="polite">
@@ -110,7 +110,7 @@
         </button>
         <button type="button" class="hud-icon-btn" id="hudResetBtn" aria-label="Reset hovercraft to Home Plaza (Shortcut: R)" title="Reset hovercraft position (R)">↺ <span class="hud-btn-label">Reset</span></button>
         <button type="button" class="hud-icon-btn" id="hudPauseBtn" aria-label="Pause 3D simulation (Shortcut: Escape)" title="Pause simulation (Esc)">⏸ <span class="hud-btn-label">Pause</span></button>
-        <a href="home.html" class="hud-icon-btn" aria-label="View Classic 2D Portfolio" title="View Classic 2D Portfolio">2D <span class="hud-btn-label">View </span>↗</a>
+        <a href="/home" class="hud-icon-btn" aria-label="View Classic 2D Portfolio" title="View Classic 2D Portfolio">2D <span class="hud-btn-label">View </span>↗</a>
       </div>
     </header>
 
@@ -171,8 +171,8 @@
       </div>
       <div class="lh-actions">
         <button type="button" class="btn btn-primary" id="flyExploreBtn" aria-label="Dismiss welcome card and fly hovercraft with WASD">Explore 3D World (WASD) →</button>
-        <a href="projects.html" class="btn btn-secondary">All 18 Projects</a>
-        <a href="home.html" class="btn btn-ghost">View Classic 2D Portfolio</a>
+        <a href="/projects" class="btn btn-secondary">All 18 Projects</a>
+        <a href="/home" class="btn btn-ghost">View Classic 2D Portfolio</a>
       </div>
     </section>
 
@@ -182,9 +182,9 @@
         <h2 style="font-family:var(--font-display);font-size:2.4rem;margin-bottom:12px;">Sharon Derik — UI/UX &amp; Product Designer</h2>
         <p class="panel-prose">WebGL 3D rendering is unavailable on this browser/device. You can explore the complete portfolio directly below:</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 32px;">
-          <a href="home.html" class="btn btn-primary">View Classic 2D Portfolio →</a>
-          <a href="projects.html" class="btn btn-secondary">Explore All 18 Projects →</a>
-          <a href="web-concepts.html" class="btn btn-secondary">Web Design Concepts ↗</a>
+          <a href="/home" class="btn btn-primary">View Classic 2D Portfolio →</a>
+          <a href="/projects" class="btn btn-secondary">Explore All 18 Projects →</a>
+          <a href="/web-concepts" class="btn btn-secondary">Web Design Concepts ↗</a>
           <a href="assets/docs/Sharon_Derik_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="Download Resume PDF">Download Resume PDF ↗</a>
         </div>
         <div class="panel-card">
@@ -228,8 +228,8 @@
       <p class="panel-prose">Resume exploring the 3D islands or switch to the classic 2D portfolio, projects directory, and resume.</p>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;">
         <button type="button" class="btn btn-primary" id="resumeBtn">Resume 3D World →</button>
-        <a href="home.html" class="btn btn-secondary">View Classic 2D Portfolio ↗</a>
-        <a href="projects.html" class="btn btn-secondary">All 18 Projects Directory ↗</a>
+        <a href="/home" class="btn btn-secondary">View Classic 2D Portfolio ↗</a>
+        <a href="/projects" class="btn btn-secondary">All 18 Projects Directory ↗</a>
         <a href="assets/docs/Sharon_Derik_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" aria-label="Download Resume PDF">Download Resume PDF ↗</a>
       </div>
     </div>
@@ -240,7 +240,7 @@
   <!-- Low-FPS 2D Switch Banner (only shown if sustained performance is poor) -->
   <div class="perf-banner" id="perfBanner" role="status" aria-live="polite">
     <span>Running slowly on this device?</span>
-    <a href="home.html" class="perf-banner-link">Switch to 2D Portfolio →</a>
+    <a href="/home" class="perf-banner-link">Switch to 2D Portfolio →</a>
     <button type="button" class="perf-banner-close" id="perfBannerClose" aria-label="Dismiss performance notice">×</button>
   </div>
 
@@ -255,7 +255,7 @@
 
       function open2DPortfolio() {
         try {
-          window.location.replace('home.html');
+          window.location.replace('/home');
         } catch (e) {
           if (loader) loader.classList.add('is-hidden');
           if (fallback) fallback.classList.add('is-visible');
@@ -297,6 +297,6 @@
     })();
   </script>
 
-  <script type="module" src="js/world/app.js" onerror="window.location.replace('home.html')"></script>
+  <script type="module" src="js/world/app.js" onerror="window.location.replace('/home')"></script>
 </body>
 </html>
