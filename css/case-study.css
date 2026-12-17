@@ -1605,6 +1605,39 @@
   line-height: 1.5;
 }
 
+.cs-screen-meta-list {
+  list-style: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 7px;
+}
+
+.cs-screen-meta-list li {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.cs-screen-meta-list strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.cs-subgrid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (max-width: 720px) {
+  .cs-subgrid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .cs-eval-list {
   display: grid;
   gap: 12px;
