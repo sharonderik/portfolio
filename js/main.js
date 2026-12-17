@@ -368,78 +368,33 @@
       .catch(() => {});
   }
 
-  /* 12. Clean Section URL Routing on /home (/services, /about, /work, /contact) */
+  /* 12. Clean anchor scrolling & legacy .html URL normalization on /home */
   const isHomePageRoute = Boolean(document.getElementById('featured') && document.getElementById('work'));
   if (isHomePageRoute && window.location.protocol !== 'file:') {
-    const sectionRouteMap = {
-      '/home': 'hero',
+    if (window.location.pathname.endsWith('.html')) {
+      window.history.replaceState(null, '', '/home' + (window.location.hash || ''));
+    }
+    const sectionAliases = {
       '/about': 'about',
+      '/contact': 'contact',
       '/featured': 'featured',
       '/work': 'work',
       '/services': 'services',
       '/service': 'services',
-      '/experience': 'experience',
-      '/contact': 'contact'
+      '/experience': 'experience'
     };
-    const hashToRoute = {
-      '#hero': '/home',
-      '#about': '/about',
-      '#featured': '/featured',
-      '#work': '/work',
-      '#services': '/services',
-      '#experience': '/experience',
-      '#contact': '/contact'
-    };
-    const cleanPath = (window.location.pathname || '/home').replace(/\.html$/i, '').replace(/\/+$/, '') || '/home';
-    const initialSectionId = sectionRouteMap[cleanPath];
-
-    if (initialSectionId && initialSectionId !== 'hero') {
-      const targetSection = document.getElementById(initialSectionId);
-      if (targetSection) {
+    const pathKey = window.location.pathname.replace(/\/+$/, '');
+    const aliasTarget = sectionAliases[pathKey];
+    if (aliasTarget) {
+      window.history.replaceState(null, '', '/home#' + aliasTarget);
+      const targetEl = document.getElementById(aliasTarget);
+      if (targetEl) {
         requestAnimationFrame(() => {
           const offset = header ? header.offsetHeight + 16 : 84;
-          const top = Math.max(0, targetSection.getBoundingClientRect().top + window.scrollY - offset);
+          const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - offset);
           window.scrollTo({ top, behavior: 'auto' });
         });
       }
-      if (cleanPath === '/service') {
-        window.history.replaceState(null, '', '/services');
-      }
-    } else if (window.location.pathname.endsWith('.html')) {
-      const targetHash = window.location.hash;
-      const mapped = targetHash && hashToRoute[targetHash] ? hashToRoute[targetHash] : '/home';
-      window.history.replaceState(null, '', mapped);
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const hash = anchor.getAttribute('href');
-        const nextRoute = hash ? hashToRoute[hash] : null;
-        if (!nextRoute) return;
-        const targetEl = document.querySelector(hash);
-        if (!targetEl) return;
-        e.preventDefault();
-        const offset = header ? header.offsetHeight + 16 : 84;
-        const top = hash === '#hero' ? 0 : Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - offset);
-        window.scrollTo({ top, behavior: 'smooth' });
-        window.history.replaceState(null, '', nextRoute);
-      });
-    });
-
-    const trackedIds = ['hero', 'about', 'featured', 'work', 'services', 'experience', 'contact'];
-    const trackedEls = trackedIds.map((id) => document.getElementById(id)).filter(Boolean);
-    if (trackedEls.length && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const nextRoute = hashToRoute['#' + entry.target.id];
-            if (nextRoute && window.location.pathname !== nextRoute) {
-              window.history.replaceState(null, '', nextRoute);
-            }
-          }
-        });
-      }, { rootMargin: '-38% 0px -52% 0px', threshold: 0 });
-      trackedEls.forEach((el) => observer.observe(el));
     }
   }
 })();

@@ -58,15 +58,15 @@
     { "source": "/infintic/", "destination": "/web-concepts#infinitic", "permanent": true },
     { "source": "/sharonderiknew", "destination": "/home", "permanent": true },
     { "source": "/sharonderiknew/", "destination": "/home", "permanent": true },
-    { "source": "/service", "destination": "/services", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/about", "destination": "/home.html" },
-    { "source": "/featured", "destination": "/home.html" },
-    { "source": "/work", "destination": "/home.html" },
-    { "source": "/services", "destination": "/home.html" },
-    { "source": "/experience", "destination": "/home.html" },
-    { "source": "/contact", "destination": "/home.html" }
+    { "source": "/about", "destination": "/home#about", "permanent": true },
+    { "source": "/about/", "destination": "/home#about", "permanent": true },
+    { "source": "/contact", "destination": "/home#contact", "permanent": true },
+    { "source": "/contact/", "destination": "/home#contact", "permanent": true },
+    { "source": "/services", "destination": "/home#services", "permanent": true },
+    { "source": "/service", "destination": "/home#services", "permanent": true },
+    { "source": "/work", "destination": "/home#work", "permanent": true },
+    { "source": "/featured", "destination": "/home#featured", "permanent": true },
+    { "source": "/experience", "destination": "/home#experience", "permanent": true }
   ],
   "headers": [
     {

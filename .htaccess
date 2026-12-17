@@ -39,10 +39,14 @@ DirectoryIndex index.html
   RewriteRule ^eventora/?$ /web-concepts#eventora [R=301,NE,L]
   RewriteRule ^infintic/?$ /web-concepts#infinitic [R=301,NE,L]
   RewriteRule ^sharonderiknew/?$ /home [R=301,L]
-  RewriteRule ^service/?$ /services [R=301,L]
 
-  # 3. Clean section routes -> internally serve home.html without changing URL
-  RewriteRule ^(about|featured|work|services|experience|contact)/?$ home.html [L]
+  # 3. Legacy/direct section paths -> /home#section anchors
+  RewriteRule ^about/?$ /home#about [R=301,NE,L]
+  RewriteRule ^contact/?$ /home#contact [R=301,NE,L]
+  RewriteRule ^services?/?$ /home#services [R=301,NE,L]
+  RewriteRule ^featured/?$ /home#featured [R=301,NE,L]
+  RewriteRule ^work/?$ /home#work [R=301,NE,L]
+  RewriteRule ^experience/?$ /home#experience [R=301,NE,L]
 
   # 4. Serve extensionless .html files seamlessly
   RewriteCond %{REQUEST_FILENAME} !-d
