@@ -148,6 +148,7 @@
   flex-direction: column;
   justify-content: flex-start;
   min-width: 0;
+  overflow: hidden;
 }
 
 .cs-metric-value {
@@ -158,6 +159,13 @@
   line-height: 1.15;
   margin-bottom: 6px;
   overflow-wrap: break-word;
+}
+
+.cs-metric-value--compact {
+  font-size: clamp(0.9rem, 1.15vw, 1.08rem);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
 }
 
 .cs-metric-label {
