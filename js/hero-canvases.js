@@ -156,21 +156,23 @@
       ctx.arc(a.cx, a.cy + 20, beamW, 0, Math.PI * 2);
       ctx.fill();
 
-      // Film frame ticks sweeping smoothly
-      var trackLeft = width * 0.48;
-      var trackWidth = width * 0.46;
-      var trackY = a.cy + 74;
-      ctx.fillStyle = 'rgba(245, 240, 239, 0.10)';
-      ctx.fillRect(trackLeft, trackY, trackWidth, 2);
+      // Film frame ticks sweeping smoothly in clear upper-right space on desktop
+      if (!a.compact) {
+        var trackLeft = width * 0.52;
+        var trackWidth = width * 0.42;
+        var trackY = Math.max(96, a.cy - 28);
+        ctx.fillStyle = 'rgba(245, 240, 239, 0.10)';
+        ctx.fillRect(trackLeft, trackY, trackWidth, 2);
 
-      var prog = (Math.sin(t * 0.55) * 0.5 + 0.5);
-      ctx.fillStyle = 'rgba(237, 30, 36, 0.55)';
-      ctx.fillRect(trackLeft, trackY, trackWidth * prog, 2);
+        var prog = (Math.sin(t * 0.55) * 0.5 + 0.5);
+        ctx.fillStyle = 'rgba(237, 30, 36, 0.45)';
+        ctx.fillRect(trackLeft, trackY, trackWidth * prog, 2);
 
-      ctx.beginPath();
-      ctx.arc(trackLeft + trackWidth * prog, trackY + 1, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#ED1E24';
-      ctx.fill();
+        ctx.beginPath();
+        ctx.arc(trackLeft + trackWidth * prog, trackY + 1, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(237, 30, 36, 0.85)';
+        ctx.fill();
+      }
     },
 
     fruitice: function (t) {
