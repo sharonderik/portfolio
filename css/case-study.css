@@ -1289,7 +1289,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
+  margin: -14px 0 24px;
   padding: 10px 16px;
   border-radius: var(--radius-sm);
   background: var(--cs-accent-soft);
