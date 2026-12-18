@@ -19,6 +19,22 @@
   var dpr = 1;
   var animId = null;
   var start = performance.now();
+  var mouse = { x: -9999, y: -9999, active: false };
+
+  if (theme === 'projects' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    var containerEl = canvas.closest('section') || canvas.parentElement;
+    if (containerEl) {
+      containerEl.addEventListener('mousemove', function (e) {
+        var r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+        mouse.active = mouse.y >= 0 && mouse.y <= r.height;
+      }, { passive: true });
+      containerEl.addEventListener('mouseleave', function () {
+        mouse.active = false;
+      });
+    }
+  }
 
   function resize() {
     var parent = canvas.parentElement;
@@ -336,6 +352,91 @@
         ctx.stroke();
       }
       ctx.lineCap = 'butt';
+    },
+
+    projects: function (t) {
+      var a = upperAnchor();
+      var cx = a.compact ? width * 0.78 : width * 0.76;
+      var cy = Math.min(height * 0.36, 210);
+
+      // Calibration orbital rings representing structured portfolio craft
+      var rings = [
+        { r: a.compact ? 48 : 78, speed: 0.28, color: 'rgba(252, 57, 16, 0.28)', arc: 2.3 },
+        { r: a.compact ? 74 : 118, speed: -0.20, color: 'rgba(44, 85, 219, 0.26)', arc: 3.1 },
+        { r: a.compact ? 102 : 162, speed: 0.14, color: 'rgba(245, 244, 240, 0.14)', arc: 1.9 }
+      ];
+
+      for (var rIdx = 0; rIdx < rings.length; rIdx++) {
+        var rg = rings[rIdx];
+        ctx.beginPath();
+        ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        var startAng = t * rg.speed + rIdx * 1.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rg.r, startAng, startAng + rg.arc);
+        ctx.strokeStyle = rg.color;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // Orbiting marker pip
+        var ox = cx + Math.cos(startAng) * rg.r;
+        var oy = cy + Math.sin(startAng) * rg.r;
+        ctx.beginPath();
+        ctx.arc(ox, oy, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = rIdx === 1 ? 'rgba(96, 165, 250, 0.8)' : 'rgba(252, 57, 16, 0.85)';
+        ctx.fill();
+      }
+      ctx.lineCap = 'butt';
+
+      // Interactive 18-node constellation representing all 18 published works
+      var nodes = [];
+      var count = a.compact ? 12 : 18;
+      for (var i = 0; i < count; i++) {
+        var baseAngle = (i / count) * Math.PI * 2;
+        var orbitR = (a.compact ? 60 : 96) + (i % 4) * (a.compact ? 22 : 34);
+        var nx = cx + Math.cos(baseAngle + t * (0.08 + (i % 3) * 0.03)) * orbitR * 1.25;
+        var ny = cy + Math.sin(baseAngle + t * (0.07 + (i % 2) * 0.04)) * orbitR * 0.82;
+
+        if (mouse.active) {
+          var mdx = mouse.x - nx;
+          var mdy = mouse.y - ny;
+          var md = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (md < 180 && md > 1) {
+            var pull = (1 - md / 180) * 14;
+            nx += (mdx / md) * pull;
+            ny += (mdy / md) * pull;
+          }
+        }
+        nodes.push({ x: nx, y: ny, accent: i % 5 === 0 });
+      }
+
+      for (var p = 0; p < nodes.length; p++) {
+        for (var q = p + 1; q < nodes.length; q++) {
+          var dx = nodes[p].x - nodes[q].x;
+          var dy = nodes[p].y - nodes[q].y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < (a.compact ? 85 : 115)) {
+            ctx.beginPath();
+            ctx.moveTo(nodes[p].x, nodes[p].y);
+            ctx.lineTo(nodes[q].x, nodes[q].y);
+            ctx.strokeStyle = 'rgba(245, 244, 240, ' + (0.11 * (1 - dist / 115)).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (var n = 0; n < nodes.length; n++) {
+        var nd = nodes[n];
+        ctx.beginPath();
+        ctx.arc(nd.x, nd.y, nd.accent ? 3 : 2, 0, Math.PI * 2);
+        ctx.fillStyle = nd.accent ? 'rgba(252, 57, 16, 0.78)' : 'rgba(148, 163, 184, 0.65)';
+        ctx.fill();
+      }
     }
   };
 

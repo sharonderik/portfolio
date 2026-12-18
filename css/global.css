@@ -1709,6 +1709,83 @@ ul, ol {
 
 .projects-hero {
   padding: 148px 0 48px;
+  position: relative;
+}
+
+.projects-hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.projects-hero-bg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(640px, 100%);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+}
+
+.projects-hero-aura {
+  position: absolute;
+  top: -120px;
+  right: -6%;
+  width: min(680px, 88vw);
+  height: 540px;
+  background:
+    radial-gradient(circle at 62% 40%, rgba(252, 57, 16, 0.17), transparent 58%),
+    radial-gradient(circle at 28% 66%, rgba(44, 85, 219, 0.15), transparent 56%);
+  filter: blur(28px);
+  animation: projectsAuraFloat 12s ease-in-out infinite alternate;
+}
+
+.projects-hero-bg canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes projectsAuraFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-28px, 18px, 0) scale(1.06); }
+}
+
+.projects-hero .stat-cell {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease-out-expo), border-color 0.28s ease, background-color 0.28s ease;
+}
+
+.projects-hero .stat-cell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-spark), var(--accent-cobalt), transparent);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.projects-hero .stat-cell:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.projects-hero .stat-cell:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-hero-aura {
+    animation: none;
+  }
 }
 
 .filter-bar {
